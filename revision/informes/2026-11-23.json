@@ -1,0 +1,564 @@
+{
+ "fecha": "2026-11-23",
+ "nuevas": [
+  {
+   "id": "P-2026-11-23-01",
+   "titulo": "Chat con Alma estilo messenger: tu burbuja pasa a un azul nuevo (#3B6FD8) y llega a las 6 apps por la roca",
+   "tipo": "componente",
+   "origen": "hub",
+   "apps_con_el_cambio": [
+    "hub"
+   ],
+   "apps_afectadas": [
+    "hola",
+    "epi",
+    "mi",
+    "docs",
+    "grow"
+   ],
+   "estado_en_ds": "no existe",
+   "impacto": "alto",
+   "recomendacion": "estandarizar",
+   "motivo": "El 21 nov el Chat con Alma cambió del estilo A (burbuja negra) al estilo messenger: burbujas de 22 px, separador de hora, «Visto» y «escribiendo». Vive en sa-nav.js, así que ya lo ven las 6 apps. Tu burbuja usa #3B6FD8, un azul que no está en la paleta (el DS tiene --color-info #3B6691), y la hora, «Visto» y el estado van en #9A938E y #8F8883 (2.98:1 y 3.44:1, no pasan AA en 11.5–13 px). Propongo subir el chat al DS como componente, con tokens --chat-tuya (#3B6691, 6.0:1 con blanco) y el texto tenue en --fg-muted (5.4:1). Si prefieres el azul vivo, márcalo «estandarizar» con una nota y entra como token nuevo.",
+   "evidencia": [
+    {
+     "app": "hub",
+     "archivo": "ds/chat.css:219-223",
+     "detalle": ".sa-chat-hilo--msn{--msn-alma:#F1EEEA;--msn-tuya:#3B6FD8;--msn-tenue:#9A938E} · burbuja--mia{background:var(--msn-tuya);color:#FFFFFF}"
+    },
+    {
+     "app": "hub",
+     "archivo": "ds/chat.css:230-232",
+     "detalle": ".sa-chat-sep y .sa-chat-visto en #9A938E, 11.5–12 px (2.98:1 sobre #FFFDFB) · .sa-chat-env background:#3B6FD8"
+    },
+    {
+     "app": "hub",
+     "archivo": "js/sa-nav.js:360-369 (#952)",
+     "detalle": "cabecera messenger: fondo #FFFDFB, nombre #262423, .san-estado #8F8883 13 px, punto en línea #34C759 (verde iOS)"
+    },
+    {
+     "app": "hub",
+     "archivo": "js/sa-nav.js:1558 · alma/index.html:184 (#957, #958)",
+     "detalle": "SAChat.pintor(…, {estilo:\"messenger\"}) en la roca y en el panel de la app de Alma"
+    },
+    {
+     "app": "ds",
+     "archivo": "components/ · tokens/colors.css:31",
+     "detalle": "sin componente de chat · --color-info:#3B6691 es el único azul de la paleta"
+    }
+   ],
+   "vistas": [
+    {
+     "etiqueta": "Design system hoy (sin chat; armado con sus tokens)",
+     "app": "ds",
+     "alto": 222,
+     "css": "body{margin:0;padding:16px;font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F;background:#FAFAFA;box-sizing:border-box}*{box-sizing:border-box}p.n{font-size:12px;color:#6F6867;margin:12px 0 0;line-height:1.45}.h{display:flex;flex-direction:column;gap:6px;max-width:360px}.sep{align-self:center;font-size:12px;font-weight:500}.r{display:flex;align-items:flex-end;gap:8px}.av{width:28px;height:28px;border-radius:50%;flex:none;background:radial-gradient(circle at 34% 28%,#fff 0 12%,#FCF8F2 30%,#F1E6D8 62%,#DDC6AE 100%);box-shadow:0 0 0 1px rgba(62,63,63,.08)}.b{padding:10px 15px;font-size:14px;line-height:1.4;max-width:78%}.mia{align-self:flex-end}.meta{align-self:flex-end;font-size:11.5px}",
+     "html": "<div class='h' style='--t:#6F6867'><span class='sep' style='color:#6F6867'>Hoy a las 12:45</span><div class='r'><span class='av'></span><div class='b' style='background:#F5F3F0;color:#3E3F3F;border-radius:18px'>Mañana entra una reserva en Casa Brunelo, 2 noches, Q&nbsp;1&nbsp;850.</div></div><div class='b mia' style='background:#3E3F3F;color:#FAFAFA;border-radius:18px'>Perfecto, avísale a limpieza</div><span class='meta' style='color:#6F6867'>Visto</span></div><p class='n'>El DS no tiene chat: así quedaría solo con --bg-alt, --fg y --fg-muted.</p>"
+    },
+    {
+     "etiqueta": "Hub · estilo A (hasta el 21 nov)",
+     "app": "hub",
+     "alto": 222,
+     "css": "body{margin:0;padding:16px;font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F;background:#FFFFFF;box-sizing:border-box}*{box-sizing:border-box}p.n{font-size:12px;color:#6F6867;margin:12px 0 0;line-height:1.45}.h{display:flex;flex-direction:column;gap:6px;max-width:360px}.sep{align-self:center;font-size:12px;font-weight:500}.r{display:flex;align-items:flex-end;gap:8px}.av{width:28px;height:28px;border-radius:50%;flex:none;background:radial-gradient(circle at 34% 28%,#fff 0 12%,#FCF8F2 30%,#F1E6D8 62%,#DDC6AE 100%);box-shadow:0 0 0 1px rgba(62,63,63,.08)}.b{padding:10px 15px;font-size:14px;line-height:1.4;max-width:78%}.mia{align-self:flex-end}.meta{align-self:flex-end;font-size:11.5px}",
+     "html": "<div class='h' style='--t:#8A8A8A'><span class='sep' style='color:#8A8A8A'>Hoy a las 12:45</span><div class='r'><span class='av'></span><div class='b' style='background:#F3F3F3;color:#222222;border-radius:18px'>Mañana entra una reserva en Casa Brunelo, 2 noches, Q&nbsp;1&nbsp;850.</div></div><div class='b mia' style='background:#1F1F1F;color:#FFFFFF;border-radius:18px'>Perfecto, avísale a limpieza</div><span class='meta' style='color:#8A8A8A'>Visto</span></div><p class='n'>ds/chat.css: negros neutros, fuera de la paleta cálida.</p>"
+    },
+    {
+     "etiqueta": "Hub · messenger (ahora, en las 6 apps)",
+     "app": "hub",
+     "alto": 222,
+     "css": "body{margin:0;padding:16px;font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F;background:#FFFDFB;box-sizing:border-box}*{box-sizing:border-box}p.n{font-size:12px;color:#6F6867;margin:12px 0 0;line-height:1.45}.h{display:flex;flex-direction:column;gap:6px;max-width:360px}.sep{align-self:center;font-size:12px;font-weight:500}.r{display:flex;align-items:flex-end;gap:8px}.av{width:28px;height:28px;border-radius:50%;flex:none;background:radial-gradient(circle at 34% 28%,#fff 0 12%,#FCF8F2 30%,#F1E6D8 62%,#DDC6AE 100%);box-shadow:0 0 0 1px rgba(62,63,63,.08)}.b{padding:10px 15px;font-size:14px;line-height:1.4;max-width:78%}.mia{align-self:flex-end}.meta{align-self:flex-end;font-size:11.5px}",
+     "html": "<div class='h' style='--t:#9A938E'><span class='sep' style='color:#9A938E'>Hoy a las 12:45</span><div class='r'><span class='av'></span><div class='b' style='background:#F1EEEA;color:#262423;border-radius:22px'>Mañana entra una reserva en Casa Brunelo, 2 noches, Q&nbsp;1&nbsp;850.</div></div><div class='b mia' style='background:#3B6FD8;color:#FFFFFF;border-radius:22px'>Perfecto, avísale a limpieza</div><span class='meta' style='color:#9A938E'>Visto</span></div><p class='n'>Azul #3B6FD8 fuera de paleta · hora y «Visto» en #9A938E: 2.98:1.</p>"
+    },
+    {
+     "etiqueta": "Propuesta · messenger con tokens",
+     "app": "ds",
+     "alto": 222,
+     "css": "body{margin:0;padding:16px;font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F;background:#FFFDFB;box-sizing:border-box}*{box-sizing:border-box}p.n{font-size:12px;color:#6F6867;margin:12px 0 0;line-height:1.45}.h{display:flex;flex-direction:column;gap:6px;max-width:360px}.sep{align-self:center;font-size:12px;font-weight:500}.r{display:flex;align-items:flex-end;gap:8px}.av{width:28px;height:28px;border-radius:50%;flex:none;background:radial-gradient(circle at 34% 28%,#fff 0 12%,#FCF8F2 30%,#F1E6D8 62%,#DDC6AE 100%);box-shadow:0 0 0 1px rgba(62,63,63,.08)}.b{padding:10px 15px;font-size:14px;line-height:1.4;max-width:78%}.mia{align-self:flex-end}.meta{align-self:flex-end;font-size:11.5px}",
+     "html": "<div class='h' style='--t:#6F6867'><span class='sep' style='color:#6F6867'>Hoy a las 12:45</span><div class='r'><span class='av'></span><div class='b' style='background:#F5F3F0;color:#3E3F3F;border-radius:22px'>Mañana entra una reserva en Casa Brunelo, 2 noches, Q&nbsp;1&nbsp;850.</div></div><div class='b mia' style='background:#3B6691;color:#FFFFFF;border-radius:22px'>Perfecto, avísale a limpieza</div><span class='meta' style='color:#6F6867'>Visto</span></div><p class='n'>Misma forma; tu burbuja en --color-info (6.0:1) y lo tenue en --fg-muted (5.4:1).</p>"
+    }
+   ]
+  },
+  {
+   "id": "P-2026-11-23-02",
+   "titulo": "Dock del escritorio de Alma: estrena un color para cada app (6 colores nuevos) y casi todos llevan el ícono en blanco sin contraste",
+   "tipo": "token",
+   "origen": "hub",
+   "apps_con_el_cambio": [
+    "hub"
+   ],
+   "apps_afectadas": [
+    "hola",
+    "epi",
+    "mi",
+    "docs",
+    "grow"
+   ],
+   "estado_en_ds": "no existe",
+   "impacto": "medio",
+   "recomendacion": "estandarizar",
+   "motivo": "El escritorio nuevo (21 nov) le da a cada app su color: Hub grafito, Hola durazno, Epi verde azulado, Grow verde, Mi dorado y Docs malva. Es una buena idea de identidad, pero vive escrito en alma-escritorio.js y el DS no lo conoce; el menú SANav lista las mismas apps sin color. El ícono va en blanco sobre un degradado que aclara el color arriba: Hola, Grow y Mi quedan en 2.1–2.4:1 (un ícono pide 3:1). Además, al abrir una app el ícono rebota (esc-salta, curva con sobrepaso), contra la regla «nunca bounce». Propongo tokens --app-<app> y --app-<app>-fg (tinta en los claros), sin degradado, y que SANav y el Buscador los usen; el salto, un fade corto.",
+   "evidencia": [
+    {
+     "app": "hub",
+     "archivo": "js/alma-escritorio.js:33-38",
+     "detalle": "CATALOGO: hub #4A4B4B · hola #E3A47F · epi #6F9695 · grow #8DB088 · mi #C4A161 · docs #A98C93 (+ Pregúntale #E9826A, Llamar #7FAE7A)"
+    },
+    {
+     "app": "hub",
+     "archivo": "js/alma-escritorio.js:127",
+     "detalle": ".esc-it .ico{color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 76%,white),var(--c))} · blanco sobre #E3A47F 2.12:1, #8DB088 2.41:1, #C4A161 2.44:1"
+    },
+    {
+     "app": "hub",
+     "archivo": "js/alma-escritorio.js:135-137",
+     "detalle": "esc-salta .9s cubic-bezier(.3,1.35,.55,1) (sobrepaso) · esc-tiembla ±1.6deg infinito al editar"
+    },
+    {
+     "app": "hub",
+     "archivo": "js/sa-nav.js:47-48",
+     "detalle": "lista de apps del menú: { k:\"hola\", n:\"Hola\", desc:\"Huéspedes\" } sin color"
+    },
+    {
+     "app": "ds",
+     "archivo": "tokens/ · tokens/motion.css",
+     "detalle": "ningún color por app · «Fades y desplazamientos cortos; nunca bounce»"
+    }
+   ],
+   "vistas": [
+    {
+     "etiqueta": "Design system hoy (sin color por app)",
+     "app": "ds",
+     "alto": 110,
+     "css": "body{margin:0;padding:16px;font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F;background:#FAFAFA;box-sizing:border-box}*{box-sizing:border-box}p.n{font-size:12px;color:#6F6867;margin:12px 0 0;line-height:1.45}.l{display:flex;flex-wrap:wrap;gap:8px}.l span{padding:8px 16px;border-radius:999px;background:#F5F3F0;font-size:13px;font-weight:500}",
+     "html": "<div class='l'><span>Hub</span><span>Hola</span><span>Epi</span><span>Grow</span><span>Mi</span><span>Docs</span></div><p class='n'>El menú SANav y el DS nombran las apps, pero no les dan color.</p>"
+    },
+    {
+     "etiqueta": "Hub · Dock (21 nov)",
+     "app": "hub",
+     "alto": 165,
+     "css": "body{margin:0;padding:16px;font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F;background:#FAFAFA;box-sizing:border-box}*{box-sizing:border-box}p.n{font-size:12px;color:#6F6867;margin:12px 0 0;line-height:1.45}body{background:linear-gradient(165deg,#F6C9A8 0%,#EFA58A 28%,#C98A8E 56%,#7E6478 82%,#4E4256 100%)}.dock{display:inline-flex;gap:8px;padding:8px 10px;border-radius:24px;background:rgba(255,253,251,.24);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.5),0 18px 40px -16px rgba(50,30,40,.35)}.it{display:flex;flex-direction:column;align-items:center;gap:6px}.ico{width:50px;height:50px;border-radius:23%;display:grid;place-items:center}.ico svg{width:52%;height:52%}.it small{font-size:10.5px;font-weight:600;color:#fff}.n{color:#fff!important}",
+     "html": "<div class='dock'><div class='it'><span class='ico' style='background:linear-gradient(180deg,color-mix(in srgb,#4A4B4B 76%,white),#4A4B4B);color:#fff'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'><rect x='5' y='5' width='14' height='14' rx='4'/></svg></span><small>Hub</small></div><div class='it'><span class='ico' style='background:linear-gradient(180deg,color-mix(in srgb,#E3A47F 76%,white),#E3A47F);color:#fff'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'><rect x='5' y='5' width='14' height='14' rx='4'/></svg></span><small>Hola</small></div><div class='it'><span class='ico' style='background:linear-gradient(180deg,color-mix(in srgb,#6F9695 76%,white),#6F9695);color:#fff'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'><rect x='5' y='5' width='14' height='14' rx='4'/></svg></span><small>Epi</small></div><div class='it'><span class='ico' style='background:linear-gradient(180deg,color-mix(in srgb,#8DB088 76%,white),#8DB088);color:#fff'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'><rect x='5' y='5' width='14' height='14' rx='4'/></svg></span><small>Grow</small></div><div class='it'><span class='ico' style='background:linear-gradient(180deg,color-mix(in srgb,#C4A161 76%,white),#C4A161);color:#fff'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'><rect x='5' y='5' width='14' height='14' rx='4'/></svg></span><small>Mi</small></div><div class='it'><span class='ico' style='background:linear-gradient(180deg,color-mix(in srgb,#A98C93 76%,white),#A98C93);color:#fff'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'><rect x='5' y='5' width='14' height='14' rx='4'/></svg></span><small>Docs</small></div></div><p class='n'>Ícono blanco sobre degradado: Hola 2.1:1, Grow 2.4:1, Mi 2.4:1.</p>"
+    },
+    {
+     "etiqueta": "Propuesta · tokens --app-* con su tinta",
+     "app": "ds",
+     "alto": 182,
+     "css": "body{margin:0;padding:16px;font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F;background:#FAFAFA;box-sizing:border-box}*{box-sizing:border-box}p.n{font-size:12px;color:#6F6867;margin:12px 0 0;line-height:1.45}body{background:linear-gradient(165deg,#F6C9A8 0%,#EFA58A 28%,#C98A8E 56%,#7E6478 82%,#4E4256 100%)}.dock{display:inline-flex;gap:8px;padding:8px 10px;border-radius:24px;background:rgba(255,253,251,.24);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.5),0 18px 40px -16px rgba(50,30,40,.35)}.it{display:flex;flex-direction:column;align-items:center;gap:6px}.ico{width:50px;height:50px;border-radius:23%;display:grid;place-items:center}.ico svg{width:52%;height:52%}.it small{font-size:10.5px;font-weight:600;color:#fff}.n{color:#fff!important}",
+     "html": "<div class='dock'><div class='it'><span class='ico' style='background:#4A4B4B;color:#fff'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'><rect x='5' y='5' width='14' height='14' rx='4'/></svg></span><small>Hub</small></div><div class='it'><span class='ico' style='background:#E3A47F;color:#3E3F3F'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'><rect x='5' y='5' width='14' height='14' rx='4'/></svg></span><small>Hola</small></div><div class='it'><span class='ico' style='background:#6F9695;color:#3E3F3F'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'><rect x='5' y='5' width='14' height='14' rx='4'/></svg></span><small>Epi</small></div><div class='it'><span class='ico' style='background:#8DB088;color:#3E3F3F'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'><rect x='5' y='5' width='14' height='14' rx='4'/></svg></span><small>Grow</small></div><div class='it'><span class='ico' style='background:#C4A161;color:#3E3F3F'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'><rect x='5' y='5' width='14' height='14' rx='4'/></svg></span><small>Mi</small></div><div class='it'><span class='ico' style='background:#A98C93;color:#3E3F3F'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'><rect x='5' y='5' width='14' height='14' rx='4'/></svg></span><small>Docs</small></div></div><p class='n'>Mismos colores, sin degradado; el ícono en tinta pasa 3:1 en todas (Hub en blanco, 8.8:1).</p>"
+    }
+   ]
+  },
+  {
+   "id": "P-2026-11-23-03",
+   "titulo": "Vidrio líquido: el design system ya tiene glass.css, pero el Hub no lo copia ni lo usa y escribe 15 recetas de vidrio a mano",
+   "tipo": "token",
+   "origen": "hub",
+   "apps_con_el_cambio": [
+    "hub"
+   ],
+   "apps_afectadas": [
+    "hub"
+   ],
+   "estado_en_ds": "distinto",
+   "impacto": "medio",
+   "recomendacion": "estandarizar",
+   "motivo": "El 19 nov el vidrio del bento entró al DS (tokens/glass.css, .sa-glass y .sa-glass-dark). Pero la copia del DS en el Hub (ds/tokens/) no trae glass.css y ningún archivo usa var(--glass-*): el bento repite los valores a mano. Desde entonces el Dock, el Buscador y otras capas del inicio sumaron recetas propias (blur de 6 a 30 px, saturación de 1.2 a 1.85, blancos de .12 a .97): hay unas 15. Propongo copiar glass.css al Hub, sumar una variante delgada (--glass-thin, para el Dock y el Buscador sobre el atardecer) y que todo lea esos tokens.",
+   "evidencia": [
+    {
+     "app": "ds",
+     "archivo": "tokens/glass.css (#7, 19 nov)",
+     "detalle": "--glass-bg · --glass-blur:blur(30px) saturate(185%) · .sa-glass · .sa-glass-dark"
+    },
+    {
+     "app": "hub",
+     "archivo": "ds/tokens/",
+     "detalle": "base, colors, domain, fonts, motion, radius-shadow, spacing, typography: sin glass.css · 0 usos de var(--glass en js/ y alma/"
+    },
+    {
+     "app": "hub",
+     "archivo": "js/hub-bento.js:33 · alma/inicio.html:1104",
+     "detalle": "el mismo vidrio del token copiado a mano: blur(30px) saturate(185%)"
+    },
+    {
+     "app": "hub",
+     "archivo": "js/alma-escritorio.js:122 y 151 (#952)",
+     "detalle": "Dock rgba(255,253,251,.24) blur(24px) saturate(180%) brightness(1.06) · Buscador rgba(255,253,251,.3) blur(22px) saturate(170%)"
+    },
+    {
+     "app": "hub",
+     "archivo": "alma/inicio.html:59, 166, 259, 356, 473, 490, 923",
+     "detalle": "blur(22px) saturate(1.5) · blur(28px) saturate(1.4) · blur(24px) saturate(1.8) · blur(20px) saturate(1.8) brightness(1.06) · blur(18px) saturate(1.2) · blur(14px)…"
+    }
+   ],
+   "vistas": [
+    {
+     "etiqueta": "Design system hoy · .sa-glass",
+     "app": "ds",
+     "alto": 162,
+     "css": "body{margin:0;padding:16px;font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F;background:#FAFAFA;box-sizing:border-box}*{box-sizing:border-box}p.n{font-size:12px;color:#6F6867;margin:12px 0 0;line-height:1.45}body{background:linear-gradient(165deg,#F6C9A8 0%,#EFA58A 28%,#C98A8E 56%,#7E6478 82%,#4E4256 100%)}.row{display:flex;gap:12px;flex-wrap:wrap}.c{width:150px;padding:14px 16px;border-radius:22px;font-size:12.5px;line-height:1.35}.c b{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}.n{color:#fff!important}",
+     "html": "<div class='row'><div class='c' style='background:linear-gradient(150deg,rgba(255,255,255,.9) 0%,rgba(255,253,251,.82) 46%,rgba(255,251,248,.86) 100%);-webkit-backdrop-filter:blur(30px) saturate(185%);backdrop-filter:blur(30px) saturate(185%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.42),0 22px 46px -30px rgba(40,30,25,.55);color:#3E3F3F'><b>Necesita tu sí</b>2 reservas esperan tu aprobación · Q&nbsp;3&nbsp;400</div></div><p class='n'>tokens/glass.css: un vidrio claro y uno oscuro.</p>"
+    },
+    {
+     "etiqueta": "Hub · tres vidrios a mano en la misma pantalla",
+     "app": "hub",
+     "alto": 162,
+     "css": "body{margin:0;padding:16px;font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F;background:#FAFAFA;box-sizing:border-box}*{box-sizing:border-box}p.n{font-size:12px;color:#6F6867;margin:12px 0 0;line-height:1.45}body{background:linear-gradient(165deg,#F6C9A8 0%,#EFA58A 28%,#C98A8E 56%,#7E6478 82%,#4E4256 100%)}.row{display:flex;gap:12px;flex-wrap:wrap}.c{width:150px;padding:14px 16px;border-radius:22px;font-size:12.5px;line-height:1.35}.c b{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}.n{color:#fff!important}",
+     "html": "<div class='row'><div class='c' style='background:rgba(255,253,251,.24);-webkit-backdrop-filter:blur(24px) saturate(180%) brightness(1.06);backdrop-filter:blur(24px) saturate(180%) brightness(1.06);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.5),0 18px 40px -16px rgba(50,30,40,.35);color:#fff'><b>Dock</b>blur 24 · sat 180 · blanco .24</div><div class='c' style='background:rgba(255,253,251,.3);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.6),0 14px 30px -18px rgba(50,30,40,.45);color:#FFFDFB'><b>Buscador</b>blur 22 · sat 170 · blanco .30</div><div class='c' style='background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px) saturate(1.8) brightness(1.06);backdrop-filter:blur(20px) saturate(1.8) brightness(1.06);color:#3E3F3F'><b>Panel</b>blur 20 · sat 1.8 · blanco .62</div></div><p class='n'>Cada capa elige su blur, saturación y blanco.</p>"
+    },
+    {
+     "etiqueta": "Propuesta · dos espesores con tokens",
+     "app": "ds",
+     "alto": 162,
+     "css": "body{margin:0;padding:16px;font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F;background:#FAFAFA;box-sizing:border-box}*{box-sizing:border-box}p.n{font-size:12px;color:#6F6867;margin:12px 0 0;line-height:1.45}body{background:linear-gradient(165deg,#F6C9A8 0%,#EFA58A 28%,#C98A8E 56%,#7E6478 82%,#4E4256 100%)}.row{display:flex;gap:12px;flex-wrap:wrap}.c{width:150px;padding:14px 16px;border-radius:22px;font-size:12.5px;line-height:1.35}.c b{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}.n{color:#fff!important}",
+     "html": "<div class='row'><div class='c' style='background:linear-gradient(150deg,rgba(255,255,255,.9) 0%,rgba(255,253,251,.82) 46%,rgba(255,251,248,.86) 100%);-webkit-backdrop-filter:blur(30px) saturate(185%);backdrop-filter:blur(30px) saturate(185%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.42),0 22px 46px -30px rgba(40,30,25,.55);color:#3E3F3F'><b>--glass-bg</b>tarjetas con texto</div><div class='c' style='background:rgba(255,253,251,.26);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.6),0 14px 30px -18px rgba(50,30,40,.45);color:#FFFDFB'><b>--glass-thin</b>Dock y Buscador sobre el atardecer</div></div><p class='n'>Grueso para leer, delgado para flotar. Nada más.</p>"
+    }
+   ]
+  }
+ ],
+ "actualizadas": [
+  {
+   "id": "P-2026-10-29-03",
+   "titulo": "El halo de Alma usa dos degradados fuera de los tokens (rojo-naranja en la roca, atardecer azul en la app)",
+   "tipo": "token",
+   "origen": "hub",
+   "apps_con_el_cambio": [
+    "hub"
+   ],
+   "apps_afectadas": [
+    "hub",
+    "hola",
+    "epi",
+    "mi",
+    "docs",
+    "grow"
+   ],
+   "estado_en_ds": "no existe",
+   "impacto": "medio",
+   "recomendacion": "estandarizar",
+   "motivo": "Alma es la cara visible en las 6 apps (roca del menú, voz, app nueva), pero su color vive escrito en sa-nav.js: #E64E37→#EE7552→#F59D68, más rojo que el peach de marca. La app de Alma (28 oct) lo cambia por un atardecer azul-lila-durazno. Propuesta: tokens --alma-halo y --alma-halo-app en colors.css (con el peach #E9826A en el centro) y que sa-nav.js los lea. Actualizado el 23 nov: sa-nav.js ya no usa el rojo-naranja; la roca de las 6 apps pasó al atardecer azul-lavanda-durazno (#899), que ahora vive copiado en sa-nav.js, roca.html, agentes.html e inicio.html. Y no es el --sunset que el DS guardó el 19 nov (durazno→malva→ciruela). La Bandeja nueva aún trae el rojo viejo. Propuesta: un solo token --alma-halo con el atardecer de la roca.",
+   "evidencia": [
+    {
+     "app": "hub",
+     "archivo": "js/sa-nav.js:95-96",
+     "detalle": "GRAD = linear-gradient(100deg,var(--san-t1,#E64E37),var(--san-t2,#EE7552) 45%,var(--san-t3,#F59D68)) · TINT0 = [\"#E64E37\",\"#EE7552\",\"#F59D68\",\"#F2A07E\",\"#F6B696\",\"#FAD0B6\"]"
+    },
+    {
+     "app": "hub",
+     "archivo": "alma/inicio.html:18",
+     "detalle": "--san-halo: linear-gradient(180deg,#8FA5C8 0%,#B8B6C8 30%,#E9826A 56%,#E3A47F 74%,#A98C93 100%)"
+    },
+    {
+     "app": "hub",
+     "archivo": "js/sa-nav.js:93",
+     "detalle": "«una app puede teñirlo con SANav.update({ tint: \"#4B6A94\" })» — tinte libre, sin token"
+    },
+    {
+     "app": "ds",
+     "archivo": "tokens/colors.css",
+     "detalle": "--color-peach:#E9826A · --color-peach-neon:#F2755A — ningún token de halo/degradado"
+    },
+    {
+     "app": "hub",
+     "archivo": "js/sa-nav.js:109 (#899, 19 nov)",
+     "detalle": "GRAD = linear-gradient(180deg,#8FA5C8 0%,#B8B6C8 30%,#E9826A 56%,#E3A47F 74%,#A98C93 100%)"
+    },
+    {
+     "app": "hub",
+     "archivo": "alma/bandeja.html:18 (#893)",
+     "detalle": "--halo: linear-gradient(100deg,#E64E37 0%,#EE7552 45%,#F59D68 100%) — el rojo viejo"
+    },
+    {
+     "app": "ds",
+     "archivo": "tokens/glass.css",
+     "detalle": "--sunset:linear-gradient(165deg,#F6C9A8,#EFA58A 28%,#C98A8E 56%,#7E6478 82%,#4E4256) — otro atardecer"
+    }
+   ],
+   "vistas": [
+    {
+     "etiqueta": "Design system hoy",
+     "app": "ds",
+     "alto": 230,
+     "html": "<div class=\"row\"><div class=\"c\"><div class=\"ring\" style=\"background:var(--accent);box-shadow:0 0 26px 4px rgba(233,130,106,.35)\"><i></i></div>Solo existen<br><code>--accent #E9826A</code><code>--accent-neon #F2755A</code></div>\n<div class=\"c\" style=\"max-width:170px;text-align:left;font-size:12px;line-height:1.55\">No hay token de halo ni de degradado. El DS no define el color de Alma.</div></div>",
+     "css": "\n.row{display:flex;gap:22px;align-items:center;justify-content:center;padding:10px 0}\n.c{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.08em;color:var(--fg-muted);text-align:center;max-width:120px}\n.ring{position:relative;width:84px;height:84px;border-radius:50%;padding:5px;box-sizing:border-box}\n.ring i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 40% 34%,#F7F5F2 0%,#EFECE8 42%,#E3DFDA 78%,#D3CEC8 100%)}\n.sw{display:flex;gap:4px;margin-top:2px}.sw b{width:16px;height:16px;border-radius:4px;display:block}\ncode{font-size:10px;color:var(--fg)}\n"
+    },
+    {
+     "etiqueta": "Hub · roca del menú y app de Alma",
+     "app": "hub",
+     "alto": 220,
+     "html": "<div class=\"row\">\n<div class=\"c\"><div class=\"ring\" style=\"background:linear-gradient(100deg,#E64E37 0%,#EE7552 45%,#F59D68 100%);box-shadow:0 0 26px 6px rgba(238,117,82,.45)\"><i></i></div>Roca y voz · sa-nav.js<div class=\"sw\"><b style=\"background:#E64E37\"></b><b style=\"background:#EE7552\"></b><b style=\"background:#F59D68\"></b></div></div>\n<div class=\"c\"><div class=\"ring\" style=\"background:linear-gradient(180deg,#8FA5C8 0%,#B8B6C8 30%,#E9826A 56%,#E3A47F 74%,#A98C93 100%);box-shadow:0 0 26px 6px rgba(143,165,200,.45)\"><i></i></div>App de Alma · alma/inicio.html<div class=\"sw\"><b style=\"background:#8FA5C8\"></b><b style=\"background:#B8B6C8\"></b><b style=\"background:#E9826A\"></b><b style=\"background:#A98C93\"></b></div></div>\n</div>",
+     "css": "\n.row{display:flex;gap:22px;align-items:center;justify-content:center;padding:10px 0}\n.c{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.08em;color:var(--fg-muted);text-align:center;max-width:120px}\n.ring{position:relative;width:84px;height:84px;border-radius:50%;padding:5px;box-sizing:border-box}\n.ring i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 40% 34%,#F7F5F2 0%,#EFECE8 42%,#E3DFDA 78%,#D3CEC8 100%)}\n.sw{display:flex;gap:4px;margin-top:2px}.sw b{width:16px;height:16px;border-radius:4px;display:block}\ncode{font-size:10px;color:var(--fg)}\n"
+    }
+   ]
+  },
+  {
+   "id": "P-2026-11-02-04",
+   "titulo": "Pantallas nuevas de Alma con paleta propia: fondo #FAF8F6, verde y ámbar a mano, y texto suave que no pasa AA",
+   "tipo": "token",
+   "origen": "hub",
+   "apps_con_el_cambio": [
+    "hub"
+   ],
+   "apps_afectadas": [
+    "hub"
+   ],
+   "estado_en_ds": "distinto",
+   "impacto": "medio",
+   "recomendacion": "revertir",
+   "motivo": "Cinco pantallas nuevas (Uso, Correos, Agentes, Reporte de llamadas y Conexiones) y la capa de áreas del inicio de Alma se pintan con una crema que no está en el DS en lugar de --bg #FAFAFA. Cuatro ni siquiera cargan colors.css; escriben su paleta en :root. El verde y el ámbar son casi los del DS, pero no los mismos. --suave #8A8580 da 3.45:1 y --tenue #A39B93 da 2.59:1 sobre esa crema, en textos de 10 a 13 px. Propongo cargar los tokens y usarlos; si prefieres la crema para Alma, márcala «estandarizar» y va al DS como fondo de la app. Actualizado el 5 nov: se suman Lo que Alma aprendió y la tarjeta del vuelo. Actualizado el 19 nov: el Modo Creator (nuevo) solo carga fonts.css y escribe su paleta en :root (--arena #F3EEE9, --tenue #A39B93), y las órbitas dentro de cada esfera del inicio (#800) suman #8A8580 en la leyenda de 10.5 px y #F0EBE5 de fondo. Actualizado el 23 nov: la Bandeja unificada (alma/bandeja.html, #893) repite la paleta: solo carga fonts.css, fondo #FAF8F6, --tenue #8A8580 y --tenue2 #A39B93, botón negro #1F1F1F y un anillo giratorio (.gira) que el DS prohíbe.",
+   "evidencia": [
+    {
+     "app": "hub",
+     "archivo": "alma/uso.html:15-16",
+     "detalle": "--suave:#8A8580 · --tenue:#A39B93 · --crema:#FAF8F6 · --verde:#2F6B47 · --ambar:#9A6B12 · --arena:#F3EFEA"
+    },
+    {
+     "app": "hub",
+     "archivo": "alma/correos.html",
+     "detalle": "#A39B93 ×7 · #FAF8F6 ×5 · #A6503C ×4 · sin colors.css"
+    },
+    {
+     "app": "hub",
+     "archivo": "alma/agentes.html · alma/reporte.html",
+     "detalle": "#FAF8F6 de fondo · sin colors.css"
+    },
+    {
+     "app": "hub",
+     "archivo": "alma/conexiones.html",
+     "detalle": "carga tokens, pero solo 5 var() y fondo #FAF8F6"
+    },
+    {
+     "app": "hub",
+     "archivo": "alma/inicio.html:172",
+     "detalle": ".areas{background:#FAF8F6} · sin colors.css"
+    },
+    {
+     "app": "ds",
+     "archivo": "tokens/colors.css:28-30,35,39",
+     "detalle": "--bg alabaster #FAFAFA · --fg-muted #6F6867 · --color-success:#3d6b52 · --color-warning:#9a5020"
+    },
+    {
+     "app": "hub",
+     "archivo": "alma/aprendio.html:16-17",
+     "detalle": "pantalla nueva (3 nov): repite --crema:#FAF8F6 · --suave:#8A8580 · --tenue:#A39B93 en su :root"
+    },
+    {
+     "app": "hub",
+     "archivo": "alma/inicio.html (.vj-*, .pp-*)",
+     "detalle": "tarjeta del vuelo y medidor: 40 usos de #8A8580 y #A39B93, en textos de 9 a 12.5 px (3.65:1 y 2.74:1 sobre blanco)"
+    },
+    {
+     "app": "hub",
+     "archivo": "alma/creator.html:10,20-22",
+     "detalle": "solo ../ds/tokens/fonts.css · :root{--suave:#6F6867;--tenue:#A39B93;--arena:#F3EEE9;--vivo:#2F6B4C;--mal:#9E3326}"
+    },
+    {
+     "app": "hub",
+     "archivo": "alma/inicio.html (.eo-*, #800, 18 nov)",
+     "detalle": ".eo-ley{font:600 10.5px;color:#8A8580} · .eo-modo{background:#F0EBE5} · .eo-det .x{color:#A39B93}"
+    },
+    {
+     "app": "hub",
+     "archivo": "alma/bandeja.html:10-18 (#893, 19 nov)",
+     "detalle": "solo ../ds/tokens/fonts.css · :root{--tenue:#8A8580;--tenue2:#A39B93;--fondo:#FAF8F6;--arena:#F3EFEA;--rojo:#D9583A}"
+    },
+    {
+     "app": "hub",
+     "archivo": "alma/bandeja.html:31 y 37",
+     "detalle": ".btn{background:#1F1F1F} · .gira{border:2px solid #E8DCD4;border-top-color:var(--durazno);animation:gira .9s linear infinite}"
+    }
+   ],
+   "vistas": [
+    {
+     "etiqueta": "Design system hoy · con sus tokens",
+     "app": "ds",
+     "alto": 190,
+     "html": "<div class=\"w\"><p class=\"s\">Ajustes</p><h3>Uso de hoy</h3><p class=\"d\">Queda 62 % del cupo de Google.</p><div class=\"e\"><i class=\"o\">Normal</i><i class=\"a\">En reserva</i></div><span class=\"n\">--bg · --fg-muted · --color-success · --color-warning</span></div>",
+     "css": ".w{padding:18px;background:var(--bg);font-family:var(--font-sans);color:var(--fg)}.s{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-muted);margin:0}h3{font-family:var(--font-serif);font-weight:400;font-size:30px;margin:8px 0}.d{font-size:13px;color:var(--fg-muted);margin:0 0 12px}.e i{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px;margin-right:6px;background:#fff}.o{color:var(--color-success)}.a{color:var(--color-warning)}.n{display:block;margin-top:14px;font:11px monospace;color:var(--fg-muted)}"
+    },
+    {
+     "etiqueta": "Alma · Uso, Correos, Agentes, Reporte y Conexiones",
+     "app": "hub",
+     "alto": 190,
+     "html": "<div class=\"w\"><p class=\"s\">Ajustes</p><h3>Uso de hoy</h3><p class=\"d\">Queda 62 % del cupo de Google.</p><div class=\"e\"><i class=\"o\">Normal</i><i class=\"a\">En reserva</i></div><span class=\"n\">#FAF8F6 · #8A8580 · #2F6B47 · #9A6B12</span></div>",
+     "css": ".w{padding:18px;background:#FAF8F6;font-family:var(--font-sans);color:#3E3F3F}.s{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8A8580;margin:0}h3{font-family:var(--font-serif);font-weight:400;font-size:30px;margin:8px 0}.d{font-size:13px;color:#8A8580;margin:0 0 12px}.e i{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px;margin-right:6px;background:#fff}.o{color:#2F6B47}.a{color:#9A6B12}.n{display:block;margin-top:14px;font:11px monospace;color:#8A8580}"
+    }
+   ]
+  },
+  {
+   "id": "P-2026-10-26-06",
+   "titulo": "Buscador de listas: píldora en Hub y Mi, caja de 16px con sombra en Hola; el DS no tiene buscador",
+   "tipo": "componente",
+   "origen": "hub",
+   "apps_con_el_cambio": [
+    "hub",
+    "mi",
+    "hola",
+    "epi"
+   ],
+   "apps_afectadas": [
+    "docs",
+    "grow"
+   ],
+   "estado_en_ds": "no existe",
+   "impacto": "medio",
+   "recomendacion": "estandarizar",
+   "motivo": "Cada app dibuja su campo de búsqueda: el Hub y Mi usan una píldora (46px, borde gris cálido, lupa a la izquierda), Hola estrenó el 24 oct un «buscador inteligente» en caja de 16px con borde de 1.5px y sombra propia, y Epi/Docs usan cajas de 10-12px dentro de los selects. El DS solo tiene Input (caja de 14px). Propuesta: un SearchField en components/forms con la píldora del Hub (radio pill, 46px, --divider, --surface) y usarlo en todas las listas. Actualizado el 23 nov: el escritorio del Hub estrena el Buscador de Alma (⌘K): píldora de 48 px en vidrio sobre el atardecer, resultados agrupados con etiqueta en mayúsculas y filas de 48 px con ícono. Es la versión más completa y la mejor base para un SearchField del DS; sus grises #9A938E y #8F8883 (3.0 y 3.4:1) deberían pasar a --fg-muted.",
+   "evidencia": [
+    {
+     "app": "hub",
+     "archivo": "index.html:739",
+     "detalle": "<label style=\"…border:1px solid #D8D4CE; border-radius:999px; background:#FFFFFF; padding:0 16px; height:46px\"> · placeholder «Buscar reserva, huésped o propiedad…»"
+    },
+    {
+     "app": "mi",
+     "archivo": "conta.jsx:398",
+     "detalle": "border: \"1px solid var(--warm-grey)\", borderRadius: 999, padding: \"8px 14px\", background: \"var(--alabaster)\""
+    },
+    {
+     "app": "hola",
+     "archivo": "app/screens-admin.jsx:2443",
+     "detalle": "border: 1.5px solid …, borderRadius: 16, padding: \"13px 16px\", boxShadow: \"0 4px 18px rgba(62,63,63,.06)\""
+    },
+    {
+     "app": "epi",
+     "archivo": "app.jsx:9711",
+     "detalle": "buscador del select: background C.surfaceWarm, borderRadius:12, padding:\"10px 12px\""
+    },
+    {
+     "app": "ds",
+     "archivo": "components/forms/Input.jsx",
+     "detalle": "Input box: borderRadius var(--r-md) (14), borde var(--divider), sin variante de búsqueda"
+    },
+    {
+     "app": "hub",
+     "archivo": "js/alma-escritorio.js:151-166 (#952, 21 nov)",
+     "detalle": ".esc-busca .campo{height:48px;border-radius:24px;background:rgba(255,253,251,.3);backdrop-filter:blur(22px)} · .gr 10.5px #9A938E · .fila small 12px #8F8883"
+    }
+   ],
+   "vistas": [
+    {
+     "etiqueta": "Design system hoy · Input con ícono (caja 14px)",
+     "app": "ds",
+     "alto": 120,
+     "html": "<label class=\"f\"><span class=\"i\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4.5 4.5\"/></svg></span><input placeholder=\"Buscar reserva, huésped o propiedad…\"></label>",
+     "css": ".f{position:relative;display:flex;align-items:center;max-width:420px}.i{position:absolute;left:15px;color:var(--fg-muted);display:flex}input{width:100%;box-sizing:border-box;font-family:var(--font-sans);font-size:var(--t-body);letter-spacing:var(--tr-normal);color:var(--fg);padding:14px 16px 14px 42px;background:var(--surface);border:1px solid var(--divider);border-radius:var(--r-md);outline:none}"
+    },
+    {
+     "etiqueta": "Hub · Mi (píldora 46px)",
+     "app": "hub",
+     "alto": 120,
+     "html": "<label class=\"f\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6F6867\" stroke-width=\"1.6\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4.5 4.5\"/></svg><input placeholder=\"Buscar reserva, huésped o propiedad…\"></label>",
+     "css": ".f{display:flex;align-items:center;gap:10px;border:1px solid #D8D4CE;border-radius:999px;background:#FFFFFF;padding:0 16px;height:46px;max-width:420px}input{flex:1;border:0;outline:none;background:transparent;font-family:var(--font-sans);font-size:14px;letter-spacing:.02em;color:var(--fg)}"
+    },
+    {
+     "etiqueta": "Hola · buscador inteligente (caja 16px, borde 1.5, sombra)",
+     "app": "hola",
+     "alto": 120,
+     "html": "<label class=\"f\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3E3F3F\" stroke-width=\"1.6\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4.5 4.5\"/></svg><input placeholder=\"Ej.: Brunelo parqueo · Brunelo 705 · 705 wifi\"></label>",
+     "css": ".f{display:flex;align-items:center;gap:10px;max-width:420px;background:#fff;border:1.5px solid #D8D4CE;border-radius:16px;padding:13px 16px;box-shadow:0 4px 18px rgba(62,63,63,.06)}input{flex:1;border:0;outline:none;background:transparent;font-family:var(--font-sans);font-size:15px;letter-spacing:.01em;color:var(--fg)}"
+    }
+   ]
+  },
+  {
+   "id": "P-2026-11-05-05",
+   "titulo": "Tamaño mínimo de toque: Hub y Hola ya exigen 44 px, pero el design system no tiene token y su propio Button mide 33",
+   "tipo": "token",
+   "origen": "hub",
+   "apps_con_el_cambio": [
+    "hub",
+    "hola"
+   ],
+   "apps_afectadas": [
+    "hub",
+    "epi",
+    "mi",
+    "docs",
+    "grow"
+   ],
+   "estado_en_ds": "distinto",
+   "impacto": "medio",
+   "recomendacion": "estandarizar",
+   "motivo": "ESTANDARES.md pide 44 px y el Hub ya lo resolvió con una clase reutilizable: .sa-toque agranda el área de toque a 44 × 44 con un ::after invisible, sin cambiar cómo se ve el botón (9-nov, 7 botones de la bandeja y la conversación). Hola lo adoptó el 5-nov. El Button del DS sigue en 33 px (sm) y 42 (md). Propongo --tap-min:44px en tokens, min-height en Button, Input y Chip, y subir .sa-toque al DS como la forma oficial de dar 44 px a un botón que se ve más chico. Actualizado el 23 nov: Hola suma una tercera forma (19 nov, #45): minHeight:44 con margen negativo para no agrandar la fila, en Saltar, Abrirlo, Siguiente y «Ver mi espacio». Tres apps, tres trucos: más razón para un --tap-min y una sola clase.",
+   "evidencia": [
+    {
+     "app": "hub",
+     "archivo": "index.html:62-65 (9-nov, e6431b3)",
+     "detalle": ".sa-toque::after{content:\"\";position:absolute;top:min(0px,calc(50% - 22px));…} en el avatar, Anterior/Siguiente (34×32), «Resuelta» y «Más acciones» (34×34)"
+    },
+    {
+     "app": "hub",
+     "archivo": "404.html (12-nov)",
+     "detalle": "button{min-height:44px} en la página de paso de los enlaces cortos"
+    },
+    {
+     "app": "hub",
+     "archivo": "ESTANDARES.md:33",
+     "detalle": "«los botones miden al menos 44 px»"
+    },
+    {
+     "app": "hub",
+     "archivo": "alma/agentes.html · alma/inicio.html (#460)",
+     "detalle": "«App de Alma (ronda): botones de 44 px»; .ajustes::after amplía el área de toque"
+    },
+    {
+     "app": "hola",
+     "archivo": "app/primitives.jsx (5-nov, «botones de 44 px»)",
+     "detalle": "minHeight: 44 en DocUploader y TopBar; padding 8 + margin -8 para no mover el dibujo"
+    },
+    {
+     "app": "ds",
+     "archivo": "components/core/Button.jsx:11-15",
+     "detalle": "SIZES sin altura mínima: sm 33 px · md 42 px (medido en Chromium)"
+    },
+    {
+     "app": "ds",
+     "archivo": "components/navigation/BottomNav.jsx:7",
+     "detalle": "«Alturas de toque mínimo 44px»: el único lugar del DS que lo dice"
+    },
+    {
+     "app": "mi",
+     "archivo": "avanzado.jsx:85",
+     "detalle": ".av-rowbtn{width:30px;height:30px}"
+    },
+    {
+     "app": "epi",
+     "archivo": "app.jsx:13540",
+     "detalle": "CHIP{minHeight:30}"
+    },
+    {
+     "app": "hub",
+     "archivo": "index.html (.cp-pill)",
+     "detalle": "min-height:36px, en una pantalla nueva del 4 nov"
+    },
+    {
+     "app": "hola",
+     "archivo": "app/tutorials.jsx:110-127 (#45)",
+     "detalle": "minWidth:44, minHeight:44, margin:\"-12px -10px -12px 0\" /* 44 px para el dedo sin agrandar la fila */"
+    }
+   ],
+   "vistas": [
+    {
+     "etiqueta": "Design system hoy",
+     "app": "ds",
+     "alto": 208,
+     "html": "<div class=\"w\"><p class=\"et\">Button · alturas reales del design system</p><div class=\"r\"><span class=\"z\"><b class=\"s\">Guardar</b><small>sm · 33 px</small></span><span class=\"z\"><b class=\"m\">Guardar</b><small>md · 42 px</small></span></div><p class=\"et\" style=\"margin-top:14px\">La regla de 44 px solo aparece en BottomNav.</p></div>",
+     "css": ".w{padding:18px;background:var(--bg);font-family:var(--font-sans);color:var(--fg);box-sizing:border-box}.et{font-size:11px;color:var(--fg-muted);margin:0 0 8px}.g{margin-bottom:14px}.r{display:flex;gap:18px;align-items:flex-end}.z{display:flex;flex-direction:column;align-items:center;gap:6px}.z small{font-size:11px;color:var(--fg-muted)}b{display:inline-flex;align-items:center;box-sizing:border-box;background:var(--fg);color:var(--accent-contrast);border-radius:var(--r-pill);font-weight:500;letter-spacing:var(--tr-wide);text-transform:uppercase}.s{height:33px;padding:0 20px;font-size:10.5px}.m{height:42px;padding:0 28px;font-size:11.5px}"
+    },
+    {
+     "etiqueta": "Hub y demás apps",
+     "app": "hub",
+     "alto": 280,
+     "html": "<div class=\"w\"><p class=\"et\">Hub · ronda del 4 nov: todo a 44 px</p><div class=\"r\"><span class=\"z\"><b class=\"k\">Listo</b><small>.vj-btn · 44 px</small></span><span class=\"z\"><b class=\"k o\">Quitar</b><small>.fila .quitar · 44 px</small></span></div><p class=\"et\" style=\"margin-top:14px\">Sigue por debajo</p><div class=\"r\"><span class=\"z\"><i class=\"x\">✎</i><small>Mi .av-rowbtn · 30</small></span><span class=\"z\"><b class=\"c\">Zona 10</b><small>Hub .cp-pill · 36</small></span><span class=\"z\"><b class=\"c e\">Copiar</b><small>Epi CHIP · 30</small></span></div></div>",
+     "css": ".w{padding:18px;background:var(--bg);font-family:var(--font-sans);color:var(--fg);box-sizing:border-box}.et{font-size:11px;color:var(--fg-muted);margin:0 0 8px}.g{margin-bottom:14px}.r{display:flex;gap:18px;align-items:flex-end}.z{display:flex;flex-direction:column;align-items:center;gap:6px}.z small{font-size:11px;color:var(--fg-muted)}b{display:inline-flex;align-items:center;box-sizing:border-box;background:var(--fg);color:var(--accent-contrast);border-radius:var(--r-pill);font-weight:500;letter-spacing:var(--tr-wide);text-transform:uppercase}.s{height:33px;padding:0 20px;font-size:10.5px}.m{height:42px;padding:0 28px;font-size:11.5px}.k{height:44px;padding:0 16px;background:#3E3F3F;color:#FAFAFA;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none}.k.o{background:rgba(62,63,63,.08);color:#3E3F3F;border-radius:12px}.x{font-style:normal;display:grid;place-items:center;width:30px;height:30px;box-sizing:border-box;border-radius:999px;border:1px solid var(--accent);background:var(--accent-tint);font-size:12px}.c{height:36px;padding:0 13px;background:#fff;color:#3E3F3F;border:1px solid #D8D4CE;font-size:12.5px;letter-spacing:0;text-transform:none}.c.e{height:30px;padding:0 10px;font-size:10.5px;color:var(--fg-subtle)}"
+    },
+    {
+     "etiqueta": "Hub · .sa-toque (área invisible punteada)",
+     "app": "hub",
+     "alto": 200,
+     "html": "<div class='w'><div class='bar'><span class='pie'>Conversación 3 de 12</span><div class='grp'><button class='b t'><svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'><path d='M15 6l-6 6 6 6'/></svg></button><span class='n'>3/12</span><button class='b t'><svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'><path d='M9 6l6 6-6 6'/></svg></button></div><button class='res t'>Resuelta</button><button class='mas t'>···</button></div><p class='nota'>Se ven de 32–34 px; el toque mide 44 × 44 (línea punteada, solo para la vista).</p></div>",
+     "css": ".w{padding:28px 20px;background:var(--bg);font-family:var(--font-sans);display:flex;flex-direction:column;gap:22px}.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.pie{font-size:10.5px;letter-spacing:.05em;color:var(--fg-muted)}.grp{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:999px;background:var(--bg-alt)}.b{width:34px;height:32px;border-radius:999px;border:none;background:transparent;display:grid;place-items:center;color:var(--fg)}.n{min-width:44px;text-align:center;font-size:11px;color:var(--fg-muted)}.res{min-height:34px;padding:0 11px;border:1px solid var(--divider);background:var(--surface);border-radius:999px;font:600 10.5px var(--font-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--fg)}.mas{width:34px;height:34px;border-radius:50%;border:1px solid var(--divider);background:var(--surface);color:var(--fg);font-size:12px}.t{position:relative}.t::after{content:'';position:absolute;top:min(0px,calc(50% - 22px));bottom:min(0px,calc(50% - 22px));left:min(0px,calc(50% - 22px));right:min(0px,calc(50% - 22px));outline:1px dashed var(--accent);border-radius:6px}.nota{margin:0;font-size:11px;letter-spacing:.04em;color:var(--fg-muted)}"
+    }
+   ]
+  }
+ ]
+}
