@@ -224,7 +224,7 @@ selector global. Fechas en español corto (`14 ago 2026`).
 | `SKILL.md` | Envoltura de Agent Skill para usar este sistema desde Claude Code. |
 | `github.md` | Asociación con los repos fuente y registro de sincronización. |
 | `thumbnail.html` | Tile de marca del sistema. |
-| `tokens/` | `fonts` · `colors` · `typography` · `spacing` · `radius-shadow` · `motion` · `domain` · `glass` (vidrio líquido y bento vivo) · `base` |
+| `tokens/` | `fonts` · `colors` · `typography` · `spacing` · `radius-shadow` · `motion` · `domain` · `glass` (vidrio líquido y bento vivo) · `base` · `roca.json` (los tokens de la roca de Alma: copia exacta de `ds/tokens/roca.json` del Hub, que es su fuente; no se edita aquí) |
 | `fonts/` | Valky Light / Regular / Semibold / Bold (OTF, self-hosted). |
 | `assets/` | Logos (SVG/JPEG/PNG), `brushstroke.svg`, `star.svg`, `glyphs/`, `photos/`, `brand/`, fotografía lifestyle y merch. |
 | `guidelines/` | 21 tarjetas specimen de fundamentos (Colors, Type, Spacing, Brand). |
