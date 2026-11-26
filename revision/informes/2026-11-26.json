@@ -1,0 +1,326 @@
+[
+ {
+  "id": "P-2026-11-26-01",
+  "titulo": "La lista de Alma estrena un color para cada área (Operativo verde, Administrativo azul, Financiero oro) y el design system no los tiene",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hola",
+   "epi",
+   "mi",
+   "docs",
+   "grow"
+  ],
+  "estado_en_ds": "no existe",
+  "impacto": "medio",
+  "recomendacion": "estandarizar",
+  "motivo": "Las tres áreas ya son palabras de todo Spacio AM y van a aparecer en más pantallas. Hoy sus colores viven a mano en alma/lista.html y en letra de 10.5 px el verde (4.36:1), el oro (4.32:1) y el rojo de Urgente (4.03:1) no llegan a 4.5:1. Propuesta: tokens --area-operativo/-administrativo/-financiero (fondo + texto) con la fórmula de la capa de dominio, el azul = --color-info y Urgente = --color-error.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "alma/lista.html",
+    "detalle": ":root --verde:#3E7A4F; --verde-f:#E4F0E5; --azul:#3D5E8C; --azul-f:#E4EBF4; --oro:#8A6A1E; --oro-f:#F5EDD6; --rojo:#C9452B; --rojo-f:#FBE7E1"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/lista.html",
+    "detalle": ".tag.operativo / .administrativo / .financiero y .area.* h3 (10.5–11 px, 700, mayúsculas)"
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/domain.css",
+    "detalle": "solo hay categorías de EPI (--dom-*); ninguna para las áreas"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Hub · La lista hoy",
+    "app": "hub",
+    "alto": 230,
+    "css": "body{margin:0;padding:16px;background:var(--bg);font-family:var(--font-sans),Montserrat,sans-serif;color:var(--fg)}.w{display:flex;flex-direction:column;gap:12px}.r{display:flex;gap:6px;flex-wrap:wrap}.t{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}\n.op{background:#E4F0E5;color:#3E7A4F}.ad{background:#E4EBF4;color:#3D5E8C}.fi{background:#F5EDD6;color:#8A6A1E}.ur{background:#FBE7E1;color:#C9452B}\n.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.c{background:#fff;border:1px solid var(--color-warm-grey);border-radius:var(--r-lg,20px);padding:12px}.c h3{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.c b{display:block;font:400 34px/1 var(--font-serif),Georgia,serif;margin-top:6px}.c span{font-size:11px;color:var(--fg-muted)}.k{font-size:10px;color:var(--fg-muted)}",
+    "html": "<div class=\"w\"><div class=\"r\"><span class=\"t ur\">Urgente</span><span class=\"t op\">Operativo</span><span class=\"t ad\">Administrativo</span><span class=\"t fi\">Financiero</span></div>\n<div class=\"g\"><div class=\"c\"><h3 class=\"op\" style=\"background:none\">Operativo</h3><b>4</b><span>Llegada 1104 sin limpieza</span></div><div class=\"c\"><h3 class=\"ad\" style=\"background:none\">Administrativo</h3><b>2</b><span>Contrato Brunelo por firmar</span></div><div class=\"c\"><h3 class=\"fi\" style=\"background:none\">Financiero</h3><b>3</b><span>Depósito Q 4,850 sin cuadrar</span></div></div><div class=\"k\">Verde 4.36:1 · Oro 4.32:1 · Urgente 4.03:1 (no pasan AA en letra chica)</div></div>"
+   },
+   {
+    "etiqueta": "Propuesta para el design system",
+    "app": "ds",
+    "alto": 230,
+    "css": "body{margin:0;padding:16px;background:var(--bg);font-family:var(--font-sans),Montserrat,sans-serif;color:var(--fg)}.w{display:flex;flex-direction:column;gap:12px}.r{display:flex;gap:6px;flex-wrap:wrap}.t{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}\n.op{background:#E4F0E5;color:#3B754C}.ad{background:var(--color-info-tint);color:var(--color-info)}.fi{background:#F5EDD6;color:#84651D}.ur{background:var(--color-error-tint);color:var(--color-error)}\n.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.c{background:#fff;border:1px solid var(--color-warm-grey);border-radius:var(--r-lg,20px);padding:12px}.c h3{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.c b{display:block;font:400 34px/1 var(--font-serif),Georgia,serif;margin-top:6px}.c span{font-size:11px;color:var(--fg-muted)}.k{font-size:10px;color:var(--fg-muted)}",
+    "html": "<div class=\"w\"><div class=\"r\"><span class=\"t ur\">Urgente</span><span class=\"t op\">Operativo</span><span class=\"t ad\">Administrativo</span><span class=\"t fi\">Financiero</span></div>\n<div class=\"g\"><div class=\"c\"><h3 class=\"op\" style=\"background:none\">Operativo</h3><b>4</b><span>Llegada 1104 sin limpieza</span></div><div class=\"c\"><h3 class=\"ad\" style=\"background:none\">Administrativo</h3><b>2</b><span>Contrato Brunelo por firmar</span></div><div class=\"c\"><h3 class=\"fi\" style=\"background:none\">Financiero</h3><b>3</b><span>Depósito Q 4,850 sin cuadrar</span></div></div><div class=\"k\">--area-operativo-fg #3B754C 4.67:1 · --area-administrativo = --color-info · --area-financiero-fg #84651D 4.65:1 · Urgente = --color-error</div></div>"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-11-26-02",
+  "titulo": "Control segmentado: Grow lo arregló dentro de su copia del design system (ya no se aplasta en teléfonos chicos) y el original sigue igual",
+  "tipo": "componente",
+  "origen": "grow",
+  "apps_con_el_cambio": [
+   "grow"
+  ],
+  "apps_afectadas": [
+   "hub",
+   "hola",
+   "epi",
+   "mi",
+   "docs"
+  ],
+  "estado_en_ds": "obsoleto",
+  "impacto": "medio",
+  "recomendacion": "estandarizar",
+  "motivo": "En un teléfono de 320–375 px los cuatro filtros de Grow (Todas · Por hacer · En progreso · Completadas) se aplastaban y se salían de la píldora. Grow lo arregló editando su _ds_bundle.js: la píldora se desliza de lado, los botones no se encogen y marcan aria-pressed. Si no sube a components/navigation/Segmented.jsx, la próxima copia del design system borra el arreglo y las demás apps siguen con el problema.",
+  "evidencia": [
+   {
+    "app": "grow",
+    "archivo": "_ds/…/_ds_bundle.js (Segmented)",
+    "detalle": "+ maxWidth:\"100%\", overflowX:\"auto\", scrollbarWidth:\"none\" · botón: + flexShrink:0, + \"aria-pressed\": active (PR #43)"
+   },
+   {
+    "app": "ds",
+    "archivo": "components/navigation/Segmented.jsx",
+    "detalle": "display:inline-flex sin overflow ni flexShrink; sin aria-pressed"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy (300 px)",
+    "app": "ds",
+    "alto": 150,
+    "css": "body{margin:0;padding:16px;background:var(--bg);font-family:var(--font-sans),Montserrat,sans-serif;color:var(--fg)}.tel{width:300px;border:1px solid var(--color-warm-grey);border-radius:18px;padding:12px;background:var(--surface);overflow:hidden}.s{display:inline-flex;padding:3px;background:var(--bg-alt);border-radius:999px;gap:2px}.s b{border:0;padding:9px 16px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--fg-muted)}.s b.on{background:var(--bg);color:var(--fg);box-shadow:0 1px 2px rgba(62,63,63,.08)}.k{font-size:10.5px;color:var(--fg-muted);margin-top:10px}.s{max-width:100%}.s b{flex-shrink:1;overflow:hidden;text-overflow:clip;padding:9px 8px}",
+    "html": "<div class=\"tel\"><div class=\"s\"><b class=\"on\">Todas</b><b>Por hacer</b><b>En progreso</b><b>Completadas</b></div><div class=\"k\">Los botones se encogen y el texto se corta</div></div>"
+   },
+   {
+    "etiqueta": "Grow (arreglado)",
+    "app": "grow",
+    "alto": 150,
+    "css": "body{margin:0;padding:16px;background:var(--bg);font-family:var(--font-sans),Montserrat,sans-serif;color:var(--fg)}.tel{width:300px;border:1px solid var(--color-warm-grey);border-radius:18px;padding:12px;background:var(--surface);overflow:hidden}.s{display:inline-flex;padding:3px;background:var(--bg-alt);border-radius:999px;gap:2px}.s b{border:0;padding:9px 16px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--fg-muted)}.s b.on{background:var(--bg);color:var(--fg);box-shadow:0 1px 2px rgba(62,63,63,.08)}.k{font-size:10.5px;color:var(--fg-muted);margin-top:10px}.s{max-width:100%;overflow-x:auto;scrollbar-width:none}.s b{flex-shrink:0}",
+    "html": "<div class=\"tel\"><div class=\"s\"><b class=\"on\">Todas</b><b>Por hacer</b><b>En progreso</b><b>Completadas</b></div><div class=\"k\">Se desliza de lado; cada botón conserva su ancho · aria-pressed</div></div>"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-11-26-03",
+  "titulo": "Las 4 salidas de una decisión (Hacer · Posponer · Pasar a alguien · Descartar): botonera nueva en La lista, sin pieza en el design system",
+  "tipo": "componente",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hola",
+   "epi",
+   "mi",
+   "docs",
+   "grow"
+  ],
+  "estado_en_ds": "no existe",
+  "impacto": "medio",
+  "recomendacion": "estandarizar",
+  "motivo": "Es la forma en que Alma pide decidir algo y se usa dos veces en la misma página (Tablero y Recorrido). Está hecha a mano: «Hacer» en #3E3F3F escrito directo, «Posponer» en durazno #B5624E (4.11:1 sobre el fondo, no pasa AA en 12.5 px) y casillas de radio 16 sobre arena #F3EFEA. Propuesta: componente DecisionActions en components/core con --fg, --color-attention-text (4.93:1) y --bg-alt.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "alma/lista.html",
+    "detalle": ".salidas{grid 4 col; gap 8} .salidas button{min-height:56px;border-radius:16px;background:var(--arena)} .hacer{background:#3E3F3F} .pos{color:var(--durazno-t)} .pasar{color:var(--azul)}"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/lista.html",
+    "detalle": ".rec-bot{grid-template-columns:1fr 1.4fr 1fr} (Recorrido) reutiliza la misma receta"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Hub · La lista hoy",
+    "app": "hub",
+    "alto": 200,
+    "css": "body{margin:0;padding:16px;background:var(--bg);font-family:var(--font-sans),Montserrat,sans-serif;color:var(--fg)}.c{background:#fff;border:1px solid var(--color-warm-grey);border-radius:24px;padding:16px;max-width:520px}.tt{font:400 22px/1.15 var(--font-serif),Georgia,serif;margin:0 0 4px}.p{font-size:12.5px;color:var(--fg-muted)}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.g b{min-height:56px;border-radius:16px;background:#F3EFEA;font-size:12.5px;font-weight:600;display:grid;place-items:center}.g .h{background:#3E3F3F;color:#fff}.g .po{color:#B5624E}.g .pa{color:#3D5E8C}",
+    "html": "<div class=\"c\"><div class=\"tt\">Llegada 1104 sin limpieza asignada</div><div class=\"p\">Entra hoy a las 15:00 · Reserva Airbnb · 2 huéspedes</div><div class=\"g\"><b class=\"h\">Hacer</b><b class=\"po\">Posponer</b><b class=\"pa\">Pasar a alguien</b><b>Descartar</b></div><div class=\"p\" style=\"margin-top:8px;font-size:10.5px\">Posponer #B5624E · 4.11:1 (no pasa AA)</div></div>"
+   },
+   {
+    "etiqueta": "Propuesta con tokens",
+    "app": "ds",
+    "alto": 200,
+    "css": "body{margin:0;padding:16px;background:var(--bg);font-family:var(--font-sans),Montserrat,sans-serif;color:var(--fg)}.c{background:#fff;border:1px solid var(--color-warm-grey);border-radius:24px;padding:16px;max-width:520px}.tt{font:400 22px/1.15 var(--font-serif),Georgia,serif;margin:0 0 4px}.p{font-size:12.5px;color:var(--fg-muted)}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.g b{min-height:56px;border-radius:16px;background:#F3EFEA;font-size:12.5px;font-weight:600;display:grid;place-items:center}.g .h{background:var(--fg);color:#fff}.g .po{color:var(--color-attention-text)}.g .pa{color:#3D5E8C}.g b{background:var(--bg-alt);border-radius:var(--r-md,16px)}.g .pa{color:var(--color-info)}",
+    "html": "<div class=\"c\"><div class=\"tt\">Llegada 1104 sin limpieza asignada</div><div class=\"p\">Entra hoy a las 15:00 · Reserva Airbnb · 2 huéspedes</div><div class=\"g\"><b class=\"h\">Hacer</b><b class=\"po\">Posponer</b><b class=\"pa\">Pasar a alguien</b><b>Descartar</b></div><div class=\"p\" style=\"margin-top:8px;font-size:10.5px\">Posponer = --color-attention-text · 4.93:1 · fondo --bg-alt</div></div>"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-11-02-04",
+  "titulo": "Pantallas nuevas de Alma con paleta propia: fondo #FAF8F6, verde y ámbar a mano, y texto suave que no pasa AA",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hub"
+  ],
+  "estado_en_ds": "distinto",
+  "impacto": "medio",
+  "recomendacion": "revertir",
+  "motivo": "Cinco pantallas nuevas (Uso, Correos, Agentes, Reporte de llamadas y Conexiones) y la capa de áreas del inicio de Alma se pintan con una crema que no está en el DS en lugar de --bg #FAFAFA. Cuatro ni siquiera cargan colors.css; escriben su paleta en :root. El verde y el ámbar son casi los del DS, pero no los mismos. --suave #8A8580 da 3.45:1 y --tenue #A39B93 da 2.59:1 sobre esa crema, en textos de 10 a 13 px. Propongo cargar los tokens y usarlos; si prefieres la crema para Alma, márcala «estandarizar» y va al DS como fondo de la app. Actualizado el 5 nov: se suman Lo que Alma aprendió y la tarjeta del vuelo. Actualizado el 19 nov: el Modo Creator (nuevo) solo carga fonts.css y escribe su paleta en :root (--arena #F3EEE9, --tenue #A39B93), y las órbitas dentro de cada esfera del inicio (#800) suman #8A8580 en la leyenda de 10.5 px y #F0EBE5 de fondo. Actualizado el 23 nov: la Bandeja unificada (alma/bandeja.html, #893) repite la paleta: solo carga fonts.css, fondo #FAF8F6, --tenue #8A8580 y --tenue2 #A39B93, botón negro #1F1F1F y un anillo giratorio (.gira) que el DS prohíbe. Actualizado el 26 nov: La lista de Alma (alma/lista.html, #1045) repite la crema #FAF8F6 y --tenue #8A8580 (3.45:1) en etiquetas de 10.5 px, y suma --durazno-t #B5624E (4.11:1) para texto, cuando el DS ya tiene --color-attention-text #B54D36 (4.93:1). Sus colores de área van aparte en P-2026-11-26-01.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "alma/uso.html:15-16",
+    "detalle": "--suave:#8A8580 · --tenue:#A39B93 · --crema:#FAF8F6 · --verde:#2F6B47 · --ambar:#9A6B12 · --arena:#F3EFEA"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/correos.html",
+    "detalle": "#A39B93 ×7 · #FAF8F6 ×5 · #A6503C ×4 · sin colors.css"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/agentes.html · alma/reporte.html",
+    "detalle": "#FAF8F6 de fondo · sin colors.css"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/conexiones.html",
+    "detalle": "carga tokens, pero solo 5 var() y fondo #FAF8F6"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/inicio.html:172",
+    "detalle": ".areas{background:#FAF8F6} · sin colors.css"
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/colors.css:28-30,35,39",
+    "detalle": "--bg alabaster #FAFAFA · --fg-muted #6F6867 · --color-success:#3d6b52 · --color-warning:#9a5020"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/aprendio.html:16-17",
+    "detalle": "pantalla nueva (3 nov): repite --crema:#FAF8F6 · --suave:#8A8580 · --tenue:#A39B93 en su :root"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/inicio.html (.vj-*, .pp-*)",
+    "detalle": "tarjeta del vuelo y medidor: 40 usos de #8A8580 y #A39B93, en textos de 9 a 12.5 px (3.65:1 y 2.74:1 sobre blanco)"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/creator.html:10,20-22",
+    "detalle": "solo ../ds/tokens/fonts.css · :root{--suave:#6F6867;--tenue:#A39B93;--arena:#F3EEE9;--vivo:#2F6B4C;--mal:#9E3326}"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/inicio.html (.eo-*, #800, 18 nov)",
+    "detalle": ".eo-ley{font:600 10.5px;color:#8A8580} · .eo-modo{background:#F0EBE5} · .eo-det .x{color:#A39B93}"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/bandeja.html:10-18 (#893, 19 nov)",
+    "detalle": "solo ../ds/tokens/fonts.css · :root{--tenue:#8A8580;--tenue2:#A39B93;--fondo:#FAF8F6;--arena:#F3EFEA;--rojo:#D9583A}"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/bandeja.html:31 y 37",
+    "detalle": ".btn{background:#1F1F1F} · .gira{border:2px solid #E8DCD4;border-top-color:var(--durazno);animation:gira .9s linear infinite}"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/lista.html:19-20",
+    "detalle": "--fondo:#FAF8F6; --tenue:#8A8580; --linea:#EEEAE6; --arena:#F3EFEA; --durazno-t:#B5624E · solo carga fonts.css y esqueleto.css"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy · con sus tokens",
+    "app": "ds",
+    "alto": 190,
+    "html": "<div class=\"w\"><p class=\"s\">Ajustes</p><h3>Uso de hoy</h3><p class=\"d\">Queda 62 % del cupo de Google.</p><div class=\"e\"><i class=\"o\">Normal</i><i class=\"a\">En reserva</i></div><span class=\"n\">--bg · --fg-muted · --color-success · --color-warning</span></div>",
+    "css": ".w{padding:18px;background:var(--bg);font-family:var(--font-sans);color:var(--fg)}.s{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-muted);margin:0}h3{font-family:var(--font-serif);font-weight:400;font-size:30px;margin:8px 0}.d{font-size:13px;color:var(--fg-muted);margin:0 0 12px}.e i{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px;margin-right:6px;background:#fff}.o{color:var(--color-success)}.a{color:var(--color-warning)}.n{display:block;margin-top:14px;font:11px monospace;color:var(--fg-muted)}"
+   },
+   {
+    "etiqueta": "Alma · Uso, Correos, Agentes, Reporte y Conexiones",
+    "app": "hub",
+    "alto": 190,
+    "html": "<div class=\"w\"><p class=\"s\">Ajustes</p><h3>Uso de hoy</h3><p class=\"d\">Queda 62 % del cupo de Google.</p><div class=\"e\"><i class=\"o\">Normal</i><i class=\"a\">En reserva</i></div><span class=\"n\">#FAF8F6 · #8A8580 · #2F6B47 · #9A6B12</span></div>",
+    "css": ".w{padding:18px;background:#FAF8F6;font-family:var(--font-sans);color:#3E3F3F}.s{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8A8580;margin:0}h3{font-family:var(--font-serif);font-weight:400;font-size:30px;margin:8px 0}.d{font-size:13px;color:#8A8580;margin:0 0 12px}.e i{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px;margin-right:6px;background:#fff}.o{color:#2F6B47}.a{color:#9A6B12}.n{display:block;margin-top:14px;font:11px monospace;color:#8A8580}"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-11-19-01",
+  "titulo": "El naranja de Claudio (#FFB25E → #E66A0E) vive escrito a mano en 5 archivos y no está en los tokens",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hub"
+  ],
+  "estado_en_ds": "no existe",
+  "impacto": "medio",
+  "recomendacion": "estandarizar",
+  "motivo": "Claudio ya tiene color propio: un degradado naranja que pinta su página, el Modo Creator (nuevo, 18 nov), su tablero en el inicio de Alma y su halo de voz. Está copiado a mano en cuatro archivos y no existe en tokens/. Además el botón principal pone texto blanco sobre ese naranja (3.26:1 en el borde oscuro, 1.78:1 en el claro), que no pasa AA. Propongo tokens --claudio-1/-2/-texto/-tinte en colors.css (junto al halo de Alma de P-2026-10-29-03) y botón con texto tinta o fondo #9A4A0B. Actualizado el 26 nov: el Registro de proyectos (alma/proyectos.html, #1009) es la quinta copia: --acento #E66A0E, --acento-t #9A4A0B, --acento-f #FFF4EA, con tinta #222222 y línea #EEEEEE en lugar de --fg y --border.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "alma/claudio.html",
+    "detalle": ":root{ --c1:#FFB25E; --c2:#E66A0E; --c-t:#9A4A0B; --c-f:#FFF4EA }"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/creator.html:21",
+    "detalle": "pantalla nueva (#775, 18 nov) repite --c1:#FFB25E; --c2:#E66A0E; --c-t:#9A4A0B; --c-f:#FFF4EA; solo carga fonts.css, no colors.css"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/inicio.html:1130-1191 (.tvc-*)",
+    "detalle": "«con los colores de Claudio (#FFB25E → #E66A0E)»: 12 usos a mano en el tablero de trabajos"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-voz.js:124",
+    "detalle": "HALO_CLAUDIO = linear-gradient(180deg,#FFB25E 0%,#FF9A3C 34%,#F5821F 66%,#E66A0E 100%)"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/creator.html:115 · alma/inicio.html:1191",
+    "detalle": ".b.p / .tvc-acb .p { color:#fff; background:linear-gradient(160deg,#FFB25E,#E66A0E) }: 1.78–3.26:1"
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/colors.css",
+    "detalle": "solo peach #E9826A y peach-neon #F2755A; ningún color de agente (ni Alma ni Claudio)"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/proyectos.html:17-19",
+    "detalle": "--tinta:#222222; --tenue:#8A8A8A; --linea:#EEEEEE; --acento:#E66A0E; --acento-t:#9A4A0B; --acento-f:#FFF4EA; .pil[data-e=\"espera a Juan\"] en naranja"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy · solo peach",
+    "app": "ds",
+    "alto": 190,
+    "html": "<div class='w'><div class='row'><span class='sw' style='background:var(--color-peach,#E9826A)'></span><div><b>--color-peach</b><small>#E9826A · acento gráfico</small></div></div><div class='row'><span class='sw' style='background:var(--color-peach-neon,#F2755A)'></span><div><b>--color-peach-neon</b><small>#F2755A · glow, highlight</small></div></div><p>No hay token para el color de Claudio.</p></div>",
+    "css": "body{margin:0;padding:16px;font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F;background:#FAFAFA}.w{display:grid;gap:12px}.row{display:flex;gap:12px;align-items:center}.sw{width:44px;height:44px;border-radius:14px}b{display:block;font-size:13px;font-weight:600}small{font-size:11.5px;color:#6F6867}p{margin:4px 0 0;font-size:12.5px;color:#6F6867}"
+   },
+   {
+    "etiqueta": "Hub · Claudio en Creator e inicio",
+    "app": "hub",
+    "alto": 230,
+    "html": "<div class='cab'><span class='c'>C</span><div><b>Claudio</b><small>Hub · Reservas</small></div></div><div class='falta'><b>Falta publicar 2 cambios</b><ul><li>Botón «Nueva reserva»</li><li>Tabla de Propiedades</li></ul></div><div class='pie'><button class='b s'>Preparar</button><button class='b p'>Publicar</button><span class='nota'>blanco sobre naranja · 1.78–3.26:1</span></div>",
+    "css": "body{margin:0;padding:16px;font:14px/1.5 Montserrat,system-ui,sans-serif;color:#3E3F3F;background:#F3EEE9}.cab{display:flex;gap:10px;align-items:center;margin-bottom:10px}.c{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;color:#fff;font:600 13px Montserrat;background:linear-gradient(160deg,#FFB25E,#E66A0E);box-shadow:0 0 0 3px rgba(255,178,94,.3)}b{display:block;font-weight:600;font-size:14px}small{font-size:11px;color:#6F6867}.falta{padding:12px 14px;border-radius:16px;background:#FFF4EA;box-shadow:inset 0 0 0 1px rgba(230,106,14,.25)}.falta b{color:#9A4A0B;font-size:13px}.falta ul{margin:6px 0 0;padding:0;list-style:none;display:flex;gap:6px;flex-wrap:wrap}.falta li{padding:6px 10px;border-radius:999px;background:#fff;font-size:11.5px}.pie{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}.b{min-height:46px;padding:0 16px;border:0;border-radius:999px;font:600 13px Montserrat}.b.p{color:#fff;background:linear-gradient(160deg,#FFB25E,#E66A0E)}.b.s{background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px rgba(62,63,63,.1)}.nota{font-size:11px;color:#9E3326}"
+   },
+   {
+    "etiqueta": "Propuesta · tokens de Claudio",
+    "app": "ds",
+    "alto": 200,
+    "html": "<div class='g'><span style='background:#FFB25E'>--claudio-1<br>#FFB25E</span><span style='background:#E66A0E;color:#fff'>--claudio-2<br>#E66A0E</span><span style='background:#9A4A0B;color:#fff'>--claudio-texto<br>#9A4A0B</span><span style='background:#FFF4EA;color:#9A4A0B'>--claudio-tinte<br>#FFF4EA</span></div><div class='pie'><button class='b'>Publicar</button><small>texto tinta sobre el degradado · 5.93:1</small></div>",
+    "css": "body{margin:0;padding:16px;font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F;background:#FAFAFA}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.g span{border-radius:14px;padding:12px 8px;font-size:10.5px;line-height:1.5;font-weight:600}.pie{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}.b{min-height:46px;padding:0 18px;border:0;border-radius:999px;font:600 13px Montserrat;color:#3E3F3F;background:linear-gradient(160deg,#FFB25E,#F5A04A)}small{font-size:11.5px;color:#6F6867}"
+   }
+  ]
+ }
+]
