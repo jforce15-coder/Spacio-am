@@ -5,16 +5,21 @@
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script src="../../_ds_bundle.js"></script>
+<script src="https://hub.spacioam.com/js/sa-nav.js?v=2026-11-26-roca"></script>
 <style>html,body{margin:0;background:var(--bg)}.wrap{width:700px;box-sizing:border-box;padding:16px 26px 20px;display:flex;flex-direction:column;gap:10px}
 .lbl{font-family:var(--font-sans);font-size:9.5px;letter-spacing:var(--tr-eyebrow);text-transform:uppercase;color:var(--fg-muted)}
 .esc{transform-origin:0 0}.row{display:flex;gap:16px;align-items:flex-start}
-.roca{width:200px;height:200px;flex:none;border-radius:50%;background:radial-gradient(circle at 36% 30%,#F3E6DA,#C9B3A2 46%,#8E7666 100%);box-shadow:0 0 0 18px rgba(255,253,251,.12),0 30px 60px -30px rgba(30,20,20,.7)}
+/* La roca real (Una sola roca, Hub #1067): la misma piedra de la web, de js/sa-nav.js del Hub, con los tokens de tokens/roca.json. Sin dibujo propio aquí. */
+.roca{width:200px;height:200px;flex:none;display:grid;place-items:center}
 .est{font-family:var(--font-sans);font-size:13px;color:#FFFDFB;letter-spacing:.04em}
 .btns{display:flex;gap:10px}.btns span{padding:9px 18px;border-radius:999px;font:600 13px var(--font-sans);color:#FFFDFB;background:rgba(255,255,255,.26);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}</style>
 </head><body class="spacio"><div id="root"></div>
 <script type="text/babel">
 const { BentoVivo, GlassTile } = window.SpacioAMDesignSystem_2c08fe;
-const roca = (txt) => <><div className="roca" /><div className="est">{txt}</div><div className="btns"><span>Chat</span><span>Llamada</span></div></>;
+/* SANav.roca pinta la roca de siempre (tamaño «inicio») dentro del lugar: con el logo en reposo y el destello cuando Alma habla.
+   Si sa-nav no carga, el lugar queda vacío (nunca otra roca). */
+const lugar = (hace) => (el) => { if (el && !el.firstChild && window.SANav && SANav.roca) SANav.roca(el, { tam: "inicio", hace }); };
+const roca = (txt) => <><div className="roca" ref={lugar(txt === "Alma habla")} /><div className="est">{txt}</div><div className="btns"><span>Chat</span><span>Llamada</span></div></>;
 /* Reposo: lo que el inicio ya trae, en el orden fijo (Necesita tu sí · Tu agenda · Familia · Avisos · Tus áreas). */
 const reposo = [
   { p: 1, peso: 4, el: <GlassTile kicker="Necesita tu sí" value="2" items={[{ b: "Operación", t: "Cambiar la fecha de una limpieza" }, { b: "Finanzas", t: "Aprobar un depósito a socio" }]} /> },
