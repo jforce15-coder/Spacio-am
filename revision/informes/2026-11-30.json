@@ -1,0 +1,282 @@
+[
+    {
+        "id": "P-2026-11-30-01",
+        "titulo": "Respuestas de Alma (A2UI v1.0): cinco piezas nuevas con su propio negro, gris y verde, y el \u00abEnviar\u00bb del mismo chat es azul",
+        "tipo": "componente",
+        "origen": "hub",
+        "apps_con_el_cambio": [
+            "hub"
+        ],
+        "apps_afectadas": [
+            "hola",
+            "epi",
+            "mi",
+            "docs",
+            "grow"
+        ],
+        "estado_en_ds": "no existe",
+        "impacto": "alto",
+        "recomendacion": "estandarizar",
+        "motivo": "El Hub estren\u00f3 un cat\u00e1logo cerrado de respuestas (TarjetaAccion, Opcion, Campo, Fecha, ElegirVarias) que llega a las 6 apps por la roca. Vive en ds/ui del Hub y en ds/chat.css con colores fuera de los tokens: bot\u00f3n #1F1F1F, apagado #E6E6E6/#8A8A8A, check #CFCFCF y \u00abresuelto\u00bb verde #5F8A5E, mientras el bot\u00f3n de enviar del mismo chat es azul #3B6FD8. Propuesta: subir las cinco piezas a components/ (feedback o una carpeta alma/) con --fg, --bg-alt, --color-success y un solo color de acci\u00f3n.",
+        "evidencia": [
+            {
+                "app": "hub",
+                "archivo": "ds/ui/catalogo-v1.json",
+                "detalle": "components: TarjetaAccion, Opcion, Campo, Fecha, ElegirVarias (#1115)"
+            },
+            {
+                "app": "hub",
+                "archivo": "ds/chat.css",
+                "detalle": ".sa-ui-btn{background:var(--chat-mia-bg)} con --chat-mia-bg:#1F1F1F; .sa-ui-btn--off{background:#E6E6E6;color:#8A8A8A}; .sa-ui-ok{background:#E8F1E7;color:#5F8A5E}; .sa-ui-marca{border:1.5px solid #CFCFCF}"
+            },
+            {
+                "app": "hub",
+                "archivo": "ds/chat.css",
+                "detalle": ".sa-chat-pil .sa-chat-env{background:#3B6FD8} (enviar en el mismo chat)"
+            },
+            {
+                "app": "hub",
+                "archivo": "js/sa-ui.js",
+                "detalle": "pinta las superficies del cat\u00e1logo; js/sa-nav.js (la roca) lo lleva a Hola, Epi, Mi, Docs y Grow"
+            }
+        ],
+        "vistas": [
+            {
+                "etiqueta": "Design system hoy",
+                "app": "ds",
+                "alto": 230,
+                "html": "<div class=\"w\"><div class=\"n\">EL DESIGN SYSTEM NO TIENE TARJETA DE RESPUESTA: SOLO Card + Input + Button SUELTOS</div><div class=\"c\"><p class=\"q\">\u00bfCu\u00e1ndo pasa la limpieza del 1104?</p><input class=\"in\" value=\"Ma\u00f1ana 10:00\"><div class=\"row\"><button class=\"b b2\">Cancelar</button><button class=\"b\">Enviar</button></div></div></div>",
+                "css": ".w{font-family:var(--font-sans,Montserrat),sans-serif;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:10px}\n.c{background:#fff;border:1px solid var(--border,#D8D4CE);border-radius:var(--r-md,12px);padding:14px}\n.q{font-family:var(--font-serif,Valky),serif;font-size:18px;color:var(--fg);margin:0 0 10px}\n.in{width:100%;box-sizing:border-box;min-height:44px;border:1px solid var(--border,#D8D4CE);border-radius:var(--r-md,12px);padding:10px 12px;font:400 14px Montserrat,sans-serif;color:var(--fg);background:var(--bg)}\n.row{display:flex;gap:8px;margin-top:10px;justify-content:flex-end}\n.b{border:0;border-radius:999px;min-height:40px;padding:0 18px;font:600 13px Montserrat,sans-serif;background:var(--fg);color:var(--bg)}\n.b2{background:var(--bg-alt);color:var(--fg)}\n.n{font-size:11px;color:var(--fg-muted,#6F6867);letter-spacing:.04em}"
+            },
+            {
+                "etiqueta": "Hub \u00b7 ElegirVarias, resuelto y Enviar",
+                "app": "hub",
+                "alto": 420,
+                "html": "<div class=\"w\"><div class=\"t\"><div class=\"h\">\u00bfQu\u00e9 propiedades limpia Ana ma\u00f1ana?</div><div class=\"o on\">Apartamento 1104<span class=\"m on\">\u2713</span></div><div class=\"o on\">Apartamento 301<span class=\"m on\">\u2713</span></div><div class=\"o\">Apartamento 1102<span class=\"m\"></span></div><div class=\"p\"><button class=\"b off\">Cancelar</button><button class=\"b\">Listo (2)</button></div></div><div class=\"r\"><span class=\"ok\">\u2713</span><span><b>Resuelto por Ana \u00b7 1104 y 301</b><small>hace 2 min</small></span></div><div class=\"lab\">MISMO CHAT \u00b7 BOT\u00d3N \u00abENVIAR\u00bb (MESSENGER)</div><span class=\"env\">\u27a4</span></div>",
+                "css": ".w{font-family:Montserrat,sans-serif;padding:14px;background:#fff;display:flex;flex-direction:column;gap:10px}\n.t{background:#fff;border-radius:18px;box-shadow:0 2px 6px rgba(0,0,0,.04),0 10px 32px rgba(0,0,0,.09);overflow:hidden}\n.h{padding:12px 14px 6px;font-size:14px;font-weight:600;color:#222}\n.o{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid #EFEFEF;font-size:13.5px;color:#222}\n.o.on{background:#FAF8F6}\n.m{width:22px;height:22px;border-radius:7px;border:1.5px solid #CFCFCF;margin-left:auto;display:grid;place-items:center;color:#fff;font-size:13px}\n.m.on{background:#1F1F1F;border-color:#1F1F1F}\n.p{padding:8px 14px 12px;border-top:1px solid #EFEFEF;display:flex;gap:6px}\n.b{border:0;border-radius:999px;min-height:44px;padding:0 18px;font:600 13.5px Montserrat,sans-serif;background:#1F1F1F;color:#fff;flex:1}\n.off{background:#E6E6E6;color:#8A8A8A}\n.r{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.04),0 10px 32px rgba(0,0,0,.09);font-size:13px;color:#222;align-self:flex-start}\n.ok{width:28px;height:28px;border-radius:50%;background:#E8F1E7;color:#5F8A5E;display:grid;place-items:center;font-weight:700}\n.r small{display:block;color:#8A8A8A;font-size:11px}\n.env{width:40px;height:40px;border-radius:50%;background:#3B6FD8;color:#fff;display:grid;place-items:center;font-size:16px;align-self:flex-end}\n.lab{font-size:10.5px;color:#8A8A8A;letter-spacing:.04em}"
+            }
+        ]
+    },
+    {
+        "id": "P-2026-11-30-02",
+        "titulo": "Avatar de persona: el Hub ya tiene foto, iniciales, aro de color y sello del canal, y el design system no tiene ninguna pieza de avatar",
+        "tipo": "componente",
+        "origen": "hub",
+        "apps_con_el_cambio": [
+            "hub"
+        ],
+        "apps_afectadas": [
+            "hola",
+            "mi",
+            "grow"
+        ],
+        "estado_en_ds": "no existe",
+        "impacto": "medio",
+        "recomendacion": "estandarizar",
+        "motivo": "Con Fotos r\u00e1pidas (#1114) la Bandeja y Conversaciones muestran la cara de cada hu\u00e9sped en dos tama\u00f1os (66 px con aro conic y 50 px con sello de WhatsApp o Airbnb), con iniciales sobre el color de su esfera mientras llega la foto. El aro y el fondo #EDE8E3 est\u00e1n escritos a mano; Hola y Mi tienen su propio avatar de perfil y el chat otro de 28 px. Propuesta: un componente Avatar (tama\u00f1os 28 \u00b7 50 \u00b7 66, foto/iniciales, aro opcional, sello de canal) en components/core.",
+        "evidencia": [
+            {
+                "app": "hub",
+                "archivo": "index.html",
+                "detalle": ".bj-aro{width:66px;background:conic-gradient(... var(--c) ... var(--e) ...)} \u00b7 .bj-aro.bj-sol (degradado de Alma) \u00b7 .bj-hueco > .bj-ini{width:55px;background:#EDE8E3}"
+            },
+            {
+                "app": "hub",
+                "archivo": "index.html",
+                "detalle": ".bj-av{width:50px} \u00b7 .bj-canal{width:19px;border:2px solid #FFFFFF;font-size:8.5px} con canalBg por canal"
+            },
+            {
+                "app": "hub",
+                "archivo": "js/sa-fotos.js",
+                "detalle": "foto chica guardada y precargada; relleno #EDE8E3 (#1114)"
+            },
+            {
+                "app": "hub",
+                "archivo": "ds/chat.css",
+                "detalle": ".sa-chat-avatar{width:28px;background:#EDEAE6}"
+            },
+            {
+                "app": "hola",
+                "archivo": "app/shell.jsx",
+                "detalle": "avatar del men\u00fa con background var(--beige-soft)"
+            },
+            {
+                "app": "mi",
+                "archivo": "sections.jsx",
+                "detalle": "avatar de perfil con foto (objectFit cover)"
+            },
+            {
+                "app": "hub",
+                "archivo": "index.html",
+                "detalle": "ESFERAS: c (aro) y c2 (fondo de las iniciales), p. ej. Prop\u00f3sito #E9826A/#F2B08F; CANAL: WhatsApp #128C7E, Airbnb #FF5A5F"
+            }
+        ],
+        "vistas": [
+            {
+                "etiqueta": "Design system hoy",
+                "app": "ds",
+                "alto": 140,
+                "html": "<div class=\"w\"><p class=\"k\">Sin pieza de avatar</p><div class=\"n\">components/ no tiene Avatar: ni foto, ni iniciales, ni el sello del canal (WhatsApp, Airbnb). Cada app arma el suyo.</div></div>",
+                "css": ".w{font-family:Montserrat,sans-serif;padding:18px;background:var(--bg);color:var(--fg)}\n.n{font-size:12px;color:var(--fg-muted,#6F6867);line-height:1.5}\n.k{font-family:var(--font-serif,Valky),serif;font-size:20px;margin:0 0 8px}"
+            },
+            {
+                "etiqueta": "Hub \u00b7 Bandeja y Conversaciones",
+                "app": "hub",
+                "alto": 260,
+                "html": "<div class=\"w\"><div class=\"fila\"><div><div class=\"aro sol\"><div class=\"hu\"><div class=\"ini\" style=\"background:#F5F3F0;font-size:13px\">\u039bLM\u039b</div></div></div><div class=\"cap\">Alma</div></div><div><div class=\"aro\" style=\"background:conic-gradient(#E9826A 0 360deg)\"><div class=\"hu\"><div class=\"ini\" style=\"background:#F2B08F\">MG</div></div></div><div class=\"cap\">Mar\u00eda G.</div></div><div><div class=\"aro\" style=\"background:conic-gradient(#8FA5C8 0 360deg)\"><div class=\"hu\"><div class=\"ini\" style=\"background:#C2D0E6\">RB</div></div></div><div class=\"cap\">Recepci\u00f3n</div></div></div><div class=\"fila\"><div class=\"av\"><div class=\"ini\" style=\"background:#F2B08F\">MG</div><span class=\"can\" style=\"background:#128C7E\">W</span></div><div class=\"l\"><b>Mar\u00eda Garc\u00eda \u00b7 1104</b><small>\u00bfA qu\u00e9 hora puedo entrar? \u00b7 9:41</small></div></div><div class=\"fila\"><div class=\"av\"><div class=\"ini\" style=\"background:#F0C4C3\">JP</div><span class=\"can\" style=\"background:#FF5A5F\">A</span></div><div class=\"l\"><b>John Parker \u00b7 301</b><small>Reserva de 3 noches \u00b7 Q 2 450</small></div></div></div>",
+                "css": ".w{font-family:Montserrat,sans-serif;padding:16px;background:#FAFAFA;display:flex;flex-direction:column;gap:16px}\n.fila{display:flex;gap:14px;align-items:center}\n.aro{position:relative;width:66px;height:66px;border-radius:50%;padding:2.5px;box-sizing:border-box}\n.sol{background:conic-gradient(from 210deg,#7E98C2,#A9B4CB,#E3BBA2,#E9826A,#C99A93,#8E9DC0,#7E98C2)}\n.hu{width:100%;height:100%;border-radius:50%;background:#FAFAFA;display:grid;place-items:center}\n.ini{width:55px;height:55px;border-radius:50%;display:grid;place-items:center;color:#3E3F3F;font-size:16px;font-weight:600;letter-spacing:.04em}\n.av{position:relative;width:50px;height:50px;flex:none}\n.av .ini{width:50px;height:50px;font-size:15px}\n.can{position:absolute;right:-3px;bottom:-2px;width:19px;height:19px;border-radius:50%;border:2px solid #fff;box-sizing:border-box;display:grid;place-items:center;color:#fff;font-size:8.5px;font-weight:700}\n.l b{display:block;font-size:14px;color:#3E3F3F}.l small{font-size:12px;color:#6F6867}\n.cap{font-size:10.5px;color:#6F6867;text-align:center;margin-top:4px}"
+            }
+        ]
+    },
+    {
+        "id": "P-2026-11-30-03",
+        "titulo": "Pantallas del Kindle: blanco y negro, Georgia y toques de 60 px; una superficie nueva que el design system no contempla",
+        "tipo": "patr\u00f3n",
+        "origen": "hub",
+        "apps_con_el_cambio": [
+            "hub"
+        ],
+        "apps_afectadas": [],
+        "estado_en_ds": "no existe",
+        "impacto": "bajo",
+        "recomendacion": "solo esta app",
+        "motivo": "Las Pantallas del Kindle (#1129, #1133: Alma, Mi, Hola, Todo y M\u00fasica) usan Georgia en vez de Valky/Montserrat, solo negro, blancos y grises #555/#333/#ccc, bordes de 3 px sin radios y nada se mueve, porque el WebKit del Paperwhite 2 no tiene variables, flexbox ni grid. Es una restricci\u00f3n del aparato, no un estilo nuevo: recomiendo guardarla como excepci\u00f3n del Hub (criterio: kindle/ y kdlCss_ en apps-script/kindle.js) y, si quieres, una nota \u00abtinta electr\u00f3nica\u00bb en guidelines/.",
+        "evidencia": [
+            {
+                "app": "hub",
+                "archivo": "kindle/kindle.css",
+                "detalle": "body{font-family:Georgia,Caecilia,Palatino,serif;font-size:30px} \u00b7 .btn{border:3px solid #000;height:72px} \u00b7 .nota{color:#555}"
+            },
+            {
+                "app": "hub",
+                "archivo": "apps-script/kindle.js",
+                "detalle": "kdlCss_(): .cab{border-bottom:3px solid #000} \u00b7 .sec{letter-spacing:2px;text-transform:uppercase;color:#555} \u00b7 .btn.fuerte{background:#000;color:#fff}"
+            },
+            {
+                "app": "hub",
+                "archivo": "alma/kindle.html",
+                "detalle": "la p\u00e1gina para aprobar el Kindle s\u00ed usa Valky y Montserrat (con la paleta propia de las pantallas de Alma, ver P-2026-11-02-04)"
+            }
+        ],
+        "vistas": [
+            {
+                "etiqueta": "Design system hoy (Agenda)",
+                "app": "ds",
+                "alto": 270,
+                "html": "<div class=\"w\"><h1>Hoy</h1><div class=\"f\">Check-in 1104 \u00b7 Mar\u00eda G.<span>15:00</span></div><div class=\"f\">Limpieza 301 \u00b7 Ana<span>11:00</span></div><div class=\"f\">Check-out 1102<span>10:00</span></div><div class=\"b\">Ver reservas</div></div>",
+                "css": ".w{font-family:var(--font-sans,Montserrat),sans-serif;background:var(--bg);color:var(--fg);padding:16px}\nh1{font-family:var(--font-serif,Valky),serif;font-weight:400;font-size:30px;margin:0 0 10px;border-bottom:1px solid var(--border,#D8D4CE);padding-bottom:8px}\n.f{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border,#D8D4CE);font-size:14px}\n.f span{color:var(--fg-muted,#6F6867);font-size:12px}\n.b{margin-top:12px;border-radius:999px;background:var(--fg);color:var(--bg);text-align:center;padding:12px;font-weight:600;font-size:13px}"
+            },
+            {
+                "etiqueta": "Hub \u00b7 Pantalla del Kindle",
+                "app": "hub",
+                "alto": 320,
+                "html": "<div class=\"w\"><div class=\"cab\"><span class=\"t\">Hoy</span><span class=\"h\">lun 30 nov \u00b7 8:15</span></div><div class=\"sec\">Agenda</div><div class=\"f\"><span class=\"hr\">15:00</span><span class=\"a\">Check-in 1104</span><span class=\"fl\">\u203a</span></div><div class=\"f\"><span class=\"hr\">11:00</span><span class=\"a\">Limpieza 301</span><span class=\"fl\">\u203a</span></div><div class=\"f\"><span class=\"hr\">10:00</span><span class=\"a\">Check-out 1102</span><span class=\"fl\">\u203a</span></div><div class=\"btn\">Ver reservas</div></div>",
+                "css": ".w{background:#fff;color:#000;font-family:Georgia,Caecilia,Palatino,'Times New Roman',serif;font-size:18px;line-height:1.2;padding:0 12px}\n.cab{border-bottom:3px solid #000;padding:10px 0 6px;display:flex;justify-content:space-between;align-items:flex-end}\n.cab .t{font-size:32px}.cab .h{font-size:14px;color:#555}\n.sec{border-bottom:2px solid #000;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#555;padding:12px 0 4px}\n.f{display:flex;align-items:center;gap:8px;height:46px;border-bottom:1px solid #000}\n.hr{font-weight:bold;font-size:16px;width:22%}.a{flex:1;font-size:19px}.fl{font-size:23px;color:#555}\n.btn{margin-top:12px;height:52px;line-height:46px;border:3px solid #000;text-align:center;font-size:19px;background:#000;color:#fff}"
+            }
+        ]
+    },
+    {
+        "id": "P-2026-11-02-04",
+        "titulo": "Pantallas nuevas de Alma con paleta propia: fondo #FAF8F6, verde y \u00e1mbar a mano, y texto suave que no pasa AA",
+        "tipo": "token",
+        "origen": "hub",
+        "apps_con_el_cambio": [
+            "hub"
+        ],
+        "apps_afectadas": [
+            "hub"
+        ],
+        "estado_en_ds": "distinto",
+        "impacto": "medio",
+        "recomendacion": "revertir",
+        "motivo": "Cinco pantallas nuevas (Uso, Correos, Agentes, Reporte de llamadas y Conexiones) y la capa de \u00e1reas del inicio de Alma se pintan con una crema que no est\u00e1 en el DS en lugar de --bg #FAFAFA. Cuatro ni siquiera cargan colors.css; escriben su paleta en :root. El verde y el \u00e1mbar son casi los del DS, pero no los mismos. --suave #8A8580 da 3.45:1 y --tenue #A39B93 da 2.59:1 sobre esa crema, en textos de 10 a 13 px. Propongo cargar los tokens y usarlos; si prefieres la crema para Alma, m\u00e1rcala \u00abestandarizar\u00bb y va al DS como fondo de la app. Actualizado el 5 nov: se suman Lo que Alma aprendi\u00f3 y la tarjeta del vuelo. Actualizado el 19 nov: el Modo Creator (nuevo) solo carga fonts.css y escribe su paleta en :root (--arena #F3EEE9, --tenue #A39B93), y las \u00f3rbitas dentro de cada esfera del inicio (#800) suman #8A8580 en la leyenda de 10.5 px y #F0EBE5 de fondo. Actualizado el 23 nov: la Bandeja unificada (alma/bandeja.html, #893) repite la paleta: solo carga fonts.css, fondo #FAF8F6, --tenue #8A8580 y --tenue2 #A39B93, bot\u00f3n negro #1F1F1F y un anillo giratorio (.gira) que el DS proh\u00edbe. Actualizado el 26 nov: La lista de Alma (alma/lista.html, #1045) repite la crema #FAF8F6 y --tenue #8A8580 (3.45:1) en etiquetas de 10.5 px, y suma --durazno-t #B5624E (4.11:1) para texto, cuando el DS ya tiene --color-attention-text #B54D36 (4.93:1). Sus colores de \u00e1rea van aparte en P-2026-11-26-01. Se suma Ajustes \u2192 Kindle (alma/kindle.html, 28-nov).",
+        "evidencia": [
+            {
+                "app": "hub",
+                "archivo": "alma/uso.html:15-16",
+                "detalle": "--suave:#8A8580 \u00b7 --tenue:#A39B93 \u00b7 --crema:#FAF8F6 \u00b7 --verde:#2F6B47 \u00b7 --ambar:#9A6B12 \u00b7 --arena:#F3EFEA"
+            },
+            {
+                "app": "hub",
+                "archivo": "alma/correos.html",
+                "detalle": "#A39B93 \u00d77 \u00b7 #FAF8F6 \u00d75 \u00b7 #A6503C \u00d74 \u00b7 sin colors.css"
+            },
+            {
+                "app": "hub",
+                "archivo": "alma/agentes.html \u00b7 alma/reporte.html",
+                "detalle": "#FAF8F6 de fondo \u00b7 sin colors.css"
+            },
+            {
+                "app": "hub",
+                "archivo": "alma/conexiones.html",
+                "detalle": "carga tokens, pero solo 5 var() y fondo #FAF8F6"
+            },
+            {
+                "app": "hub",
+                "archivo": "alma/inicio.html:172",
+                "detalle": ".areas{background:#FAF8F6} \u00b7 sin colors.css"
+            },
+            {
+                "app": "ds",
+                "archivo": "tokens/colors.css:28-30,35,39",
+                "detalle": "--bg alabaster #FAFAFA \u00b7 --fg-muted #6F6867 \u00b7 --color-success:#3d6b52 \u00b7 --color-warning:#9a5020"
+            },
+            {
+                "app": "hub",
+                "archivo": "alma/aprendio.html:16-17",
+                "detalle": "pantalla nueva (3 nov): repite --crema:#FAF8F6 \u00b7 --suave:#8A8580 \u00b7 --tenue:#A39B93 en su :root"
+            },
+            {
+                "app": "hub",
+                "archivo": "alma/inicio.html (.vj-*, .pp-*)",
+                "detalle": "tarjeta del vuelo y medidor: 40 usos de #8A8580 y #A39B93, en textos de 9 a 12.5 px (3.65:1 y 2.74:1 sobre blanco)"
+            },
+            {
+                "app": "hub",
+                "archivo": "alma/creator.html:10,20-22",
+                "detalle": "solo ../ds/tokens/fonts.css \u00b7 :root{--suave:#6F6867;--tenue:#A39B93;--arena:#F3EEE9;--vivo:#2F6B4C;--mal:#9E3326}"
+            },
+            {
+                "app": "hub",
+                "archivo": "alma/inicio.html (.eo-*, #800, 18 nov)",
+                "detalle": ".eo-ley{font:600 10.5px;color:#8A8580} \u00b7 .eo-modo{background:#F0EBE5} \u00b7 .eo-det .x{color:#A39B93}"
+            },
+            {
+                "app": "hub",
+                "archivo": "alma/bandeja.html:10-18 (#893, 19 nov)",
+                "detalle": "solo ../ds/tokens/fonts.css \u00b7 :root{--tenue:#8A8580;--tenue2:#A39B93;--fondo:#FAF8F6;--arena:#F3EFEA;--rojo:#D9583A}"
+            },
+            {
+                "app": "hub",
+                "archivo": "alma/bandeja.html:31 y 37",
+                "detalle": ".btn{background:#1F1F1F} \u00b7 .gira{border:2px solid #E8DCD4;border-top-color:var(--durazno);animation:gira .9s linear infinite}"
+            },
+            {
+                "app": "hub",
+                "archivo": "alma/lista.html:19-20",
+                "detalle": "--fondo:#FAF8F6; --tenue:#8A8580; --linea:#EEEAE6; --arena:#F3EFEA; --durazno-t:#B5624E \u00b7 solo carga fonts.css y esqueleto.css"
+            },
+            {
+                "app": "hub",
+                "archivo": "alma/kindle.html",
+                "detalle": "sexta p\u00e1gina con la misma paleta: --crema:#FAF8F6; --suave:#8A8580; --tenue:#A39B93; --durazno-t:#B5624E; --arena:#F3EFEA; --rojo:#B54D36 (#1129)"
+            }
+        ],
+        "vistas": [
+            {
+                "etiqueta": "Design system hoy \u00b7 con sus tokens",
+                "app": "ds",
+                "alto": 190,
+                "html": "<div class=\"w\"><p class=\"s\">Ajustes</p><h3>Uso de hoy</h3><p class=\"d\">Queda 62 % del cupo de Google.</p><div class=\"e\"><i class=\"o\">Normal</i><i class=\"a\">En reserva</i></div><span class=\"n\">--bg \u00b7 --fg-muted \u00b7 --color-success \u00b7 --color-warning</span></div>",
+                "css": ".w{padding:18px;background:var(--bg);font-family:var(--font-sans);color:var(--fg)}.s{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-muted);margin:0}h3{font-family:var(--font-serif);font-weight:400;font-size:30px;margin:8px 0}.d{font-size:13px;color:var(--fg-muted);margin:0 0 12px}.e i{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px;margin-right:6px;background:#fff}.o{color:var(--color-success)}.a{color:var(--color-warning)}.n{display:block;margin-top:14px;font:11px monospace;color:var(--fg-muted)}"
+            },
+            {
+                "etiqueta": "Alma \u00b7 Uso, Correos, Agentes, Reporte y Conexiones",
+                "app": "hub",
+                "alto": 190,
+                "html": "<div class=\"w\"><p class=\"s\">Ajustes</p><h3>Uso de hoy</h3><p class=\"d\">Queda 62 % del cupo de Google.</p><div class=\"e\"><i class=\"o\">Normal</i><i class=\"a\">En reserva</i></div><span class=\"n\">#FAF8F6 \u00b7 #8A8580 \u00b7 #2F6B47 \u00b7 #9A6B12</span></div>",
+                "css": ".w{padding:18px;background:#FAF8F6;font-family:var(--font-sans);color:#3E3F3F}.s{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8A8580;margin:0}h3{font-family:var(--font-serif);font-weight:400;font-size:30px;margin:8px 0}.d{font-size:13px;color:#8A8580;margin:0 0 12px}.e i{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px;margin-right:6px;background:#fff}.o{color:#2F6B47}.a{color:#9A6B12}.n{display:block;margin-top:14px;font:11px monospace;color:#8A8580}"
+            }
+        ]
+    }
+]
