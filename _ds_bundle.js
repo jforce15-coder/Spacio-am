@@ -375,6 +375,8 @@ function Button({
     cursor: off ? "not-allowed" : "pointer",
     width: full ? "100%" : "auto",
     whiteSpace: "nowrap",
+    minHeight: "var(--tap-min)",
+    boxSizing: "border-box",
     transition: "background var(--d-fast) var(--ease), box-shadow var(--d-fast) var(--ease), transform var(--d-fast) var(--ease)",
     transform: press && !off ? "scale(0.98)" : "none"
   };

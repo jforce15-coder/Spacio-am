@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "id": "P-2026-12-03-01",
+    "decision": "estandarizar",
+    "nota": "«Todo» en el chat: karaoke con tokens (Valky, vidrio oscuro, palabra en #B54D36).",
+    "quien": "Juan (chat de la revisión)",
+    "fecha": "2026-12-03",
+    "cambios": [
+      "https://github.com/jforce15-coder/Spacio-am/compare/main...claude/revision-2026-12-03",
+      "https://github.com/jforce15-coder/hub-spacioam/compare/main...claude/ds-P-2026-12-03-01"
+    ]
+  },
+  {
+    "id": "P-2026-12-03-02",
+    "decision": "estandarizar",
+    "nota": "«Todo» en el chat: @import primero en fonts.css.",
+    "quien": "Juan (chat de la revisión)",
+    "fecha": "2026-12-03",
+    "cambios": [
+      "https://github.com/jforce15-coder/Spacio-am/compare/main...claude/revision-2026-12-03",
+      "https://github.com/jforce15-coder/docs-spacioam/compare/main...claude/ds-P-2026-12-03-02",
+      "https://github.com/jforce15-coder/grow-spacioam/compare/main...claude/ds-P-2026-12-03-02"
+    ]
+  },
+  {
+    "id": "P-2026-11-05-05",
+    "decision": "estandarizar",
+    "nota": "«Todo» en el chat: --tap-min, .sa-toque y Button de 44 px; CHIP de Epi y .av-rowbtn de Mi.",
+    "quien": "Juan (chat de la revisión)",
+    "fecha": "2026-12-03",
+    "cambios": [
+      "https://github.com/jforce15-coder/Spacio-am/compare/main...claude/revision-2026-12-03",
+      "https://github.com/jforce15-coder/epi-spacioam/compare/main...claude/ds-P-2026-11-05-05",
+      "https://github.com/jforce15-coder/mi-spacioam/compare/main...claude/ds-P-2026-11-05-05"
+    ]
+  },
+  {
+    "id": "P-2026-11-23-01",
+    "decision": "estandarizar (solo la hora)",
+    "nota": "«Todo» en el chat, sobre la opción «Chat: hora legible». Solo la hora de las burbujas; el azul #3B6FD8, «Visto» y el separador siguen pendientes.",
+    "quien": "Juan (chat de la revisión)",
+    "fecha": "2026-12-03",
+    "cambios": [
+      "https://github.com/jforce15-coder/hub-spacioam/compare/main...claude/ds-P-2026-11-23-01"
+    ]
+  }
+]

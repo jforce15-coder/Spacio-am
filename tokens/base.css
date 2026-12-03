@@ -18,3 +18,12 @@ a:hover{color:var(--fg);text-decoration-color:var(--accent)}
 .farol--info{color:var(--color-info);background:var(--color-info-tint)}
 .farol--attention{color:var(--attention-text);background:var(--attention-tint)}
 .farol--pending{color:var(--color-pending);background:var(--color-pending-tint)}
+/* Área de toque de --tap-min sin cambiar el dibujo (P-2026-11-05-05): el botón se ve igual y el dedo atina en 44 × 44. */
+.sa-toque{position:relative}
+.sa-toque::after{content:"";position:absolute;top:min(0px,calc(50% - var(--tap-min)/2));bottom:min(0px,calc(50% - var(--tap-min)/2));left:min(0px,calc(50% - var(--tap-min)/2));right:min(0px,calc(50% - var(--tap-min)/2))}
+/* Subtítulos de Alma, karaoke B (P-2026-12-03-01): dos renglones, el anterior tenue y la palabra que suena resaltada. */
+.sa-subtitulos{box-sizing:border-box;width:min(92vw,420px);padding:14px 18px;border-radius:var(--r-lg);text-align:left;color:#FFFDFB;font:400 21px/1.38 var(--font-serif);letter-spacing:0;background:var(--glass-dark-bg);-webkit-backdrop-filter:var(--glass-dark-blur);backdrop-filter:var(--glass-dark-blur);box-shadow:var(--glass-dark-edge)}
+.sa-subtitulos .ka{opacity:.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sa-subtitulos .kn{white-space:nowrap;overflow:hidden}
+.sa-subtitulos .kf{opacity:.45}
+.sa-subtitulos .kw{background:var(--karaoke-ahora);border-radius:var(--r-sm);padding:0 4px;margin:0 -2px}

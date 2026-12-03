@@ -14,7 +14,8 @@ const SIZES = {
   lg: { padding: "17px 34px", fontSize: 12 }
 };
 
-/* Píldora siempre. El peach NUNCA carga texto (blanco 2.56:1, ink 3.96:1 — ambos fallan):
+/* Mide al menos --tap-min (44 px) de alto en todos los tamaños (P-2026-11-05-05).
+   Píldora siempre. El peach NUNCA carga texto (blanco 2.56:1, ink 3.96:1 — ambos fallan):
    el CTA cálido es tinte peach + borde peach + texto ink. Máximo un primario por vista. */
 export function Button({
   children, variant = "primary", size = "md", icon, iconRight, uppercase = true,
@@ -28,7 +29,7 @@ export function Button({
     fontFamily: "var(--font-sans)", fontWeight: 500, letterSpacing: "var(--tr-wide)",
     textTransform: uppercase ? "uppercase" : "none",
     border: "none", borderRadius: "var(--r-pill)", cursor: off ? "not-allowed" : "pointer",
-    width: full ? "100%" : "auto", whiteSpace: "nowrap",
+    width: full ? "100%" : "auto", whiteSpace: "nowrap", minHeight: "var(--tap-min)", boxSizing: "border-box",
     transition: "background var(--d-fast) var(--ease), box-shadow var(--d-fast) var(--ease), transform var(--d-fast) var(--ease)",
     transform: press && !off ? "scale(0.98)" : "none"
   };
