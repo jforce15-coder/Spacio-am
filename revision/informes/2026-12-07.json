@@ -1,0 +1,251 @@
+[
+ {
+  "id": "P-2026-12-07-01",
+  "titulo": "Pendientes v2: cinco colores nuevos por tipo (Decidir, Probar, Leer, En curso, Elegir) llegan a las 6 apps por la roca",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hub",
+   "hola",
+   "epi",
+   "mi",
+   "docs",
+   "grow"
+  ],
+  "estado_en_ds": "no existe",
+  "impacto": "alto",
+  "recomendacion": "estandarizar",
+  "motivo": "Pendientes v2 vive en js/sa-nav.js, que las seis apps cargan desde hub.spacioam.com, y trae cinco colores escritos a mano para cada tipo. Tres de ellos llevan el número en blanco y no pasan AA (3.1 a 3.5:1). Propuesta: tokens --pend-decidir/probar/leer/curso/elegir que apunten a colores que el design system ya tiene (attention-text, info, graphite, warning, supervision).",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/sa-nav.js",
+    "detalle": "var PV_TIPOS = [[\"decidir\",\"Decidir\",\"#D9674F\"…],[\"probar\",\"Probar\",\"#4F6F9E\"…],[\"leer\",\"Leer\",\"#8E8A86\"…],[\"curso\",\"En curso\",\"#D97A22\"…]]"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-nav.js",
+    "detalle": "var PH_COLOR = { elegir: \"#8C6FA8\", funciona: \"#4F6F9E\", ver: \"#8E8A86\" }"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-nav.js",
+    "detalle": ".san-pv-bd s{…font:700 10px Montserrat…;color:#fff} + s.style.background = t[2] (pvBadges)"
+   },
+   {
+    "app": "hola",
+    "archivo": "index.html",
+    "detalle": "<script src=\"https://hub.spacioam.com/js/sa-nav.js\"> (igual en Epi, Mi, Docs y Grow)"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 340,
+    "html": "<div class=\"pv\"><p class=\"t\">Pendientes</p><div class=\"fila\"><div><span class=\"k\"><i style=\"background:var(--color-pending)\"></i>Por decidir</span><b>Precio de diciembre · 1104</b></div><span class=\"bd\"><s style=\"background:var(--color-pending)\">3</s></span></div><div class=\"fila\"><div><span class=\"k\"><i style=\"background:var(--color-info)\"></i>Info</span><b>Check-in con código · Hola</b></div><span class=\"bd\"><s style=\"background:var(--color-info)\">2</s></span></div><div class=\"fila\"><div><span class=\"k\"><i style=\"background:var(--color-warning)\"></i>Aviso</span><b>Limpieza profunda · 301</b></div><span class=\"bd\"><s style=\"background:var(--color-warning)\">1</s></span></div><p class=\"nota\">El design system solo tiene 5 estados (éxito, error, aviso, info, pendiente); ninguno se llama Decidir, Probar, Leer, En curso ni Elegir.</p></div>",
+    "css": "\n.pv{background:var(--surface,#fff);border-radius:22px;padding:14px 16px;box-shadow:0 12px 40px rgba(62,63,63,.07);max-width:420px}\n.k{display:flex;align-items:center;gap:7px;font:600 9.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6F6867}\n.k i{width:7px;height:7px;border-radius:50%;flex:none}\n.fila{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(62,63,63,.08)}\n.fila:first-of-type{border-top:0}\n.fila div{flex:1;min-width:0}\n.fila b{display:block;font:600 13.5px/1.3 Montserrat,sans-serif;color:#3E3F3F}\n.bd{display:flex;gap:3px}\n.bd s{min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;display:grid;place-items:center;font:700 10px Montserrat,sans-serif;text-decoration:none;color:#fff}\n.t{font:400 22px/1.1 Valky,Georgia,serif;color:#3E3F3F;margin:0 0 8px}\n.nota{margin-top:10px;font:500 11px/1.4 Montserrat,sans-serif;color:#6F6867}\n"
+   },
+   {
+    "etiqueta": "Hub · Pendientes v2 (en las 6 apps)",
+    "app": "hub",
+    "alto": 420,
+    "html": "<div class=\"pv\"><p class=\"t\">Pendientes</p><div class=\"fila\"><div><span class=\"k\"><i style=\"background:#D9674F\"></i>Decidir</span><b>Precio de diciembre · 1104</b></div><span class=\"bd\"><s style=\"background:#D9674F\">3</s></span></div><div class=\"fila\"><div><span class=\"k\"><i style=\"background:#4F6F9E\"></i>Probar</span><b>Check-in con código · Hola</b></div><span class=\"bd\"><s style=\"background:#4F6F9E\">2</s></span></div><div class=\"fila\"><div><span class=\"k\"><i style=\"background:#8E8A86\"></i>Leer</span><b>Reporte semanal de Reservas</b></div><span class=\"bd\"><s style=\"background:#8E8A86\">1</s></span></div><div class=\"fila\"><div><span class=\"k\"><i style=\"background:#D97A22\"></i>En curso</span><b>Limpieza profunda · 301</b></div><span class=\"bd\"><s style=\"background:#D97A22\">1</s></span></div><div class=\"fila\"><div><span class=\"k\"><i style=\"background:#8C6FA8\"></i>Elegir</span><b>Portada del mapa de check-out</b></div><span class=\"bd\"></span></div><p class=\"nota\">Número blanco sobre el color: 3.5 · 5.1 · 3.4 · 3.1 :1 (tres no pasan AA)</p></div>",
+    "css": "\n.pv{background:var(--surface,#fff);border-radius:22px;padding:14px 16px;box-shadow:0 12px 40px rgba(62,63,63,.07);max-width:420px}\n.k{display:flex;align-items:center;gap:7px;font:600 9.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6F6867}\n.k i{width:7px;height:7px;border-radius:50%;flex:none}\n.fila{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(62,63,63,.08)}\n.fila:first-of-type{border-top:0}\n.fila div{flex:1;min-width:0}\n.fila b{display:block;font:600 13.5px/1.3 Montserrat,sans-serif;color:#3E3F3F}\n.bd{display:flex;gap:3px}\n.bd s{min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;display:grid;place-items:center;font:700 10px Montserrat,sans-serif;text-decoration:none;color:#fff}\n.t{font:400 22px/1.1 Valky,Georgia,serif;color:#3E3F3F;margin:0 0 8px}\n.nota{margin-top:10px;font:500 11px/1.4 Montserrat,sans-serif;color:#6F6867}\n"
+   },
+   {
+    "etiqueta": "Propuesta · mismos tipos con tokens",
+    "app": "ds",
+    "alto": 420,
+    "html": "<div class=\"pv\"><p class=\"t\">Pendientes</p><div class=\"fila\"><div><span class=\"k\"><i style=\"background:var(--attention-text)\"></i>Decidir</span><b>Precio de diciembre · 1104</b></div><span class=\"bd\"><s style=\"background:var(--attention-text)\">3</s></span></div><div class=\"fila\"><div><span class=\"k\"><i style=\"background:var(--color-info)\"></i>Probar</span><b>Check-in con código · Hola</b></div><span class=\"bd\"><s style=\"background:var(--color-info)\">2</s></span></div><div class=\"fila\"><div><span class=\"k\"><i style=\"background:var(--color-graphite)\"></i>Leer</span><b>Reporte semanal de Reservas</b></div><span class=\"bd\"><s style=\"background:var(--color-graphite)\">1</s></span></div><div class=\"fila\"><div><span class=\"k\"><i style=\"background:var(--color-warning)\"></i>En curso</span><b>Limpieza profunda · 301</b></div><span class=\"bd\"><s style=\"background:var(--color-warning)\">1</s></span></div><div class=\"fila\"><div><span class=\"k\"><i style=\"background:var(--dom-supervision-fg,#6D3B91)\"></i>Elegir</span><b>Portada del mapa de check-out</b></div><span class=\"bd\"></span></div><p class=\"nota\">Mismos tipos con tokens que ya existen: 5.2 · 6.0 · 5.5 · 5.9 · 7.8 :1, todos pasan AA.</p></div>",
+    "css": "\n.pv{background:var(--surface,#fff);border-radius:22px;padding:14px 16px;box-shadow:0 12px 40px rgba(62,63,63,.07);max-width:420px}\n.k{display:flex;align-items:center;gap:7px;font:600 9.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6F6867}\n.k i{width:7px;height:7px;border-radius:50%;flex:none}\n.fila{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(62,63,63,.08)}\n.fila:first-of-type{border-top:0}\n.fila div{flex:1;min-width:0}\n.fila b{display:block;font:600 13.5px/1.3 Montserrat,sans-serif;color:#3E3F3F}\n.bd{display:flex;gap:3px}\n.bd s{min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;display:grid;place-items:center;font:700 10px Montserrat,sans-serif;text-decoration:none;color:#fff}\n.t{font:400 22px/1.1 Valky,Georgia,serif;color:#3E3F3F;margin:0 0 8px}\n.nota{margin-top:10px;font:500 11px/1.4 Montserrat,sans-serif;color:#6F6867}\n"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-07-02",
+  "titulo": "Modo oscuro: el Tablero oficial y Mapas estrenan cada uno su propia paleta de noche; el design system no tiene tema oscuro",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hub"
+  ],
+  "estado_en_ds": "no existe",
+  "impacto": "medio",
+  "recomendacion": "estandarizar",
+  "motivo": "En tres días nacieron dos modos oscuros distintos: el Tablero oficial cambia solo a vidrio oscuro de noche (12 variables --tbo-*, tinta #F5F0EB) y Mapas usa light-dark() con fondo #1C1B1A y tinta #EFEAE5. El design system solo permite vidrio oscuro en la ventana del GIF. Conviene un único juego de tokens de noche (fondo, tarjeta, tinta, tinta suave, borde, acento) antes de que salga una tercera versión.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/alma-tablero.js",
+    "detalle": ":root[data-tbo-estilo=a]{--tbo-tx:#F5F0EB;--tbo-sub:rgba(245,240,235,.62);--tbo-card:rgba(30,27,27,.55);…--tbo-flip:#2B2928}"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-tablero.js",
+    "detalle": "Estilo Automático: de la puesta al amanecer en Valencia vidrio oscuro (A), con fundido lento (js/alma-fondo.js)"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/mapas.html",
+    "detalle": "--bg:light-dark(#FAF8F6,#1C1B1A);--ink:light-dark(#3E3F3F,#EFEAE5);--mu:light-dark(#6F6867,#A69E97);--card:light-dark(#FFFFFF,#272523);--acc:light-dark(#AF490E,#F0A28E)"
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/glass.css",
+    "detalle": "/* vidrio oscuro: solo la ventana del GIF */ --glass-dark-bg:rgba(28,28,32,.44)"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 290,
+    "html": "<div class=\"fondo\" style=\"background:var(--bg-alt)\"><div class=\"card\" style=\"background:var(--surface);box-shadow:var(--shadow-sm)\"><div class=\"t\" style=\"color:var(--fg-muted)\">Valencia</div><div class=\"h\" style=\"color:var(--fg)\">Reservas de hoy</div><div class=\"s\" style=\"color:var(--fg-muted)\">3 llegadas · 2 salidas</div></div><div class=\"card\" style=\"background:rgba(28,28,32,.44);color:#fff\"><div class=\"t\">--glass-dark-*</div><div class=\"s\" style=\"margin-top:6px\">«Vidrio gris oscuro solo para la ventana del GIF» (tokens/glass.css). No hay tema oscuro.</div></div></div>",
+    "css": "\n.fondo{border-radius:22px;padding:16px;display:grid;gap:12px;max-width:420px}\n.card{border-radius:18px;padding:14px 16px}\n.t{font:600 11.5px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase}\n.h{font:400 21px/1.1 Valky,Georgia,serif;margin:6px 0 2px}\n.s{font:500 12.5px Montserrat,sans-serif}\n.flip{display:flex;gap:6px;align-items:center;margin-top:8px}\n.dig{width:40px;height:54px;border-radius:7px;display:grid;place-items:center;font:600 40px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 10px 18px -10px rgba(0,0,0,.5)}\n.dos{font:600 26px Montserrat,sans-serif}\n.mom{font:500 12px Montserrat,sans-serif;margin-left:6px}\n.btn{display:inline-flex;align-items:center;height:40px;border-radius:999px;padding:0 16px;font:600 14px Montserrat,sans-serif}\n"
+   },
+   {
+    "etiqueta": "Hub · Tablero oficial de noche",
+    "app": "hub",
+    "alto": 340,
+    "html": "<div class=\"fondo\" style=\"background:linear-gradient(165deg,#4E4256,#2F2C3C)\"><div class=\"card\" style=\"background:rgba(30,27,27,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)\"><div class=\"t\" style=\"color:rgba(245,240,235,.62)\">Valencia</div><div class=\"flip\"><span class=\"dig\" style=\"background:#2B2928;color:#F5F0EB\">0</span><span class=\"dig\" style=\"background:#2B2928;color:#F5F0EB\">5</span><span class=\"dos\" style=\"color:#F5F0EB\">:</span><span class=\"dig\" style=\"background:#2B2928;color:#F5F0EB\">3</span><span class=\"dig\" style=\"background:#2B2928;color:#F5F0EB\">0</span><span class=\"mom\" style=\"color:rgba(245,240,235,.62)\">tarde</span></div></div><div class=\"card\" style=\"background:rgba(30,27,27,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)\"><div class=\"h\" style=\"color:#F5F0EB\">Reservas de hoy</div><div class=\"s\" style=\"color:rgba(245,240,235,.62)\">3 llegadas · 2 salidas</div><div style=\"margin-top:10px\"><span class=\"btn\" style=\"background:rgba(255,255,255,.92);color:#1E1C1C\">Pendientes</span></div></div></div>",
+    "css": "\n.fondo{border-radius:22px;padding:16px;display:grid;gap:12px;max-width:420px}\n.card{border-radius:18px;padding:14px 16px}\n.t{font:600 11.5px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase}\n.h{font:400 21px/1.1 Valky,Georgia,serif;margin:6px 0 2px}\n.s{font:500 12.5px Montserrat,sans-serif}\n.flip{display:flex;gap:6px;align-items:center;margin-top:8px}\n.dig{width:40px;height:54px;border-radius:7px;display:grid;place-items:center;font:600 40px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 10px 18px -10px rgba(0,0,0,.5)}\n.dos{font:600 26px Montserrat,sans-serif}\n.mom{font:500 12px Montserrat,sans-serif;margin-left:6px}\n.btn{display:inline-flex;align-items:center;height:40px;border-radius:999px;padding:0 16px;font:600 14px Montserrat,sans-serif}\n"
+   },
+   {
+    "etiqueta": "Hub · Mapas en oscuro",
+    "app": "hub",
+    "alto": 280,
+    "html": "<div class=\"fondo\" style=\"background:#1C1B1A\"><div class=\"card\" style=\"background:#272523;box-shadow:inset 0 0 0 1px #3A3734\"><div class=\"t\" style=\"color:#A69E97\">Mapa · Check-out</div><div class=\"h\" style=\"color:#EFEAE5\">Salida del huésped</div><div class=\"s\" style=\"color:#A69E97\">6 pasos · 2 propuestos por Alma</div><div style=\"margin-top:10px;display:flex;gap:8px\"><span class=\"btn\" style=\"background:#EFEAE5;color:#1C1B1A\">Guardar</span><span class=\"btn\" style=\"background:#E9826A;color:#2B1B14\">Implementar</span></div></div><div class=\"s\" style=\"color:#F0A28E\">--acc oscuro #F0A28E · --ok #8FD0AE · fondo #1C1B1A</div></div>",
+    "css": "\n.fondo{border-radius:22px;padding:16px;display:grid;gap:12px;max-width:420px}\n.card{border-radius:18px;padding:14px 16px}\n.t{font:600 11.5px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase}\n.h{font:400 21px/1.1 Valky,Georgia,serif;margin:6px 0 2px}\n.s{font:500 12.5px Montserrat,sans-serif}\n.flip{display:flex;gap:6px;align-items:center;margin-top:8px}\n.dig{width:40px;height:54px;border-radius:7px;display:grid;place-items:center;font:600 40px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 10px 18px -10px rgba(0,0,0,.5)}\n.dos{font:600 26px Montserrat,sans-serif}\n.mom{font:500 12px Montserrat,sans-serif;margin-left:6px}\n.btn{display:inline-flex;align-items:center;height:40px;border-radius:999px;padding:0 16px;font:600 14px Montserrat,sans-serif}\n"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-07-03",
+  "titulo": "La hora en pantalla: el Hub pasó a 12 horas («5:30 p. m.») con una sola función; Hola y Epi escriben «05:30 p. m.» y Mi, Docs y Grow «17:30»",
+  "tipo": "patrón",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hola",
+   "epi",
+   "mi",
+   "docs",
+   "grow"
+  ],
+  "estado_en_ds": "no existe",
+  "impacto": "alto",
+  "recomendacion": "estandarizar",
+  "motivo": "Juan decidió el 5-dic que toda hora se vea en 12 horas, y el Hub lo resolvió con js/sa-hora.js (SAHora) más una revisión que bloquea los formatos de 24 h. Las otras cinco apps muestran la misma hora de cuatro maneras distintas. Propuesta: guía «La hora» en el design system (texto «5:30 p. m.», reloj «05:30 · tarde», cifras tabulares) y SAHora como pieza compartida para las seis apps.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/sa-hora.js",
+    "detalle": "SAHora.texto(fecha, zona) → «5:30 p. m.» · SAHora.reloj() → { hhmm: «05:30», momento: «tarde» }"
+   },
+   {
+    "app": "hola",
+    "archivo": "app/screens-admin.jsx",
+    "detalle": "toLocaleTimeString(es ? \"es\" : \"en\", { hour: \"2-digit\", minute: \"2-digit\" }) → «15:00»"
+   },
+   {
+    "app": "epi",
+    "archivo": "app.jsx",
+    "detalle": "14× toLocaleTimeString(\"es-GT\",{hour:\"2-digit\",minute:\"2-digit\"}) → «03:00 p. m.»"
+   },
+   {
+    "app": "mi",
+    "archivo": "noti-center.jsx",
+    "detalle": "(\"0\" + d.getHours()).slice(-2) + \":\" + … → «15:00» (igual en docs/noti-center.jsx y en Grow)"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 215,
+    "html": "<p class=\"cap\">Design system</p><div class=\"lst\"><div class=\"r\"><span>Llegada · Brunelo 1104</span><span>¿?</span></div><div class=\"r\"><span>Salida · Valencia 301</span><span>¿?</span></div></div><p class=\"cap\" style=\"margin-top:10px;text-transform:none;letter-spacing:0;font-weight:500;font-size:12px\">No hay regla de hora: guidelines/type-numbers.html habla de cifras tabulares, no de 12 o 24 horas.</p>",
+    "css": "\n.lst{background:var(--surface,#fff);border-radius:18px;padding:6px 16px;box-shadow:0 4px 16px rgba(62,63,63,.05);max-width:420px}\n.r{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid rgba(62,63,63,.08);font:500 13.5px Montserrat,sans-serif;color:#3E3F3F}\n.r:first-child{border-top:0}\n.r span:last-child{font-variant-numeric:tabular-nums;color:#6F6867;white-space:nowrap}\n.r small{font-size:.78em}\n.cap{font:600 9.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6F6867;margin:0 0 6px}\n.flip{display:flex;gap:5px;align-items:center;margin:4px 0 10px}\n.dig{width:34px;height:46px;border-radius:7px;background:#3E3D3D;color:#FFFDFB;display:grid;place-items:center;font:600 34px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}\n.mom{font:500 12px Montserrat,sans-serif;color:#6F6867;margin-left:6px}\n"
+   },
+   {
+    "etiqueta": "Hub · 12 horas con SAHora",
+    "app": "hub",
+    "alto": 240,
+    "html": "<p class=\"cap\">Hub · SAHora (Juan, 5-dic-2026: «siempre 12 horas»)</p><div class=\"flip\"><span class=\"dig\">0</span><span class=\"dig\">5</span><b style=\"font:600 24px Montserrat;color:#3E3D3D\">:</b><span class=\"dig\">3</span><span class=\"dig\">0</span><span class=\"mom\">tarde</span></div><div class=\"lst\"><div class=\"r\"><span>Llegada · Brunelo 1104</span><span>3:00 <small>p. m.</small></span></div><div class=\"r\"><span>Salida · Valencia 301</span><span>11:00 <small>a. m.</small></span></div></div>",
+    "css": "\n.lst{background:var(--surface,#fff);border-radius:18px;padding:6px 16px;box-shadow:0 4px 16px rgba(62,63,63,.05);max-width:420px}\n.r{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid rgba(62,63,63,.08);font:500 13.5px Montserrat,sans-serif;color:#3E3F3F}\n.r:first-child{border-top:0}\n.r span:last-child{font-variant-numeric:tabular-nums;color:#6F6867;white-space:nowrap}\n.r small{font-size:.78em}\n.cap{font:600 9.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6F6867;margin:0 0 6px}\n.flip{display:flex;gap:5px;align-items:center;margin:4px 0 10px}\n.dig{width:34px;height:46px;border-radius:7px;background:#3E3D3D;color:#FFFDFB;display:grid;place-items:center;font:600 34px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}\n.mom{font:500 12px Montserrat,sans-serif;color:#6F6867;margin-left:6px}\n"
+   },
+   {
+    "etiqueta": "Hola · Epi · Mi · Docs · Grow hoy",
+    "app": "hola",
+    "alto": 230,
+    "html": "<div class=\"lst\"><div class=\"r\"><span>Hola · Epi (es-GT, 2 cifras)</span><span>03:00 p. m.</span></div><div class=\"r\"><span>Hola · admin en español («es»)</span><span>15:00</span></div><div class=\"r\"><span>Mi · Docs · Grow (avisos)</span><span>15:00</span></div><div class=\"r\"><span>Epi · registro (es-GT)</span><span>3:00:00 p. m.</span></div></div>",
+    "css": "\n.lst{background:var(--surface,#fff);border-radius:18px;padding:6px 16px;box-shadow:0 4px 16px rgba(62,63,63,.05);max-width:420px}\n.r{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid rgba(62,63,63,.08);font:500 13.5px Montserrat,sans-serif;color:#3E3F3F}\n.r:first-child{border-top:0}\n.r span:last-child{font-variant-numeric:tabular-nums;color:#6F6867;white-space:nowrap}\n.r small{font-size:.78em}\n.cap{font:600 9.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6F6867;margin:0 0 6px}\n.flip{display:flex;gap:5px;align-items:center;margin:4px 0 10px}\n.dig{width:34px;height:46px;border-radius:7px;background:#3E3D3D;color:#FFFDFB;display:grid;place-items:center;font:600 34px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}\n.mom{font:500 12px Montserrat,sans-serif;color:#6F6867;margin-left:6px}\n"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-07-04",
+  "titulo": "Mapas resuelve el texto sobre peach con tinta oscura #2B1B14 (6.2:1), pero graba en un rojo nuevo #C8553D en vez del peach de Pendientes",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hub",
+   "hola",
+   "epi",
+   "mi"
+  ],
+  "estado_en_ds": "distinto",
+  "impacto": "medio",
+  "recomendacion": "estandarizar",
+  "motivo": "Mapas pone «Implementar» en peach con texto café oscuro #2B1B14, que sí se lee (6.2:1): es una salida limpia para los botones peach con texto blanco que siguen pendientes (P-2026-11-05-02). En la misma página, el micrófono que graba usa #C8553D, un rojo que no está en los tokens, mientras el micrófono para responder en Pendientes (sa-nav.js, en las 6 apps) graba en peach. Propuesta: token --accent-ink:#2B1B14 para todo texto sobre peach y que Mapas grabe en peach como Pendientes.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "alma/mapas.html",
+    "detalle": ".btn.imp{background:var(--peach);border-color:var(--peach);color:#2B1B14} · .leyenda .n i{background:var(--peach);color:#2B1B14}"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/mapas.html",
+    "detalle": ".barra.oye .mic{background:#C8553D;color:#fff} · .nota.oye #notaMic{background:#C8553D}"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-nav.js",
+    "detalle": ".san-rp .mic.on{background:#E9826A…} (el micrófono para responder en Pendientes, en las 6 apps)"
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/colors.css",
+    "detalle": "--color-peach:#E9826A; /* acento GRÁFICO · nunca texto ni relleno con texto (2.56:1) */"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 340,
+    "html": "<div class=\"caja\"><div class=\"fila\"><span class=\"btn\" style=\"background:var(--fg);color:var(--fg-inverse);border-color:var(--fg)\">Implementar</span><span class=\"btn\">Guardar borrador</span></div><div class=\"barra\"><span>Dile a Alma qué cambiar…</span><span class=\"mic\" style=\"background:#E9826A;color:#fff\">REC</span></div><p class=\"n\">Peach: «acento gráfico · nunca texto ni relleno con texto (2.56:1)». El micrófono de Pendientes graba en peach (.san-rp .mic.on).</p></div>",
+    "css": "\n.caja{background:var(--surface,#fff);border-radius:20px;padding:14px;box-shadow:0 12px 40px rgba(62,63,63,.07);display:grid;gap:12px;max-width:420px}\n.fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}\n.btn{height:44px;border-radius:999px;border:1px solid #E6DFD7;background:#fff;padding:0 16px;font:600 14px Montserrat,sans-serif;display:inline-flex;align-items:center;color:#3E3F3F}\n.barra{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 14px;border:1px solid #E6DFD7;border-radius:999px;font:500 14px Montserrat,sans-serif;color:#6F6867}\n.barra span:first-child{flex:1}\n.mic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 12px Montserrat,sans-serif}\n.n{font:500 11px/1.4 Montserrat,sans-serif;color:#6F6867}\n"
+   },
+   {
+    "etiqueta": "Hub · Mapas",
+    "app": "hub",
+    "alto": 340,
+    "html": "<div class=\"caja\"><div class=\"fila\"><span class=\"btn\" style=\"background:#E9826A;border-color:#E9826A;color:#2B1B14\">Implementar</span><span class=\"btn\">Guardar borrador</span></div><div class=\"barra\"><span>Te escucho…</span><span class=\"mic\" style=\"background:#C8553D;color:#fff\">REC</span></div><p class=\"n\">Tinta #2B1B14 sobre peach: 6.2:1 (pasa AA). Rojo de grabación #C8553D con blanco: 4.35:1 (no pasa AA en texto chico) y no es el peach de Pendientes.</p></div>",
+    "css": "\n.caja{background:var(--surface,#fff);border-radius:20px;padding:14px;box-shadow:0 12px 40px rgba(62,63,63,.07);display:grid;gap:12px;max-width:420px}\n.fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}\n.btn{height:44px;border-radius:999px;border:1px solid #E6DFD7;background:#fff;padding:0 16px;font:600 14px Montserrat,sans-serif;display:inline-flex;align-items:center;color:#3E3F3F}\n.barra{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 14px;border:1px solid #E6DFD7;border-radius:999px;font:500 14px Montserrat,sans-serif;color:#6F6867}\n.barra span:first-child{flex:1}\n.mic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 12px Montserrat,sans-serif}\n.n{font:500 11px/1.4 Montserrat,sans-serif;color:#6F6867}\n"
+   }
+  ]
+ }
+]
