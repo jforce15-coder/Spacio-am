@@ -1,0 +1,186 @@
+[
+ {
+  "id": "P-2026-12-10-01",
+  "titulo": "La roca del design system se quedó atrás: el Hub ya tiene 9 secciones más y un brillo interno nuevo en roca.json",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hub",
+   "hola",
+   "epi",
+   "mi",
+   "docs",
+   "grow"
+  ],
+  "estado_en_ds": "obsoleto",
+  "impacto": "alto",
+  "recomendacion": "estandarizar",
+  "motivo": "La roca de Alma sale en las 6 apps (js/sa-nav.js la pinta desde el Hub) y lee sus valores de ds/tokens/roca.json del Hub, que ya pesa 66,7 KB. La copia del design system (tokens/roca.json) sigue en 5,8 KB: le faltan viajes, gestos, avisos, invitados, rueda, ritmo, apertura, siesta y cara, y su brillo interno es el naranja de antes (Juan, 4-dic: «muy naranja… un poquito más blanco»). Las dos dicen «version 1». Propuesta: copiar la del Hub al design system y subir la versión, para que quien diseñe desde el design system vea la roca real.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "ds/tokens/roca.json",
+    "detalle": "halo.luz.tinte: [#F6BE9A, #F9CDB0, #FBDCC6], fuerza .62, tine_nucleo .55, fundido_ms 450; halo.tine {orden:[expresion, aviso], mas_max .9}"
+   },
+   {
+    "app": "hub",
+    "archivo": "ds/tokens/roca.json",
+    "detalle": "secciones nuevas: viajes, gestos, avisos, invitados, rueda, ritmo, apertura (#1422–#1430, 7-dic), siesta, cara (ojos se apagan a los 15 min, #1431)"
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/roca.json",
+    "detalle": "\"luz\": { \"tinte\": [\"#F2A07E\", \"#F6B696\", \"#FAD0B6\"] … } — 13 secciones, version 1 (último cambio: e0b9991, 26-nov)"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-nav.js",
+    "detalle": "var ROCA = {\"version\":1,\"material\":{…}} (la copia que llega a las 6 apps)"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 210,
+    "html": "<div class=\"w\"><div class=\"esc\"><div class=\"roca\"><i class=\"lit\"></i></div></div>\n<div class=\"tx\"><b>Design system hoy</b><span class=\"sw\"><i style=\"background:#F2A07E\"></i><i style=\"background:#F6B696\"></i><i style=\"background:#FAD0B6\"></i></span><p>tokens/roca.json (5,8 KB, 13 secciones). Brillo interno naranja a fuerza 1. Sin viajes, gestos, avisos, siesta, apertura ni cara.</p></div></div>",
+    "css": "body{margin:0;padding:16px;background:var(--bg,#FAFAFA);font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F}\n.w{display:flex;gap:18px;align-items:center;max-width:460px}\n.esc{flex:none;width:150px;height:150px;border-radius:24px;background:#F5F3F0;display:grid;place-items:center}\n.roca{position:relative;width:108px;height:108px;border-radius:50%;background:radial-gradient(circle at 40% 34%,#F7F5F2 0,#EFECE8 42%,#E3DFDA 78%,#D3CEC8 100%);box-shadow:0 0 0 2px rgba(233,130,106,.25),0 0 26px 6px rgba(143,165,200,.28),0 14px 26px -12px rgba(62,63,63,.35)}\n.lit{position:absolute;inset:0;border-radius:50%;opacity:.55;background:radial-gradient(circle at 50% 52%,#FFF8EC 0,#FFF6E8 14%,#F2A07E 34%,#F6B696 52%,#FAD0B6 66%,rgba(255,255,255,0) 78%);mix-blend-mode:multiply}\n.tx b{display:block;font:600 10px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6F6867}\n.sw{display:flex;gap:6px;margin:10px 0}.sw i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(62,63,63,.08)}\n.tx p{margin:0;font:400 12.5px/1.5 Montserrat,sans-serif;color:#3E3F3F}"
+   },
+   {
+    "etiqueta": "Hub (cambio)",
+    "app": "hub",
+    "alto": 250,
+    "html": "<div class=\"w\"><div class=\"esc\"><div class=\"roca\"><i class=\"lit\"></i></div></div>\n<div class=\"tx\"><b>Hub (la roca de las 6 apps)</b><span class=\"sw\"><i style=\"background:#F6BE9A\"></i><i style=\"background:#F9CDB0\"></i><i style=\"background:#FBDCC6\"></i></span><p>ds/tokens/roca.json del Hub (66,7 KB, 22 secciones). Brillo más blanco y cálido, fuerza .62; un solo halo (tine); viajes, siesta, apertura y cara.</p></div></div>",
+    "css": "body{margin:0;padding:16px;background:var(--bg,#FAFAFA);font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F}\n.w{display:flex;gap:18px;align-items:center;max-width:460px}\n.esc{flex:none;width:150px;height:150px;border-radius:24px;background:#F5F3F0;display:grid;place-items:center}\n.roca{position:relative;width:108px;height:108px;border-radius:50%;background:radial-gradient(circle at 40% 34%,#F7F5F2 0,#EFECE8 42%,#E3DFDA 78%,#D3CEC8 100%);box-shadow:0 0 0 2px rgba(233,130,106,.25),0 0 26px 6px rgba(143,165,200,.28),0 14px 26px -12px rgba(62,63,63,.35)}\n.lit{position:absolute;inset:0;border-radius:50%;opacity:.34;background:radial-gradient(circle at 50% 52%,#FFF8EC 0,#FFF6E8 14%,#F6BE9A 34%,#F9CDB0 52%,#FBDCC6 66%,rgba(255,255,255,0) 78%);mix-blend-mode:multiply}\n.tx b{display:block;font:600 10px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6F6867}\n.sw{display:flex;gap:6px;margin:10px 0}.sw i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(62,63,63,.08)}\n.tx p{margin:0;font:400 12.5px/1.5 Montserrat,sans-serif;color:#3E3F3F}"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-10-02",
+  "titulo": "Barra «Pregúntame» (micrófono · campo · Enviar): pieza nueva que Juan quiere en más pantallas y el design system no tiene",
+  "tipo": "componente",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hub",
+   "hola",
+   "epi",
+   "mi",
+   "docs",
+   "grow"
+  ],
+  "estado_en_ds": "no existe",
+  "impacto": "alto",
+  "recomendacion": "estandarizar",
+  "motivo": "Juan (8-dic) pidió usar la barra de «Lo que pienso» «en otras pantallas cada vez que se pueda», y el Hub la hizo pieza única: js/sa-pregunta.js (SAPregunta.montar). Es la tercera forma de preguntar del Hub, junto al pie del chat de la roca (enviar negro #1F1F1F) y la píldora messenger (enviar azul #3B6FD8). Graba en peach, como Pendientes. Propuesta: llevarla a components/ como «Pregúntame» y que los dos pies del chat usen sus mismos tamaños (50 px, radio 25, Enviar #3E3F3F).",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/sa-pregunta.js",
+    "detalle": ".sap-mic{width:50px;height:50px;border-radius:50%;background:var(--sap-campo,rgba(250,248,246,.95))} .sap-mic.rec{background:var(--sap-acento,#E9826A);animation:sap-oye 1.6s}"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-pregunta.js",
+    "detalle": ".sap-campo{min-height:50px;border-radius:25px;font:500 16px Montserrat} .sap-env{border-radius:25px;color:#FFFDFB;background:var(--sap-boton,#3E3F3F)} .sap-env[disabled]{opacity:.45}"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-piensa.js",
+    "detalle": "SAPregunta.montar(…) en «Lo que pienso» (#1470, 8-dic); por ahora la única pantalla que la usa"
+   },
+   {
+    "app": "hub",
+    "archivo": "ds/chat.css",
+    "detalle": ".sa-chat-redondo{width:44px;background:#1F1F1F} · .sa-chat-pil .sa-chat-env{background:#3B6FD8} (las otras dos barras)"
+   },
+   {
+    "app": "ds",
+    "archivo": "components/forms/Input.jsx",
+    "detalle": "solo campo en caja (radio var(--r-md), borde var(--divider)); sin micrófono ni Enviar"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 200,
+    "html": "<div class=\"c\"><label><span class=\"eb\">Pregunta</span><span class=\"in\">¿Cuántas reservas entran este fin de semana?</span></label>\n<p class=\"n\">El design system solo tiene Input (caja, radio --r-md, borde --divider). No hay barra para preguntar con micrófono ni botón Enviar.</p></div>",
+    "css": "body{margin:0;padding:16px;background:var(--bg,#FAFAFA);font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F}\n.c{max-width:420px;display:grid;gap:10px}\nlabel{display:flex;flex-direction:column;gap:8px}\n.eb{font:500 10px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#938B8A}\n.in{box-sizing:border-box;padding:14px 16px;border:1px solid #D8D4CE;border-radius:var(--r-md,12px);background:#fff;font:400 14px Montserrat,sans-serif;color:#3E3F3F}\n.n{margin:0;font:400 12px/1.5 Montserrat,sans-serif;color:#6F6867}"
+   },
+   {
+    "etiqueta": "Hub · Pregúntame (cambio)",
+    "app": "hub",
+    "alto": 230,
+    "html": "<div class=\"ap\"><div class=\"sap\"><span class=\"etq\">Pregúntame lo que quieras de esto</span>\n<div class=\"fila\"><span class=\"mic\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/></svg></span><span class=\"campo\">¿Qué falta en el apto 1104?</span><span class=\"env\">Enviar</span></div>\n<div class=\"fila\"><span class=\"mic rec\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/></svg></span><span class=\"campo ph\">Te escucho…</span><span class=\"env off\">Enviar</span></div></div></div>",
+    "css": "body{margin:0;padding:16px;background:var(--bg,#FAFAFA);font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F}\n.ap{max-width:440px;border-radius:24px;padding:20px 18px;background:linear-gradient(180deg,#8E7F7C,#6E6260)}\n.sap{display:flex;flex-direction:column;align-items:center;gap:12px}\n.etq{font:600 10px/1.25 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,253,251,.82)}\n.fila{display:flex;gap:10px;align-items:center;width:100%}\n.mic{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#3E3F3F;background:rgba(250,248,246,.95)}\n.mic.rec{color:#FFFDFB;background:#E9826A;box-shadow:0 0 0 8px rgba(233,130,106,.25)}\n.campo{flex:1;min-width:0;min-height:50px;display:flex;align-items:center;border-radius:25px;padding:0 18px;font:500 14px Montserrat,sans-serif;color:#3E3F3F;background:rgba(250,248,246,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.campo.ph{color:#8D8784}\n.env{flex:none;min-height:50px;display:flex;align-items:center;border-radius:25px;padding:0 18px;font:600 14px Montserrat,sans-serif;color:#FFFDFB;background:#3E3F3F}\n.env.off{opacity:.45}"
+   },
+   {
+    "etiqueta": "Hub · las otras dos barras del chat",
+    "app": "hub",
+    "alto": 210,
+    "html": "<div class=\"c\"><p class=\"t\">Chat de la roca (.sa-chat-pie)</p>\n<div class=\"fila\"><span class=\"cuadro\">Escribe a Alma…</span><span class=\"red\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/></svg></span><span class=\"roca\"></span></div>\n<p class=\"t\">Chat messenger (.sa-chat-pil)</p>\n<div class=\"fila\"><span class=\"pil\"><span class=\"tx\">¿Ya salió el huésped del 301?</span><span class=\"env\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 19V5M5 12l7-7 7 7\"/></svg></span></span></div></div>",
+    "css": "body{margin:0;padding:16px;background:var(--bg,#FAFAFA);font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F}\n.c{max-width:420px;display:grid;gap:8px}\n.t{margin:4px 0 0;font:600 10px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6F6867}\n.fila{display:flex;gap:8px;align-items:center}\n.cuadro{flex:1;min-height:44px;display:flex;align-items:center;padding:0 14px;border:1px solid #E6E6E6;border-radius:22px;background:#fff;font:400 14px Montserrat,sans-serif;color:#8A8A8A}\n.red{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#1F1F1F;color:#fff}\n.roca{flex:none;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 40% 34%,#F7F5F2,#E3DFDA 78%,#D3CEC8);box-shadow:0 0 10px rgba(233,130,106,.45)}\n.pil{flex:1;display:flex;align-items:center;gap:4px;min-height:52px;padding:4px 6px 4px 14px;box-sizing:border-box;border-radius:26px;background:#F4F1EE;border:1px solid #E9E4DF}\n.pil .tx{flex:1;font:400 14px Montserrat,sans-serif;color:#3E3F3F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.pil .env{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#3B6FD8;color:#fff}"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-10-03",
+  "titulo": "Material «arcilla» para la nube de «Escucha lo que pienso»: tres paletas a mano (crema, durazno, cielo) fuera de roca.json",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hub"
+  ],
+  "estado_en_ds": "no existe",
+  "impacto": "bajo",
+  "recomendacion": "estandarizar",
+  "motivo": "La nube v3 (#1472, 8-dic) estrena un material nuevo, la arcilla (Juan: «no me gustan los bordes negros… tal vez estilo clay»), con 15 colores escritos a mano en tres estilos que el banco de prueba cambia. Los materiales de Alma viven en roca.json (alabastro, esfera); la arcilla no. Propuesta: cuando Juan elija el estilo en su prueba, llevar solo ese a roca.json como material.arcilla (c1, c2, luz, sombra, afuera) y borrar los otros dos.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/alma-piensa.js",
+    "detalle": ".ap-nubecita{--ap-n-c1:#FFFCF8;--ap-n-c2:#F4E7DD;--ap-n-sombra:rgba(184,134,112,.55);--ap-n-afuera:rgba(92,58,48,.3)}"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-piensa.js",
+    "detalle": "[data-estilo=durazno]{--ap-n-c1:#FFF3EA;--ap-n-c2:#F7CDB6…} · [data-estilo=cielo]{--ap-n-c1:#FFFFFF;--ap-n-c2:#E5E8F4…}"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-piensa.js",
+    "detalle": "NUBE = {… estilo:\"crema\", estilos:[\"crema\",\"durazno\",\"cielo\"]} y filtros SVG #ap-arcilla, #ap-arcilla-p"
+   },
+   {
+    "app": "hub",
+    "archivo": "ds/tokens/roca.json",
+    "detalle": "material: alabastro, esfera, grano, borde (sin arcilla)"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 200,
+    "html": "<div class=\"c\"><div class=\"m\"><span class=\"b a\"></span><small>alabastro</small></div><div class=\"m\"><span class=\"b e\"></span><small>esfera</small></div>\n<p>tokens/roca.json → material: solo alabastro y esfera. La arcilla (sin borde, luz adentro arriba, sombra adentro abajo) no está.</p></div>",
+    "css": "body{margin:0;padding:16px;background:var(--bg,#FAFAFA);font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F}\n.c{display:flex;gap:16px;align-items:center;flex-wrap:wrap;max-width:460px}\n.m{display:flex;flex-direction:column;align-items:center;gap:8px}\n.b{width:64px;height:64px;border-radius:50%}\n.a{background:radial-gradient(circle at 40% 34%,#F7F5F2,#EFECE8 42%,#E3DFDA 78%,#D3CEC8)}\n.e{background:radial-gradient(circle at 40% 34%,#FBFAF8,#F1EEEA 45%,#E4DFD9 80%,#D3CDC6)}\nsmall{font:600 9.5px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6F6867}\np{flex:1;min-width:200px;margin:0;font:400 12px/1.5 Montserrat,sans-serif;color:#3E3F3F}"
+   },
+   {
+    "etiqueta": "Hub · nube de arcilla (cambio)",
+    "app": "hub",
+    "alto": 260,
+    "html": "<div class=\"row\"><div class=\"n\"><span class=\"f\" style=\"background:radial-gradient(circle at 38% 30%,#FFFCF8,#F4E7DD 78%);box-shadow:inset 6px 6px 10px rgba(255,255,255,.9),inset -6px -8px 12px rgba(184,134,112,.55),0 10px 18px -6px rgba(92,58,48,.3)\">Escucha lo que pienso</span><small>crema (de fábrica)</small></div><div class=\"n\"><span class=\"f\" style=\"background:radial-gradient(circle at 38% 30%,#FFF3EA,#F7CDB6 78%);box-shadow:inset 6px 6px 10px rgba(255,255,255,.9),inset -6px -8px 12px rgba(206,112,82,.5),0 10px 18px -6px rgba(138,68,48,.32)\">Escucha lo que pienso</span><small>durazno</small></div><div class=\"n\"><span class=\"f\" style=\"background:radial-gradient(circle at 38% 30%,#FFFFFF,#E5E8F4 78%);box-shadow:inset 6px 6px 10px rgba(255,255,255,.9),inset -6px -8px 12px rgba(118,132,180,.5),0 10px 18px -6px rgba(58,66,108,.3)\">Escucha lo que pienso</span><small>cielo</small></div></div>",
+    "css": "body{margin:0;padding:16px;background:var(--bg,#FAFAFA);font-family:Montserrat,system-ui,sans-serif;color:#3E3F3F}\n.row{display:flex;gap:14px;flex-wrap:wrap;padding:14px;border-radius:20px;background:#9A8B88;max-width:480px}\n.n{display:flex;flex-direction:column;align-items:center;gap:8px}\n.f{width:132px;height:66px;border-radius:34px;display:grid;place-items:center;text-align:center;padding:0 12px;box-sizing:border-box;font:600 12px/1.2 Montserrat,sans-serif;color:#4A3F3B}\nsmall{font:600 9.5px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FFFDFB}"
+   }
+  ]
+ }
+]
