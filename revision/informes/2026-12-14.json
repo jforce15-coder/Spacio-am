@@ -1,0 +1,562 @@
+[
+ {
+  "id": "P-2026-12-14-01",
+  "titulo": "Vidrio del momento: la barra de vidrio cambia con la fase del día (amanecer, día, atardecer, anochecer, noche) y estrena tintas índigo; glass.css solo tiene un vidrio claro",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hola",
+   "epi",
+   "mi",
+   "docs",
+   "grow"
+  ],
+  "estado_en_ds": "distinto",
+  "impacto": "alto",
+  "recomendacion": "estandarizar",
+  "motivo": "Desde el 11-dic (#1553, #1563, #1592; Decisión 041) sa-nav.js trae SAVidrio: 6 juegos de variables --vid-* (barra, filtro, luz, sombra, píldora, ícono, tinta, nombre activo) que cambian con la salida y la puesta del sol. Como sa-nav.js lo cargan las 6 apps, el menú ya cambia de tinta en todas: #2A2652 de día, #1D2550 al amanecer, #3A1C35 al atardecer, #242647 al anochecer y #EEF0FA de noche, ninguna es el ink #3E3F3F. El design system tiene un solo vidrio claro (--glass-*) y dice que el oscuro es solo para el GIF. Propuesta: llevar las fases a tokens/glass.css como --vid-* por fase (y decidir si la tinta índigo es de la marca o si de día vuelve a ink).",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/sa-nav.js:8346-8367",
+    "detalle": "SAVidrio · MODOS = amanecer|dia|atardecer|anochecer|noche|basico · :root{--vid-barra:rgba(255,255,255,.34);…;--vid-tx:#2A2652;--vid-ico-on:#E9826A;--vid-nom-on:#B3553E}"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-nav.js:8365",
+    "detalle": ":root[data-vidrio=noche]{--vid-barra:rgba(201,209,242,.14);…;--vid-tx:#EEF0FA;--vid-ico-on:#F2A089;--vid-nom-on:#F6B5A2}"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-fondo.js:33-38",
+    "detalle": "CIELO = { amanecer, atardecer, anochecer (quinta fase, #1592), noche } con sus degradados"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-alice.js · js/alma-piensa.js · alma/inicio.html",
+    "detalle": "color:var(--vid-tx,#2A2652) en 17 lugares (Alice, la nube, la barra del inicio)"
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/glass.css",
+    "detalle": "--glass-bg (vidrio claro) · /* vidrio oscuro: solo la ventana del GIF */ · sin fases ni --vid-*"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy (glass.css: un solo vidrio claro)",
+    "app": "ds",
+    "alto": 200,
+    "css": ".cielo{border-radius:18px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px}.cap{font:600 10px/1 var(--font-sans,Montserrat);letter-spacing:.12em;text-transform:uppercase}.barra{display:flex;gap:4px;padding:5px;border-radius:999px}.op{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;font:500 13px/1 Montserrat,sans-serif}.op i{width:14px;height:14px;border-radius:4px;border:1.6px solid currentColor;display:block}.op.on{font-weight:600}.cielo{background:linear-gradient(165deg,#F6C9A8 0%,#EFA58A 28%,#C98A8E 56%,#7E6478 82%,#4E4256 100%)}.barra{background:var(--glass-bg,linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,253,251,.82)));backdrop-filter:blur(30px) saturate(185%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 22px 46px -30px rgba(40,30,25,.55)}.op{color:#3E3F3F}.op.on{background:#fff;color:#3E3F3F}.op.on i{color:#E9826A}.cap{color:#fff}",
+    "html": "<div class='cielo'><span class='cap'>Cualquier hora · tinta #3E3F3F</span><div class='barra'><span class='op on'><i></i>Reservas</span><span class='op'><i></i>Propiedades</span></div><span class='cap'>vidrio oscuro: solo la ventana del GIF</span></div>"
+   },
+   {
+    "etiqueta": "Hub · SAVidrio en sa-nav.js (llega a las 6 apps)",
+    "app": "hub",
+    "alto": 430,
+    "css": ".cielo{border-radius:18px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px}.cap{font:600 10px/1 var(--font-sans,Montserrat);letter-spacing:.12em;text-transform:uppercase}.barra{display:flex;gap:4px;padding:5px;border-radius:999px}.op{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;font:500 13px/1 Montserrat,sans-serif}.op i{width:14px;height:14px;border-radius:4px;border:1.6px solid currentColor;display:block}.op.on{font-weight:600}.fases{display:flex;flex-direction:column;gap:8px}",
+    "html": "<div class='fases'><div class='cielo' style='background:linear-gradient(180deg,#F6EFE8,#EFE3D8)'><span class='cap' style='color:#6F6867'>Día · tinta #2A2652</span><div class='barra' style='background:rgba(255,255,255,.34);backdrop-filter:blur(12px) saturate(1.5);box-shadow:0 0 0 .5px rgba(28,22,58,.18),0 14px 30px -16px rgba(20,14,40,.52)'><span class='op on' style='background:#FFFFFF;color:#B3553E'><i style='color:#E9826A'></i>Reservas</span><span class='op' style='color:#2A2652'><i></i>Propiedades</span></div></div><div class='cielo' style='background:radial-gradient(ellipse 90% 55% at 55% 104%,rgba(255,203,146,.55),rgba(0,0,0,0) 70%),linear-gradient(180deg,#2C3D9E 0%,#5659B5 30%,#AE7EBD 56%,#EC9CB0 80%,#F8AD89 100%)'><span class='cap' style='color:#fff'>Atardecer · tinta #3A1C35</span><div class='barra' style='background:rgba(255,232,239,.26);backdrop-filter:blur(12px) saturate(1.5);box-shadow:0 0 0 .5px rgba(58,22,50,.12),0 14px 30px -16px rgba(60,20,50,.46)'><span class='op on' style='background:rgba(255,245,240,.96);color:#B3553E'><i style='color:#E9826A'></i>Reservas</span><span class='op' style='color:#3A1C35'><i></i>Propiedades</span></div></div><div class='cielo' style='background:radial-gradient(ellipse 90% 55% at 55% 104%,rgba(166,124,90,.26),rgba(0,0,0,0) 70%),linear-gradient(180deg,#0E1430 0%,#111834 30%,#151D3B 56%,#1E2744 80%,#2F3550 100%)'><span class='cap' style='color:#fff'>Noche · tinta #EEF0FA</span><div class='barra' style='background:rgba(201,209,242,.14);backdrop-filter:blur(12px) saturate(1.5);box-shadow:0 16px 34px -18px rgba(0,0,0,.7)'><span class='op on' style='background:rgba(230,233,247,.2);color:#F6B5A2'><i style='color:#F2A089'></i>Reservas</span><span class='op' style='color:#EEF0FA'><i></i>Propiedades</span></div></div></div>"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-14-02",
+  "titulo": "Peach para texto escrito a mano: el Hub usa #B3553E en 16 lugares (menú, esfera, nube), casi igual al token --attention-text #B54D36 que el resto del Hub sí usa",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hola",
+   "epi",
+   "mi",
+   "docs",
+   "grow"
+  ],
+  "estado_en_ds": "distinto",
+  "impacto": "medio",
+  "recomendacion": "revertir",
+  "motivo": "Para escribir en tono peach y que se lea, el Hub inventó #B3553E (4.9:1 sobre blanco) y lo escribe a mano en sa-nav.js (7, entre ellos --vid-nom-on, el nombre activo del menú que ven las 6 apps), sa-esfera.js (6), alma-piensa.js e inicio.html. El design system ya tiene ese color: --attention-text #B54D36 (5.15:1), hecho para «atención en texto pequeño». Son casi idénticos a la vista. Propuesta: cambiar los 16 #B3553E por var(--attention-text) (o crear el alias --accent-text si se quiere separar «acento» de «atención»). Complementa P-2026-11-19-02 (peach puro como texto).",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/sa-nav.js:8358",
+    "detalle": "--vid-nom-on:#B3553E (nombre activo del menú, en las 6 apps) · .sa-menu>.sa-menu-op[aria-selected=true]{color:var(--vid-nom-on,#B3553E)}"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-nav.js:439,451,456,579",
+    "detalle": ".san-chip.listo{background:rgba(233,130,106,.14);color:#B3553E} y 3 más"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-esfera.js:436-518",
+    "detalle": ".esf .sig, .esf-dicho .quien, .esf-op em, .esf-link … color:#B3553E (6 usos)"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-piensa.js:82 · alma/inicio.html:1605",
+    "detalle": "cursor de la nube background:#B3553E · color:#B3553E"
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/colors.css",
+    "detalle": "--color-attention-text:#B54D36; /* ATENCIÓN en texto pequeño · 4.93:1 */"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system: --attention-text #B54D36",
+    "app": "ds",
+    "alto": 210,
+    "css": ".fila{display:flex;flex-direction:column;gap:10px}.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font:600 12px/1 Montserrat,sans-serif;width:max-content}.eti{font:700 10px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}.op{background:#fff;border:1px solid #E6E0D9;border-radius:14px;padding:10px 12px}.op b{display:block;font:400 16px/1.15 Valky,Georgia,serif;color:#3E3F3F}.op span{display:block;font:400 12px/1.3 Montserrat,sans-serif;color:#6F6867;margin-top:2px}.op em{display:block;font:700 12px/1.3 Montserrat,sans-serif;font-style:normal;margin-top:4px}.nota{font:500 11px/1.3 Montserrat,sans-serif;color:#6F6867}",
+    "html": "<div class='fila'><span class='eti' style='color:var(--attention-text,#B54D36)'>Alma · Trabajando</span><span class='chip' style='background:rgba(233,130,106,.14);color:var(--attention-text,#B54D36)'>Listo · Reserva 1104</span><div class='op'><b>Bloquear 18–20 dic</b><span>Propiedad 1104 · Hospitable</span><em style='color:var(--attention-text,#B54D36)'>Q 0 · sin costo</em></div><span class='nota'>#B54D36 · 5.15:1 · token</span></div>"
+   },
+   {
+    "etiqueta": "Hub: #B3553E a mano",
+    "app": "hub",
+    "alto": 210,
+    "css": ".fila{display:flex;flex-direction:column;gap:10px}.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font:600 12px/1 Montserrat,sans-serif;width:max-content}.eti{font:700 10px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}.op{background:#fff;border:1px solid #E6E0D9;border-radius:14px;padding:10px 12px}.op b{display:block;font:400 16px/1.15 Valky,Georgia,serif;color:#3E3F3F}.op span{display:block;font:400 12px/1.3 Montserrat,sans-serif;color:#6F6867;margin-top:2px}.op em{display:block;font:700 12px/1.3 Montserrat,sans-serif;font-style:normal;margin-top:4px}.nota{font:500 11px/1.3 Montserrat,sans-serif;color:#6F6867}",
+    "html": "<div class='fila'><span class='eti' style='color:#B3553E'>Alma · Trabajando</span><span class='chip' style='background:rgba(233,130,106,.14);color:#B3553E'>Listo · Reserva 1104</span><div class='op'><b>Bloquear 18–20 dic</b><span>Propiedad 1104 · Hospitable</span><em style='color:#B3553E'>Q 0 · sin costo</em></div><span class='nota'>#B3553E · 4.9:1 · 16 copias</span></div>"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-14-03",
+  "titulo": "El botón grande de grabar (SAPedal) es pieza única nueva con su paleta (ámbar, verde y rojo neón), y «grabando» ya se pinta de 4 colores distintos",
+  "tipo": "componente",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hola",
+   "epi",
+   "mi",
+   "docs",
+   "grow"
+  ],
+  "estado_en_ds": "no existe",
+  "impacto": "medio",
+  "recomendacion": "estandarizar",
+  "motivo": "El 13-dic nació js/sa-pedal.js («un botón grande como el que usamos para música, para grabar…»): el pedal del Estudio, ya en dos lugares (Music Studio y la mesa de trabajo de Los 4), con su cara oscura y sus colores --pedal-ambar #F0A64A, --pedal-verde #7FD6A2 y --pedal-rojo #FF4D3D. Con él, el mismo estado «grabando» ya va en 4 colores: peach en el micrófono de Pendientes y en la barra Pregúntame (sa-nav.js, 6 apps), #C8553D en Mapas, #FF4D3D en el pedal y #FF6B57 en el aviso de gestos. El design system no tiene botón de grabar ni color de «grabando». Propuesta: un token --rec (uno solo) y el pedal como componente (components/core/RecordButton), con su tema oscuro tomado de los tokens de noche (P-2026-12-07-02).",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/sa-pedal.js:1-36",
+    "detalle": "SAPedal «UNA SOLA PIEZA» · .pedal[data-estado=grabando] .punto{background:var(--pedal-rojo,#FF4D3D)} · .prog{stroke:var(--pedal-verde,#7FD6A2)} · big{color:var(--pedal-ambar,#F0A64A)}"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/musica-estudio.html:35",
+    "detalle": "--ambar:#F0A64A;--coral:#EE7B62;--verde:#7FD6A2;--hielo:#7EC8E3;--lila:#B79CE8;--rojo:#FF4D3D"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-gestos.js:39",
+    "detalle": ".sag-aviso i{background:#FF6B57;box-shadow:0 0 0 3px rgba(255,107,87,.25)}"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/mapas.html:115,198",
+    "detalle": ".barra.oye .mic{background:#C8553D} (ya en P-2026-12-07-04)"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-nav.js",
+    "detalle": ".san-rp .mic.on{background:#E9826A} (Pendientes y Pregúntame, en las 6 apps)"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Hoy: «grabando» en 4 colores",
+    "app": "hub",
+    "alto": 220,
+    "css": ".g{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}.it{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 10px/1.2 Montserrat,sans-serif;color:#6F6867;text-align:center;width:84px}.mic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.mic svg{width:20px;height:20px}",
+    "html": "<div class='g'><div class='it'><span class='mic' style='background:#E9826A;box-shadow:0 0 0 4px #E9826A33'><svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/></svg></span>Pendientes · Pregúntame (6 apps)</div><div class='it'><span class='mic' style='background:#C8553D;box-shadow:0 0 0 4px #C8553D33'><svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/></svg></span>Mapas</div><div class='it'><span class='mic' style='background:#FF4D3D;box-shadow:0 0 0 4px #FF4D3D33'><svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/></svg></span>Pedal (Estudio y Los 4)</div><div class='it'><span class='mic' style='background:#FF6B57;box-shadow:0 0 0 4px #FF6B5733'><svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/></svg></span>Aviso de gestos</div></div>"
+   },
+   {
+    "etiqueta": "Hub · SAPedal (estados)",
+    "app": "hub",
+    "alto": 190,
+    "css": ".wrap{display:flex;gap:16px;align-items:center;justify-content:center;background:#0E0E0D;border-radius:18px;padding:16px}.pedal{display:flex;flex-direction:column;align-items:center;gap:8px}.pest{font:700 11px/1 'SF Mono',ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}.pb{position:relative;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#3B3A37,#151413 70%);box-shadow:0 0 0 4px #2A2826,inset 0 2px 6px rgba(0,0,0,.8);display:grid;place-items:center}.pb svg{position:absolute;inset:-4px;width:96px;height:96px;transform:rotate(-90deg)}.pb .punto{width:12px;height:12px;border-radius:50%}.pb big{position:absolute;bottom:14px;font:700 15px/1 'SF Mono',ui-monospace,Menlo,monospace}",
+    "html": "<div class='wrap'><div class='pedal'><span class='pest' style='color:#FF4D3D'>Grabando</span><div class='pb'><svg viewBox='0 0 96 96'><circle cx='48' cy='48' r='45' fill='none' stroke='#FF4D3D' stroke-width='5' stroke-linecap='round' stroke-dasharray='283' stroke-dashoffset='110'/></svg><span class='punto' style='background:#FF4D3D;box-shadow:0 0 12px #FF4D3D'></span><big style='color:#F0A64A'>0:12</big></div></div><div class='pedal'><span class='pest' style='color:#7FD6A2'>Tocando</span><div class='pb'><svg viewBox='0 0 96 96'><circle cx='48' cy='48' r='45' fill='none' stroke='#7FD6A2' stroke-width='5' stroke-linecap='round' stroke-dasharray='283' stroke-dashoffset='110'/></svg><span class='punto' style='background:#7FD6A2;box-shadow:0 0 12px #7FD6A2'></span><big style='color:#F0A64A'>0:12</big></div></div></div>"
+   },
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 180,
+    "css": ".g{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}.it{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 10px/1.2 Montserrat,sans-serif;color:#6F6867;text-align:center;width:84px}.mic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.mic svg{width:20px;height:20px}.vacio{font:500 13px/1.4 Montserrat,sans-serif;color:#6F6867;text-align:center;border:1px dashed var(--divider,#D8D4CE);border-radius:14px;padding:22px 14px}",
+    "html": "<div class='vacio'>No hay botón de grabar ni color para «grabando».<br>Lo más cercano: Button (ink) y --accent (peach, gráfico).</div>"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-14-04",
+  "titulo": "Estilo clay de los mapas: 11 tokens --mapa-* con su generador viven solo en la copia del Hub (ds/tokens/mapa.json); el design system no los conoce",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [],
+  "estado_en_ds": "no existe",
+  "impacto": "medio",
+  "recomendacion": "estandarizar",
+  "motivo": "El 12-dic (#1598, Decisión 042) el Hub hizo bien la tarea: una sola fuente (ds/tokens/mapa.json → tools/mapa-generar.js → ds/tokens/mapa.css) y una herramienta que se niega si alguien escribe otro color. Pero esa fuente vive en la copia del design system dentro del Hub, no en Spacio-am: el design system no sabe que existe, y estrena colores propios: el coral de Alma #E07A5F (otro coral más, junto a #E9826A y #EC7A66), la ruta azul #3D6FE0 y semáforos #5CC28A · #F2B84B · #E3675B. Propuesta: mover mapa.json y mapa.css a tokens/ del design system (el Hub los copia como hace con roca.json) y que --mapa-alma use --accent.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "ds/tokens/mapa.css",
+    "detalle": ":root{--mapa-base:#2E2D2C;--mapa-fondo:#F2F1EF;--mapa-calle:#2C2B2A;--mapa-linea:#4F4F4E;--mapa-vidrio:#626365;--mapa-tu:#F8F6F3;--mapa-alma:#E07A5F;--mapa-ruta:#3D6FE0;--mapa-verde:#5CC28A;--mapa-ambar:#F2B84B;--mapa-rojo:#E3675B}"
+   },
+   {
+    "app": "hub",
+    "archivo": "ds/tokens/mapa.json",
+    "detalle": "\"Única fuente: tools/mapa-generar.js escribe … alma/inicio.html y js/alma-tudia.js, y apps-script/mapaclay.js\""
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/",
+    "detalle": "base, colors, domain, fonts, glass, motion, radius-shadow, roca.json, spacing, typography · sin mapa"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Hub · ds/tokens/mapa.css (clay)",
+    "app": "hub",
+    "alto": 290,
+    "css": ".sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.s{display:flex;flex-direction:column;gap:4px;font:500 10px/1.2 Montserrat,sans-serif;color:#6F6867}.s i{height:34px;border-radius:10px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}.mapa{margin-top:12px;height:96px;border-radius:16px;background:#F2F1EF;position:relative;overflow:hidden}.mapa .c{position:absolute;background:#2E2D2C;border-radius:3px}.mapa svg{position:absolute;inset:0}",
+    "html": "<div class='sw'><span class='s'><i style='background:#2E2D2C'></i>base<br>#2E2D2C</span><span class='s'><i style='background:#F2F1EF'></i>fondo<br>#F2F1EF</span><span class='s'><i style='background:#F8F6F3'></i>tu<br>#F8F6F3</span><span class='s'><i style='background:#E07A5F'></i>alma<br>#E07A5F</span><span class='s'><i style='background:#3D6FE0'></i>ruta<br>#3D6FE0</span><span class='s'><i style='background:#5CC28A'></i>verde<br>#5CC28A</span><span class='s'><i style='background:#F2B84B'></i>ámbar<br>#F2B84B</span><span class='s'><i style='background:#E3675B'></i>rojo<br>#E3675B</span></div><div class='mapa'><span class='c' style='left:10px;top:12px;width:60px;height:30px'></span><span class='c' style='left:86px;top:8px;width:44px;height:40px'></span><span class='c' style='left:150px;top:14px;width:70px;height:26px'></span><span class='c' style='left:20px;top:58px;width:90px;height:28px'></span><span class='c' style='left:130px;top:56px;width:50px;height:32px'></span><svg viewBox='0 0 300 96' preserveAspectRatio='none'><path d='M10 50 C 80 50, 110 50, 140 48 S 230 46, 290 20' stroke='#3D6FE0' stroke-width='5' fill='none' stroke-linecap='round'/><circle cx='140' cy='48' r='7' fill='#F8F6F3' stroke='#E07A5F' stroke-width='3'/></svg></div>"
+   },
+   {
+    "etiqueta": "Design system: los corales que ya hay",
+    "app": "ds",
+    "alto": 150,
+    "css": ".sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.s{display:flex;flex-direction:column;gap:4px;font:500 10px/1.2 Montserrat,sans-serif;color:#6F6867}.s i{height:34px;border-radius:10px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}.mapa{margin-top:12px;height:96px;border-radius:16px;background:#F2F1EF;position:relative;overflow:hidden}.mapa .c{position:absolute;background:#2E2D2C;border-radius:3px}.mapa svg{position:absolute;inset:0}",
+    "html": "<div class='sw'><span class='s'><i style='background:#E9826A'></i>--accent<br>#E9826A</span><span class='s'><i style='background:#F2755A'></i>--accent-neon<br>#F2755A</span><span class='s'><i style='background:#E07A5F'></i>mapa (nuevo)<br>#E07A5F</span><span class='s'><i style='background:#EC7A66'></i>karaoke<br>#EC7A66</span></div>"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-14-05",
+  "titulo": "Ficha de ingreso de Grow: página nueva fuera del design system (Cormorant, tinta #1d1a16 y nogal #8a6a4f en lugar del peach)",
+  "tipo": "patrón",
+  "origen": "grow",
+  "apps_con_el_cambio": [
+   "grow"
+  ],
+  "apps_afectadas": [],
+  "estado_en_ds": "distinto",
+  "impacto": "medio",
+  "recomendacion": "revertir",
+  "motivo": "grow.spacioam.com/ficha-ingreso.html (onboarding de edificios, Verdú, 12-dic) no carga el _ds de Grow: define su propia paleta (--bg #fbf9f5, --ink #1d1a16, --soft #6b6157, --line #e3d9cc, --wal #8a6a4f, --warn #9a4b2f), titula en Cormorant en vez de Valky y marca la pestaña activa y el 100 % en nogal, un color que la marca no tiene. Es una página del equipo que se seguirá usando con cada edificio nuevo. Propuesta: revertir a los tokens (Valky, --fg, --fg-muted, --divider, --accent para la pestaña activa) cargando _ds/styles.css; la estructura se queda igual.",
+  "evidencia": [
+   {
+    "app": "grow",
+    "archivo": "ficha-ingreso.html:19",
+    "detalle": ":root{--bg:#fbf9f5;--ink:#1d1a16;--soft:#6b6157;--line:#e3d9cc;--wal:#8a6a4f;--sand:#f1ebe2;--field:#fff;--warn:#9a4b2f}"
+   },
+   {
+    "app": "grow",
+    "archivo": "ficha-ingreso.html:9,22,34",
+    "detalle": "family=Cormorant… · h1{font-family:Cormorant,Georgia,serif} · legend{font-family:Cormorant…}"
+   },
+   {
+    "app": "grow",
+    "archivo": "ficha-ingreso.html:31-33",
+    "detalle": "nav button[aria-selected=true]{border-color:var(--wal)} · .pct.full{background:var(--wal);color:#fff}"
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/typography.css · tokens/colors.css",
+    "detalle": "títulos en Valky (--font-serif) · tinta --fg #3E3F3F · acento --accent #E9826A"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system (cómo quedaría)",
+    "app": "ds",
+    "alto": 210,
+    "css": "body{background:var(--bg,#FAFAFA)}.h1{font:400 32px/1.05 var(--font-serif,Valky,Georgia,serif);color:var(--fg,#3E3F3F);margin:0}.k{font:400 13px/1.4 Montserrat,sans-serif;letter-spacing:.02em;color:var(--fg-muted,#6F6867);margin:6px 0 10px}.nav{display:flex;gap:4px;border-bottom:1px solid var(--divider,#D8D4CE)}.nav span{font:400 14px/1 Montserrat,sans-serif;color:var(--fg-muted,#6F6867);padding:12px 10px 10px;border-bottom:2px solid transparent;display:flex;gap:6px;align-items:center}.nav span.on{color:var(--fg,#3E3F3F);font-weight:600;border-color:var(--accent,#E9826A)}.pct{font-size:11px;padding:2px 7px;border-radius:999px;background:var(--bg-alt,#F5F3F0);color:var(--fg-muted,#6F6867)}.pct.full{background:var(--fg,#3E3F3F);color:#fff}.leg{font:400 22px/1.1 var(--font-serif,Valky,Georgia,serif);color:var(--fg,#3E3F3F);margin:16px 0 4px}",
+    "html": "<p class='h1'>Ficha de ingreso</p><p class='k'>Edificio Verdú · la llena el equipo</p><div class='nav'><span class='on'>Edificio <b class='pct full'>100%</b></span><span>Apto 301 <b class='pct'>40%</b></span><span>Fotos</span></div><p class='leg'>Acceso y parqueo</p>"
+   },
+   {
+    "etiqueta": "Grow · ficha-ingreso.html hoy",
+    "app": "grow",
+    "alto": 210,
+    "css": "body{background:#fbf9f5}.h1{font:500 34px/1.05 Cormorant,Georgia,serif;color:#1d1a16;margin:0}.h1 i{font-style:italic;font-weight:400}.k{font:400 13px/1.4 Montserrat,sans-serif;color:#6b6157;margin:6px 0 10px}.nav{display:flex;gap:4px;border-bottom:1px solid #e3d9cc}.nav span{font:400 14px/1 Montserrat,sans-serif;color:#6b6157;padding:12px 10px 10px;border-bottom:2px solid transparent;display:flex;gap:6px;align-items:center}.nav span.on{color:#1d1a16;font-weight:600;border-color:#8a6a4f}.pct{font-size:11px;padding:2px 7px;border-radius:10px;background:#f1ebe2;color:#6b6157}.pct.full{background:#8a6a4f;color:#fff}.leg{font:500 24px/1.1 Cormorant,Georgia,serif;color:#1d1a16;margin:16px 0 4px}",
+    "html": "<p class='h1'>Ficha de <i>ingreso</i></p><p class='k'>Edificio Verdú · la llena el equipo</p><div class='nav'><span class='on'>Edificio <b class='pct full'>100%</b></span><span>Apto 301 <b class='pct'>40%</b></span><span>Fotos</span></div><p class='leg'>Acceso y parqueo</p>"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-14-06",
+  "titulo": "Esfera de encargo y mesa de Los 4: pieza nueva con grises propios (#2E2D2C, #77716C, #E6E0D9) y el botón «Sí» en el azul de Los 4 (#4C8DFF), cuando la acción principal del design system es ink",
+  "tipo": "componente",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [],
+  "estado_en_ds": "distinto",
+  "impacto": "medio",
+  "recomendacion": "revertir",
+  "motivo": "La esfera de encargo (#1654, 13-dic) y su hoja «Te toca / Decide tú» usan otra familia de neutros: tinta #2E2D2C, gris #77716C y borde #E6E0D9 (el design system tiene --fg #3E3F3F, --fg-muted #6F6867 y --divider #D8D4CE, que se ven igual). El «Sí» que confirma un gasto o una acción va relleno del azul de Los 4 (--cuatro-azul #4C8DFF, de js/alma-cuatro-colores.js, Decisión 053) con texto blanco (3.2:1, no pasa AA), y «Te toca» también va en azul. En el design system la acción sólida es ink. Propuesta: la hoja con los tokens neutros, el «Sí» en ink (o --success si es «aprobar»), y el azul de Los 4 solo en el aro y la chispa, que es donde nació.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/sa-esfera.js:437-474",
+    "detalle": ".esf .et{color:#2E2D2C;border:1px solid #E6E0D9} · .esf-hoja .sub{color:#77716C} · .esf-op{border:1px solid #E6E0D9}"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-esfera.js:467,475",
+    "detalle": ".esf-tetoca{color:var(--cuatro-azul)} · .esf-si.si{background:var(--cuatro-azul);color:#fff}"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-cuatro-colores.js:11-27",
+    "detalle": "navegador: ['#B8D8FF','#6AA8FF','#3D7DFF','#4C8DFF'] → --cuatro-azul · ARCOIRIS ['#4C7DFF','#9B6BFF','#FF5C8A','#FFB347']"
+   },
+   {
+    "app": "ds",
+    "archivo": "components/core/Button",
+    "detalle": "VARIANTS.primary = { background: var(--fg), color: var(--accent-contrast) } · sin azul de acción"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system (tokens neutros, «Sí» en ink)",
+    "app": "ds",
+    "alto": 300,
+    "css": ".sc{position:relative;height:250px;border-radius:16px;background:#FAF8F6;overflow:hidden}.hoja{position:absolute;right:0;top:0;bottom:0;width:70%;background:#FFFDFB;border:1px solid #E6E0D9;border-radius:22px 0 0 22px;padding:14px 12px;display:flex;flex-direction:column;gap:7px;box-shadow:0 20px 50px -24px rgba(46,45,44,.5);font-family:Montserrat,sans-serif;color:#2E2D2C}.tt{font:700 10px/1 Montserrat;letter-spacing:.12em;text-transform:uppercase}.hoja h3{margin:0;font:400 18px/1.2 Valky,Georgia,serif}.sub{margin:0;font-size:12px;color:#77716C}.op{padding:8px 10px;border-radius:14px;background:#fff;border:1px solid #E6E0D9}.op b{display:block;font:400 15px/1.15 Valky,Georgia,serif}.op span{display:block;font-size:11px;color:#77716C}.si{min-height:40px;border-radius:999px;border:0;font:600 13px Montserrat;color:#fff;display:grid;place-items:center}.esf{position:absolute;left:14px;top:40px;z-index:2;width:46px;height:46px;border-radius:50%;background:#EFECE8;box-shadow:inset 0 -3px 6px rgba(120,100,85,.18),0 6px 14px -8px rgba(70,50,40,.45);display:grid;place-items:center;font:700 15px Montserrat}.esf::before{content:'';position:absolute;inset:-3px;border-radius:50%;z-index:-1}",
+    "html": "<div class='sc'><span class='esf' style='color:#B54D36;box-shadow:0 0 0 3px #4C8DFF,inset 0 -3px 6px rgba(120,100,85,.18)'>1</span><div class='hoja' style='color:#3E3F3F;border-color:#D8D4CE'><p class='tt' style='color:#B54D36'>Te toca</p><h3>¿Bloqueo 18–20 dic en la 1104?</h3><p class='sub' style='color:#6F6867'>Los 4 lo prepararon en Hospitable</p><div class='op' style='border-color:#D8D4CE'><b>Sí, bloquear</b><span style='color:#6F6867'>Q 0 · se ejecuta con tu sí</span></div><div class='si' style='background:#3E3F3F'>Sí, adelante</div></div></div>"
+   },
+   {
+    "etiqueta": "Hub · sa-esfera.js hoy",
+    "app": "hub",
+    "alto": 300,
+    "css": ".sc{position:relative;height:250px;border-radius:16px;background:#FAF8F6;overflow:hidden}.hoja{position:absolute;right:0;top:0;bottom:0;width:70%;background:#FFFDFB;border:1px solid #E6E0D9;border-radius:22px 0 0 22px;padding:14px 12px;display:flex;flex-direction:column;gap:7px;box-shadow:0 20px 50px -24px rgba(46,45,44,.5);font-family:Montserrat,sans-serif;color:#2E2D2C}.tt{font:700 10px/1 Montserrat;letter-spacing:.12em;text-transform:uppercase}.hoja h3{margin:0;font:400 18px/1.2 Valky,Georgia,serif}.sub{margin:0;font-size:12px;color:#77716C}.op{padding:8px 10px;border-radius:14px;background:#fff;border:1px solid #E6E0D9}.op b{display:block;font:400 15px/1.15 Valky,Georgia,serif}.op span{display:block;font-size:11px;color:#77716C}.si{min-height:40px;border-radius:999px;border:0;font:600 13px Montserrat;color:#fff;display:grid;place-items:center}.esf{position:absolute;left:14px;top:40px;z-index:2;width:46px;height:46px;border-radius:50%;background:#EFECE8;box-shadow:inset 0 -3px 6px rgba(120,100,85,.18),0 6px 14px -8px rgba(70,50,40,.45);display:grid;place-items:center;font:700 15px Montserrat}.esf::before{content:'';position:absolute;inset:-3px;border-radius:50%;z-index:-1}",
+    "html": "<div class='sc'><span class='esf' style='color:#B3553E;box-shadow:0 0 0 3px #4C8DFF,inset 0 -3px 6px rgba(120,100,85,.18)'>1</span><div class='hoja' style='color:#2E2D2C;border-color:#E6E0D9'><p class='tt' style='color:#4C8DFF'>Te toca</p><h3>¿Bloqueo 18–20 dic en la 1104?</h3><p class='sub' style='color:#77716C'>Los 4 lo prepararon en Hospitable</p><div class='op' style='border-color:#E6E0D9'><b>Sí, bloquear</b><span style='color:#77716C'>Q 0 · se ejecuta con tu sí</span></div><div class='si' style='background:#4C8DFF'>Sí, adelante</div></div></div>"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-14-07",
+  "titulo": "Motion Insignia y el Acordeón del Giro: 8 tokens de movimiento nuevos en la copia del Hub (gota con rebote 1.06), y tokens/motion.css del design system sigue diciendo «nunca bounce»",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hola",
+   "epi",
+   "mi",
+   "docs",
+   "grow"
+  ],
+  "estado_en_ds": "distinto",
+  "impacto": "medio",
+  "recomendacion": "estandarizar",
+  "motivo": "El Hub agregó a su ds/tokens/motion.css la Motion Insignia (Decisión 029, 10-dic: la gota líquida entre selecciones, 520 ms, estira .8, rebote 1.06, curva cubic-bezier(.34,1.36,.5,1)) y el Acordeón del Giro (Decisión 034, 11-dic: escalón de 32 ms). Los usa sa-nav.js, así que la gota ya se mueve en el menú de las 6 apps. Spacio-am/tokens/motion.css solo tiene --ease, --d-fast/med/slow y la frase «nunca bounce». Es la tercera vez que el movimiento real se adelanta al design system (P-2026-10-26-02, P-2026-11-02-02). Propuesta: copiar los 8 tokens al design system y cambiar la regla a «rebote solo con estos tokens».",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "ds/tokens/motion.css",
+    "detalle": "--insignia-d:520ms;--insignia-pantalla-d:480ms;--insignia-estira:.8;--insignia-rebote:1.06;--insignia-curva:cubic-bezier(.34,1.36,.5,1)"
+   },
+   {
+    "app": "hub",
+    "archivo": "ds/tokens/motion.css",
+    "detalle": "--resorte-rebote:1.04;--acordeon-escalon:32ms;--acordeon-pasa:.3 (Decisión 034)"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-nav.js · ds/movimiento.js · ds/movimiento.css",
+    "detalle": "consumen --insignia-* (el menú de la roca en las 6 apps)"
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/motion.css:1-5",
+    "detalle": "/* MOVIMIENTO — un solo easing. … nunca bounce. */ --ease:cubic-bezier(0.22,0.61,0.36,1); --d-fast:180ms; --d-med:360ms; --d-slow:720ms"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system: --ease, 360 ms, sin rebote",
+    "app": "ds",
+    "alto": 260,
+    "css": ".row{display:flex;flex-direction:column;gap:10px}.t{font:600 12px/1.3 Montserrat,sans-serif;color:#3E3F3F}.t small{display:block;font-weight:400;color:#6F6867;font-size:11px;margin-top:2px}.pista{position:relative;height:40px;border-radius:999px;background:#F5F3F0;display:flex;align-items:center;padding:0 4px}.pista span{flex:1;text-align:center;font:500 12px Montserrat,sans-serif;color:#6F6867;z-index:1}.gota{position:absolute;top:4px;bottom:4px;left:4px;width:calc(33% - 4px);border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(62,63,63,.12)}.curva{height:70px;border:1px solid #E6E0D9;border-radius:12px;background:#fff}",
+    "html": "<div class='row'><div class='pista'><span class='gota'></span><span>Hoy</span><span>Semana</span><span>Mes</span></div><svg class='curva' viewBox='0 0 200 70' width='100%'><line x1='10' y1='14' x2='190' y2='14' stroke='#D8D4CE' stroke-dasharray='3 3'/><path d='M10 66 C 54 30, 90 16, 190 14' stroke='#3E3F3F' stroke-width='2.5' fill='none'/></svg><p class='t'>cubic-bezier(.22,.61,.36,1)<small>llega y se queda: sin pasarse</small></p></div>"
+   },
+   {
+    "etiqueta": "Hub: Motion Insignia (520 ms, rebote 1.06)",
+    "app": "hub",
+    "alto": 260,
+    "css": ".row{display:flex;flex-direction:column;gap:10px}.t{font:600 12px/1.3 Montserrat,sans-serif;color:#3E3F3F}.t small{display:block;font-weight:400;color:#6F6867;font-size:11px;margin-top:2px}.pista{position:relative;height:40px;border-radius:999px;background:#F5F3F0;display:flex;align-items:center;padding:0 4px}.pista span{flex:1;text-align:center;font:500 12px Montserrat,sans-serif;color:#6F6867;z-index:1}.gota{position:absolute;top:4px;bottom:4px;left:4px;width:calc(33% - 4px);border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(62,63,63,.12)}.curva{height:70px;border:1px solid #E6E0D9;border-radius:12px;background:#fff}",
+    "html": "<div class='row'><div class='pista'><span class='gota' style='width:calc(40% - 4px);border-radius:999px/80%'></span><span>Hoy</span><span>Semana</span><span>Mes</span></div><svg class='curva' viewBox='0 0 200 70' width='100%'><line x1='10' y1='14' x2='190' y2='14' stroke='#D8D4CE' stroke-dasharray='3 3'/><path d='M10 66 C 70 -10, 100 4, 130 10 S 170 15, 190 14' stroke='#E9826A' stroke-width='2.5' fill='none'/></svg><p class='t'>cubic-bezier(.34,1.36,.5,1)<small>la gota se estira (.8) y se pasa un 6 % antes de quedarse</small></p></div>"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-07-02",
+  "titulo": "Modo oscuro: ya hay 5 paletas de noche (Tablero, Mapas, Cocina, Music Studio y Tablero Música/Lectura); el design system no tiene tema oscuro",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hub"
+  ],
+  "estado_en_ds": "no existe",
+  "impacto": "alto",
+  "recomendacion": "estandarizar",
+  "motivo": "Actualizada el 14-dic. El 7-dic eran dos modos oscuros; en cinco días salieron tres más: Cocina (#1579, --neg #0B0A09, --tin #F3EEE7, --gris #A39C94, --ambar #E3A65C), Music Studio (#1612, --negro #0E0E0D, --tinta #EDE8E1, --gris #8E8983, --ambar #F0A64A) y el Tablero en Música y Lectura (tinta #F3EEE7 sobre #0B0A09). Cocina y el Tablero ya coinciden en #0B0A09 + #F3EEE7: es el mejor candidato para el juego único. Propuesta: tokens de noche en el design system (--night-bg #0B0A09, --night-fg #F3EEE7, --night-fg-muted #A39C94, --night-accent ámbar) y que las 5 pantallas los lean.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/alma-tablero.js",
+    "detalle": ":root[data-tbo-estilo=a]{--tbo-tx:#F5F0EB;--tbo-sub:rgba(245,240,235,.62);--tbo-card:rgba(30,27,27,.55);…--tbo-flip:#2B2928}"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-tablero.js",
+    "detalle": "Estilo Automático: de la puesta al amanecer en Valencia vidrio oscuro (A), con fundido lento (js/alma-fondo.js)"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/mapas.html",
+    "detalle": "--bg:light-dark(#FAF8F6,#1C1B1A);--ink:light-dark(#3E3F3F,#EFEAE5);--mu:light-dark(#6F6867,#A69E97);--card:light-dark(#FFFFFF,#272523);--acc:light-dark(#AF490E,#F0A28E)"
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/glass.css",
+    "detalle": "/* vidrio oscuro: solo la ventana del GIF */ --glass-dark-bg:rgba(28,28,32,.44)"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/cocina.html:102",
+    "detalle": ".rc{--neg:#0B0A09;--tin:#F3EEE7;--gris:#A39C94;--ambar:#E3A65C;--coral:#E9826A}"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/musica-estudio.html:33-35",
+    "detalle": "--negro:#0E0E0D;--tinta:#EDE8E1;--gris:#8E8983;--ambar:#F0A64A;--coral:#EE7B62"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-tablero.js:504-520",
+    "detalle": ".tbo[data-pantalla=musica],.tbo[data-pantalla=lectura]{--tbo-tx:#F3EEE7…} · .tbo-mus-pp{background:#F3EEE7;color:#0B0A09}"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 290,
+    "html": "<div class=\"fondo\" style=\"background:var(--bg-alt)\"><div class=\"card\" style=\"background:var(--surface);box-shadow:var(--shadow-sm)\"><div class=\"t\" style=\"color:var(--fg-muted)\">Valencia</div><div class=\"h\" style=\"color:var(--fg)\">Reservas de hoy</div><div class=\"s\" style=\"color:var(--fg-muted)\">3 llegadas · 2 salidas</div></div><div class=\"card\" style=\"background:rgba(28,28,32,.44);color:#fff\"><div class=\"t\">--glass-dark-*</div><div class=\"s\" style=\"margin-top:6px\">«Vidrio gris oscuro solo para la ventana del GIF» (tokens/glass.css). No hay tema oscuro.</div></div></div>",
+    "css": "\n.fondo{border-radius:22px;padding:16px;display:grid;gap:12px;max-width:420px}\n.card{border-radius:18px;padding:14px 16px}\n.t{font:600 11.5px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase}\n.h{font:400 21px/1.1 Valky,Georgia,serif;margin:6px 0 2px}\n.s{font:500 12.5px Montserrat,sans-serif}\n.flip{display:flex;gap:6px;align-items:center;margin-top:8px}\n.dig{width:40px;height:54px;border-radius:7px;display:grid;place-items:center;font:600 40px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 10px 18px -10px rgba(0,0,0,.5)}\n.dos{font:600 26px Montserrat,sans-serif}\n.mom{font:500 12px Montserrat,sans-serif;margin-left:6px}\n.btn{display:inline-flex;align-items:center;height:40px;border-radius:999px;padding:0 16px;font:600 14px Montserrat,sans-serif}\n"
+   },
+   {
+    "etiqueta": "Hub · ya son 5 noches (12–13 dic)",
+    "app": "hub",
+    "alto": 360,
+    "css": ".g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.c{border-radius:14px;padding:10px;min-height:76px;display:flex;flex-direction:column;justify-content:space-between}.c b{font:600 12px/1.2 Montserrat,sans-serif}.c small{font:500 10px/1.3 Montserrat,sans-serif;opacity:.75}.c em{font-style:normal;font:400 17px/1 Valky,Georgia,serif}",
+    "html": "<div class='g'><div class='c' style='background:#1E1B1B;color:#F5F0EB'><b>Tablero A</b><em style='color:#E9826A'>Q 3,450</em><small>tinta #F5F0EB</small></div><div class='c' style='background:#1C1B1A;color:#EFEAE5'><b>Mapas</b><em style='color:#F0A28E'>Q 3,450</em><small>#1C1B1A · #EFEAE5</small></div><div class='c' style='background:#0B0A09;color:#F3EEE7'><b>Cocina</b><em style='color:#E3A65C'>Q 3,450</em><small>#0B0A09 · #F3EEE7 · ámbar #E3A65C</small></div><div class='c' style='background:#0E0E0D;color:#EDE8E1'><b>Music Studio</b><em style='color:#F0A64A'>Q 3,450</em><small>#0E0E0D · #EDE8E1 · ámbar #F0A64A</small></div><div class='c' style='background:#0B0A09;color:#F3EEE7'><b>Tablero Música/Lectura</b><em style='color:#F3EEE7'>Q 3,450</em><small>tinta #F3EEE7</small></div><div class='c' style='background:#0E1430;color:#EEF0FA'><b>Vidrio de noche</b><em style='color:#F6B5A2'>Q 3,450</em><small>#EEF0FA (P-2026-12-14-01)</small></div></div>"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-11-09-01",
+  "titulo": "Botón «pendiente»: Hola y ahora Docs explican qué falta, pero cada una a su modo (al tocar en peach vs. aviso fijo con borde peach); el design system solo tiene «disabled»",
+  "tipo": "patrón",
+  "origen": "hola",
+  "apps_con_el_cambio": [
+   "docs",
+   "hola"
+  ],
+  "apps_afectadas": [
+   "hub",
+   "epi",
+   "mi",
+   "docs",
+   "grow"
+  ],
+  "estado_en_ds": "no existe",
+  "impacto": "medio",
+  "recomendacion": "estandarizar",
+  "motivo": "Actualizada el 14-dic. Docs (#31, 12-dic) también dejó de apagar el botón sin explicar: encima de «Enviar para firma» pone un aviso fijo «Para enviar, llena: …» (tinte peach 12 %, borde izquierdo peach, texto ink, radio 6), y el botón sigue con disabled y opacidad .35. Hola, en cambio, lo dice al tocar, con texto peach (2.6:1) y una sacudida. Ya son dos formas del mismo patrón. Propuesta: subir «pending» al Button del DS: el botón se puede tocar, y debajo un aviso como el de Docs (texto --fg, que sí pasa AA) que aparece al tocar y se sacude si ya estaba.",
+  "evidencia": [
+   {
+    "app": "hola",
+    "archivo": "app/primitives.jsx:131-147",
+    "detalle": "Btn({ …, pending }): opacity: disabled || pending ? 0.38 : 1 · aria-disabled={pending}"
+   },
+   {
+    "app": "hola",
+    "archivo": "app/screens-onboarding.jsx:285-300",
+    "detalle": "avisar(): agrega .sa-sacude; PasoAviso: <p role=\"alert\" style={{color: C.peach, fontSize: 12.5}}>"
+   },
+   {
+    "app": "hola",
+    "archivo": "app/screens-onboarding.jsx:373",
+    "detalle": "<Btn onClick={proceed} pending={!b.type || …}> (antes disabled=)"
+   },
+   {
+    "app": "ds",
+    "archivo": "components/core/Button.prompt.md:12",
+    "detalle": "disabled = --divider + --fg-subtle; no existe un estado que explique qué falta"
+   },
+   {
+    "app": "ds",
+    "archivo": "components/forms/Input.jsx:40",
+    "detalle": "error en var(--color-error) con <Icon name=\"alert\">"
+   },
+   {
+    "app": "docs",
+    "archivo": "app.jsx:1384-1388",
+    "detalle": "{!canGenerate && paraEnviar.length > 0 && <div className=\"faltan-aviso\" role=\"status\">Para enviar, llena: …</div>}"
+   },
+   {
+    "app": "docs",
+    "archivo": "styles.css:788-797",
+    "detalle": ".faltan-aviso{color:var(--ink);background:color-mix(in srgb,var(--peach) 12%,transparent);border-left:3px solid var(--peach);border-radius:6px}"
+   },
+   {
+    "app": "docs",
+    "archivo": "styles.css:285",
+    "detalle": ".btn-primary:disabled{opacity:.35;cursor:not-allowed}"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 279,
+    "html": "<div class=\"w\"><p class=\"et\">Button disabled: gris, no se puede tocar y no dice por qué</p><div class=\"g bar\"><span class=\"b\">Atrás</span><span class=\"sp\"></span><span class=\"b off\">Siguiente</span></div><p class=\"et\">Input con error: rojo --color-error con ícono, junto al campo</p><div class=\"f\"><label>Número de DPI</label><div class=\"in\">2547 8810</div><div class=\"er\"><i>!</i>Faltan 5 dígitos</div></div></div>",
+    "css": ".w{font-family:var(--font-sans);color:var(--fg)}.et{font-size:11px;color:var(--fg-muted);margin:0 0 8px;letter-spacing:.02em}.g{margin-bottom:16px}.bar{display:flex;align-items:center;gap:12px;border-top:1px solid var(--divider);padding-top:14px}.sp{flex:1}.b{font-family:var(--font-sans);font-size:13px;font-weight:500;letter-spacing:.04em;padding:12px 22px;border-radius:var(--r-pill,999px);border:1px solid var(--fg);background:transparent;color:var(--fg)}.b.off{background:var(--divider);border-color:var(--divider);color:var(--fg-subtle)}.f label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-subtle);margin-bottom:6px}.f .in{border:1px solid var(--color-error);border-radius:var(--r-md);padding:11px 12px;font-size:14px;background:#fff}.f .er{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11.5px;color:var(--color-error)}.f .er i{font-style:normal;width:13px;height:13px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:700}"
+   },
+   {
+    "etiqueta": "Hola (cambio)",
+    "app": "hola",
+    "alto": 318,
+    "html": "<div class=\"w\"><p class=\"et\">Antes de tocar: «Siguiente» al 38 %, pero sí se puede tocar</p><div class=\"g bar\"><span class=\"b o\">Atrás</span><span class=\"sp\"></span><span class=\"b s p\">Siguiente</span></div><p class=\"et\">Después de tocar: el aviso aparece arriba (en peach) y se sacude</p><div class=\"bar\"><p class=\"msg\">Elige quién hace la reserva para seguir.</p><span class=\"b o\">Atrás</span><span class=\"sp\"></span><span class=\"b s p\">Siguiente</span></div><p class=\"tap\">texto peach sobre alabaster: 2.6:1 (AA pide 4.5:1)</p></div>",
+    "css": ".w{font-family:var(--font-sans);color:var(--fg)}.et{font-size:11px;color:var(--fg-muted);margin:0 0 8px;letter-spacing:.02em}.g{margin-bottom:16px}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;border-top:1px solid #D8D4CE;padding-top:14px}.sp{flex:1}.msg{flex-basis:100%;margin:0;color:#E9826A;font-size:12.5px;line-height:1.45;letter-spacing:.02em;text-align:center}.b{font-family:var(--font-sans);font-size:12px;letter-spacing:.14em;font-weight:500;padding:16px 30px;border-radius:14px;text-transform:uppercase;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}.o{border:1px solid #3E3F3F;color:#3E3F3F;background:transparent}.s{background:#3E3F3F;color:#FAFAFA}.p{opacity:.38}.tap{font-size:10.5px;color:var(--fg-muted);text-align:right;margin:6px 0 0}"
+   },
+   {
+    "etiqueta": "Docs (12-dic): aviso fijo + botón apagado",
+    "app": "docs",
+    "alto": 190,
+    "css": ".f{display:flex;flex-direction:column;gap:10px;max-width:300px}.av{padding:10px 12px;font:400 12px/1.5 Montserrat,sans-serif;letter-spacing:.01em;color:#3E3F3F;background:rgba(233,130,106,.12);border-left:3px solid #E9826A;border-radius:6px}.b{min-height:44px;border-radius:999px;background:#3E3F3F;color:#FAFAFA;font:600 13px Montserrat,sans-serif;display:grid;place-items:center;opacity:.35}",
+    "html": "<div class='f'><div class='av' role='status'>Para enviar, llena: nombre completo y número de DPI.</div><div class='b'>✦ Enviar para firma</div></div>"
+   }
+  ]
+ }
+]
