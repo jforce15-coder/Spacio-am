@@ -1,0 +1,862 @@
+[
+ {
+  "id": "P-2026-12-17-01",
+  "titulo": "Tema insignia: 5 pasos de letra y una pareja de tintas para claro y oscuro viven solo en el Hub; el design system todavía tiene otra escala",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hub",
+   "hola",
+   "epi",
+   "mi",
+   "docs",
+   "grow"
+  ],
+  "estado_en_ds": "no existe",
+  "impacto": "alto",
+  "recomendacion": "estandarizar",
+  "motivo": "Lo pediste el 15-dic: usar lo que ya tenemos «como base visual para tener nuestro tema insignia». Quedó escrito en la copia del Hub (ds/readme.md) y sus variables --sa-t-* y --sa-sobre-* viajan en sa-nav.js, que cargan las 6 apps, pero el design system original no se enteró. Además casi nadie lo usa aún: de los 5 pasos de letra, solo «título» tiene un uso, y quedan unas 60 líneas de código con los grises que la regla nueva prohíbe como texto (#8A8580 y #8A8A8A). Propuesta: subir escala y tintas a tokens/typography.css y colors.css, decidir si la etiqueta se espacia 0.14em (insignia) o 0.32em (design system) y pasar esos grises a --fg-muted.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "ds/readme.md · «Tema insignia»",
+    "detalle": "título clamp(22px,6.2vw,34px) · subtítulo 18 · cuerpo 15 · nota 13 · etiqueta 11 (0.14em)"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-nav.js · SATinta",
+    "detalle": ":root{--sa-sobre-claro:#3E3F3F;--sa-sobre-claro-suave:#5E5857;--sa-sobre-oscuro:#FFFDFB;--sa-sobre-oscuro-suave:#DDD6D0;--sa-t-titulo:clamp(22px,6.2vw,34px);…}"
+   },
+   {
+    "app": "hub",
+    "archivo": "búsqueda de var(--sa-t-*)",
+    "detalle": "1 uso de --sa-t-titulo; 0 de subtítulo, cuerpo, nota y etiqueta. SATinta.aplicar solo se llama desde js/sa-prueba.js"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/*.html · js/*.js · ds/chat.css",
+    "detalle": "unas 60 líneas con color:#8A8580 o #8A8A8A (3.3 a 3.65:1), aunque .github/correcciones.js ya tiene la regla gris-ilegible"
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/typography.css",
+    "detalle": "--t-h1 clamp(40px,6vw,88px) · --t-h3 clamp(22px,2.4vw,32px) · --t-small 12px · --tr-eyebrow .32em; sin paso de 13 px ni tintas sobre oscuro"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 290,
+    "html": "<div class='f'><small>h3 · 22–32</small><span class='ser' style='font-size:24px'>Llegadas de hoy</span><small>h4 · 18</small><span class='m' style='font-size:18px;font-weight:500;letter-spacing:.14em;text-transform:uppercase'>Suite 1104</span><small>body · 15</small><span class='m' style='font-size:15px;letter-spacing:.14em;line-height:1.7'>Sofía entra a las 15:00.</span><small>small · 12</small><span class='m' style='font-size:12px;letter-spacing:.14em;color:var(--fg-muted)'>Saldo Q 1,250</span><small>eyebrow · 11</small><span class='m' style='font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--fg-muted)'>Reservas</span></div><div class='par'><div class='p' style='background:var(--bg-alt);color:var(--fg)'><b>Reservas</b><span style='color:var(--fg-muted)'>suave #6F6867</span></div><div class='p' style='border:1px dashed var(--divider);color:var(--fg-muted)'>Sin pareja para fondo oscuro</div></div>",
+    "css": ".f{display:grid;grid-template-columns:86px 1fr;gap:8px 12px;align-items:baseline}.f small{font:500 11px/1.3 Montserrat,sans-serif;color:var(--fg-muted)}.ser{font-family:var(--font-serif);line-height:1.12;letter-spacing:-.01em}.m{font-family:Montserrat,sans-serif}.par{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.p{border-radius:14px;padding:12px;font:500 13px/1.45 Montserrat,sans-serif}.p b{display:block;font-weight:600;font-size:15px}"
+   },
+   {
+    "etiqueta": "Hub · Tema insignia",
+    "app": "hub",
+    "alto": 261,
+    "html": "<div class='f'><small>título · 22–34</small><span class='ser' style='font-size:26px'>Llegadas de hoy</span><small>subtítulo · 18</small><span class='m' style='font-size:18px;font-weight:600'>Suite 1104</span><small>cuerpo · 15</small><span class='m' style='font-size:15px'>Sofía entra a las 15:00.</span><small>nota · 13</small><span class='m' style='font-size:13px;color:#5E5857'>Saldo Q 1,250</span><small>etiqueta · 11</small><span class='m' style='font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5E5857'>Reservas</span></div><div class='par'><div class='p' style='background:#FAFAFA;box-shadow:inset 0 0 0 1px #D8D4CE;color:#3E3F3F'><b>Sobre claro</b><span style='color:#5E5857'>suave #5E5857</span></div><div class='p' style='background:#221C1E;color:#FFFDFB'><b>Sobre oscuro</b><span style='color:#DDD6D0'>suave #DDD6D0</span></div></div>",
+    "css": ".f{display:grid;grid-template-columns:86px 1fr;gap:8px 12px;align-items:baseline}.f small{font:500 11px/1.3 Montserrat,sans-serif;color:var(--fg-muted)}.ser{font-family:var(--font-serif);line-height:1.12;letter-spacing:-.01em}.m{font-family:Montserrat,sans-serif}.par{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.p{border-radius:14px;padding:12px;font:500 13px/1.45 Montserrat,sans-serif}.p b{display:block;font-weight:600;font-size:15px}"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-17-02",
+  "titulo": "Pagar a Spacio AM: la página donde paga el cliente escribe sus textos de apoyo en un gris que no se lee bien (3.2 a 3.6:1)",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [],
+  "estado_en_ds": "distinto",
+  "impacto": "alto",
+  "recomendacion": "revertir",
+  "motivo": "Es una página pública y nueva (14-dic, #1718): la ve quien te va a pagar. El diseño va bien (Valky, botón en tinta, aire), pero no carga los tokens y trae su propia paleta. El gris #8F8683 pinta las etiquetas, el tipo de cuenta, el titular y las ayudas en 11.5 a 13 px, y da 3.56:1 sobre blanco y 3.24:1 sobre el beige; hace falta 4.5. Los radios 16 y 22 tampoco están en la escala. Propuesta: --fg-muted para esos textos, --r-lg en las cuentas, --r-md en los campos y --attention-text en el error. Se ve igual de ligera y se lee.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "pagar/index.html:23",
+    "detalle": ":root{--tinta:#3E3F3F;--suave:#8F8683;--tenue:#B9B2AE;--hueco:#F6F4F2;--ok:#2E7A4D;--mal:#B3553E}"
+   },
+   {
+    "app": "hub",
+    "archivo": "pagar/index.html (.et, .cuenta .tipo, .cuenta .nom, .ayuda, .nota)",
+    "detalle": "color:var(--suave) en 11.5, 13, 12.5, 13 y 13 px"
+   },
+   {
+    "app": "hub",
+    "archivo": "pagar/index.html (.cuenta, .campo input, .aviso)",
+    "detalle": "border-radius 22px · 16px · 18px"
+   },
+   {
+    "app": "hub",
+    "archivo": ".github/contraste.js",
+    "detalle": "la revisión de contraste no incluye la escena de pagar/: por eso no lo avisó"
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/colors.css · radius-shadow.css",
+    "detalle": "--fg-muted #6F6867 (5.4:1 sobre blanco) · --attention-text #B54D36 · --r-md 14 · --r-lg 18"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Con los tokens del design system",
+    "app": "ds",
+    "alto": 434,
+    "html": "<div class='et' style='color:var(--fg-muted)'>Concepto</div><div class='con'>Estancia Suite 1104 · 18–20 dic</div><div class='mon'><span style='color:var(--fg-muted)'>Q</span>3,450.00</div><div class='cu' style='border-radius:var(--r-lg)'><div><span class='tip' style='color:var(--fg-muted)'>Monetaria · Quetzales</span><b>Banco de ejemplo</b><i>0000-EJEMPLO-1</i><span class='nom' style='color:var(--fg-muted)'>Spacio AM S.A.</span></div><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='#3E3F3F' stroke-width='1.7'><rect x='8' y='8' width='12' height='12' rx='3'/><path d='M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2'/></svg></span></div><div class='in' style='border-radius:var(--r-md);color:var(--fg-muted)'>Tu nombre (opcional)</div><p style='color:var(--attention-text)'>Escribe un monto mayor que cero.</p><div class='bo'>Subir comprobante</div>",
+    "css": ".et{font:600 11.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}.con{font:400 22px/1.2 var(--font-serif);margin:5px 0 12px}.mon{font:400 40px/1 var(--font-serif)}.mon span{font-size:.55em;margin-right:4px;vertical-align:.32em}.cu{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:16px;background:#fff;border:1px solid rgba(62,63,63,.14);box-shadow:var(--shadow-sm)}.cu b{display:block;font:400 20px/1.2 var(--font-serif)}.cu i{display:block;font:500 18px/1.4 Montserrat,sans-serif;letter-spacing:.03em}.tip{font:600 13px Montserrat,sans-serif}.nom{font:400 12.5px Montserrat,sans-serif}.ic{width:44px;height:44px;border-radius:50%;background:#F6F4F2;display:grid;place-items:center}.ic svg{width:20px}.in{margin-top:12px;padding:14px 16px;background:#F6F4F2;border:1px solid rgba(62,63,63,.14);font:400 15px Montserrat,sans-serif}p{font:400 13px Montserrat,sans-serif;margin:8px 2px 12px}.bo{background:#3E3F3F;color:#fff;border-radius:999px;min-height:52px;display:grid;place-items:center;font:600 15px Montserrat,sans-serif}"
+   },
+   {
+    "etiqueta": "Hub · Pagar hoy",
+    "app": "hub",
+    "alto": 434,
+    "html": "<div class='et' style='color:#8F8683'>Concepto</div><div class='con'>Estancia Suite 1104 · 18–20 dic</div><div class='mon'><span style='color:#8F8683'>Q</span>3,450.00</div><div class='cu' style='border-radius:22px'><div><span class='tip' style='color:#8F8683'>Monetaria · Quetzales</span><b>Banco de ejemplo</b><i>0000-EJEMPLO-1</i><span class='nom' style='color:#8F8683'>Spacio AM S.A.</span></div><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='#3E3F3F' stroke-width='1.7'><rect x='8' y='8' width='12' height='12' rx='3'/><path d='M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2'/></svg></span></div><div class='in' style='border-radius:16px;color:#8F8683'>Tu nombre (opcional)</div><p style='color:#B3553E'>Escribe un monto mayor que cero.</p><div class='bo'>Subir comprobante</div>",
+    "css": ".et{font:600 11.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}.con{font:400 22px/1.2 var(--font-serif);margin:5px 0 12px}.mon{font:400 40px/1 var(--font-serif)}.mon span{font-size:.55em;margin-right:4px;vertical-align:.32em}.cu{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:16px;background:#fff;border:1px solid rgba(62,63,63,.14);box-shadow:var(--shadow-sm)}.cu b{display:block;font:400 20px/1.2 var(--font-serif)}.cu i{display:block;font:500 18px/1.4 Montserrat,sans-serif;letter-spacing:.03em}.tip{font:600 13px Montserrat,sans-serif}.nom{font:400 12.5px Montserrat,sans-serif}.ic{width:44px;height:44px;border-radius:50%;background:#F6F4F2;display:grid;place-items:center}.ic svg{width:20px}.in{margin-top:12px;padding:14px 16px;background:#F6F4F2;border:1px solid rgba(62,63,63,.14);font:400 15px Montserrat,sans-serif}p{font:400 13px Montserrat,sans-serif;margin:8px 2px 12px}.bo{background:#3E3F3F;color:#fff;border-radius:999px;min-height:52px;display:grid;place-items:center;font:600 15px Montserrat,sans-serif}"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-17-03",
+  "titulo": "Los 4 estrenan colores neón y un dibujo propio (mini universo): su identidad vive solo en un archivo del Hub y el design system no la conoce",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [],
+  "estado_en_ds": "no existe",
+  "impacto": "medio",
+  "recomendacion": "estandarizar",
+  "motivo": "El 16-dic decidiste su neón: peach orange, verde, azul y amarillo (el blanco del Revisor no se veía en claro), con un borde hondo para fondo claro y la nube con la chispa al centro (opción B). En el Hub está bien hecho, con una sola fuente (js/alma-cuatro-colores.js) y una revisión que impide copiarla. Falta que el design system lo registre, igual que a la roca: 4 agentes con núcleo, luz, borde, punto y borde en claro. Hay que sumar una regla: son colores de identidad, nunca de botón ni de texto.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/alma-cuatro-colores.js · ROLES",
+    "detalle": "coordinador #FFF2EA #FFA675 #FF7A45 #FF9A62 · buscador #EDFFF4 #4DF59A #0FBF5C #22DD77 · navegador #EEF5FF #5EA4FF #1F6BFF #3D8BFF · revisor #FFFBE3 #FFDD3C #EA9600 #FFC800"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-cuatro-colores.js · CLARO",
+    "detalle": "#D54E00 · #008C40 · #1271FF · #A87000 (borde del punto sobre fondo claro, 3:1)"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-isla.js · alma/inicio.html · pagar/index.html",
+    "detalle": "los dibuja AlmaCuatroColores.chispa(rol): 32 partículas, tres órbitas y la estrella al centro"
+   },
+   {
+    "app": "hub",
+    "archivo": "docs/decisiones/062-los-4-viven-en-la-isla.md",
+    "detalle": "la decisión de Juan, del 15 y 16-dic"
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/roca.json",
+    "detalle": "la roca ya tiene su archivo de tokens; Los 4 no tienen ninguno"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 151,
+    "html": "<div class='no'><b>No hay colores de agente</b>Solo la roca tiene archivo propio (tokens/roca.json).</div>",
+    "css": ".q{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#0B0A09;color:#F3EEE7;border-radius:18px;padding:14px 6px;text-align:center}.q svg{display:block;width:62px;height:62px;margin:0 auto 4px}.q b{display:block;font:600 10.5px/1.3 Montserrat,sans-serif}.q small{font:500 9.5px/1.3 Montserrat,sans-serif;opacity:.8}.cl{background:#fff;color:#3E3F3F;box-shadow:inset 0 0 0 1px #D8D4CE;margin-top:8px}.cl i{display:block;width:20px;height:20px;border-radius:50%;margin:6px auto 10px}.no{font:500 13px/1.5 Montserrat,sans-serif;color:var(--fg-muted);text-align:center;border:1px dashed var(--divider);border-radius:14px;padding:20px 14px}.no b{display:block;color:var(--fg);font-weight:600}"
+   },
+   {
+    "etiqueta": "Hub · antes (hasta el 15-dic)",
+    "app": "hub",
+    "alto": 155,
+    "html": "<div class='q cl'><div><i style='background:#FF8A3D'></i><b>Coordinador</b><small>#FF8A3D</small></div><div><i style='background:#3DCB78'></i><b>Buscador</b><small>#3DCB78</small></div><div><i style='background:#4C8DFF'></i><b>Navegador</b><small>#4C8DFF</small></div><div><i style='background:#C9D2EA'></i><b>Revisor</b><small>#C9D2EA</small></div></div>",
+    "css": ".q{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#0B0A09;color:#F3EEE7;border-radius:18px;padding:14px 6px;text-align:center}.q svg{display:block;width:62px;height:62px;margin:0 auto 4px}.q b{display:block;font:600 10.5px/1.3 Montserrat,sans-serif}.q small{font:500 9.5px/1.3 Montserrat,sans-serif;opacity:.8}.cl{background:#fff;color:#3E3F3F;box-shadow:inset 0 0 0 1px #D8D4CE;margin-top:8px}.cl i{display:block;width:20px;height:20px;border-radius:50%;margin:6px auto 10px}.no{font:500 13px/1.5 Montserrat,sans-serif;color:var(--fg-muted);text-align:center;border:1px dashed var(--divider);border-radius:14px;padding:20px 14px}.no b{display:block;color:var(--fg);font-weight:600}"
+   },
+   {
+    "etiqueta": "Hub · ahora, en oscuro y en claro",
+    "app": "hub",
+    "alto": 300,
+    "html": "<div class='q'><div><svg viewBox=\"-4.4 -4.4 8.8 8.8\" aria-hidden=\"true\" style=\"--c4-ptc:url(#o-coordinador-pc)\"><defs><radialGradient id=\"o-coordinador\"><stop offset=\"0\" stop-color=\"#FFF2EA\" stop-opacity=\"0.95\"/><stop offset=\"0.14\" stop-color=\"#FFA675\" stop-opacity=\"0.874\"/><stop offset=\"0.34\" stop-color=\"#FFA675\" stop-opacity=\"0.523\"/><stop offset=\"0.66\" stop-color=\"#FF7A45\" stop-opacity=\"0.171\"/><stop offset=\"1\" stop-color=\"#FF7A45\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-coordinador-p\"><stop offset=\"0\" stop-color=\"#FFFFFF\" stop-opacity=\"1\"/><stop offset=\"0.35\" stop-color=\"#FFA675\" stop-opacity=\"0.9\"/><stop offset=\"1\" stop-color=\"#FFA675\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-coordinador-pc\"><stop offset=\"0\" stop-color=\"#D54E00\" stop-opacity=\"1\"/><stop offset=\"0.45\" stop-color=\"#D54E00\" stop-opacity=\"0.85\"/><stop offset=\"1\" stop-color=\"#D54E00\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-coordinador-n\"><stop offset=\"0\" stop-color=\"#FFF2EA\" stop-opacity=\"1\"/><stop offset=\"0.18\" stop-color=\"#FFF2EA\" stop-opacity=\"0.95\"/><stop offset=\"0.45\" stop-color=\"#FFA675\" stop-opacity=\"0.7\"/><stop offset=\"1\" stop-color=\"#FFA675\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-coordinador-nc\"><stop offset=\"0\" stop-color=\"#FFF2EA\" stop-opacity=\"1\"/><stop offset=\"0.22\" stop-color=\"#FF9A62\" stop-opacity=\"0.9\"/><stop offset=\"0.45\" stop-color=\"#D54E00\" stop-opacity=\"0.55\"/><stop offset=\"1\" stop-color=\"#D54E00\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-coordinador-b\"><stop offset=\"0\" stop-color=\"#FFA675\" stop-opacity=\"0.08\"/><stop offset=\"0.82\" stop-color=\"#FFA675\" stop-opacity=\"0.16\"/><stop offset=\"0.95\" stop-color=\"#FFA675\" stop-opacity=\"0.55\"/><stop offset=\"1\" stop-color=\"#FFA675\" stop-opacity=\"0\"/></radialGradient></defs><circle r=\"4.4\" fill=\"url(#o-coordinador)\"/><g class=\"c4-rim\" opacity=\"0\"><circle r=\"2.1\" fill=\"url(#o-coordinador-b)\"/><g class=\"c4-gi\"><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"2.055\" cy=\"-0.02\" r=\"0.118\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"1.335\" cy=\"1.358\" r=\"0.148\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-0.663\" cy=\"1.914\" r=\"0.089\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-1.94\" cy=\"0.603\" r=\"0.105\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-1.834\" cy=\"-0.825\" r=\"0.143\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-0.293\" cy=\"-1.947\" r=\"0.143\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"1.321\" cy=\"-1.63\" r=\"0.121\" fill=\"url(#o-coordinador-p)\"/></g><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"1.811\" cy=\"1.003\" r=\"0.141\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"0.273\" cy=\"2.057\" r=\"0.141\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-1.116\" cy=\"1.596\" r=\"0.132\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-1.895\" cy=\"-0.208\" r=\"0.094\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-1.023\" cy=\"-1.754\" r=\"0.146\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"0.248\" cy=\"-1.938\" r=\"0.113\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"1.783\" cy=\"-0.698\" r=\"0.101\" fill=\"url(#o-coordinador-p)\"/></g></g></g><g transform=\"rotate(28) scale(1 0.45)\"><g class=\"c4-gi\"><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"-0.283\" cy=\"-1.111\" r=\"0.23\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"1.137\" cy=\"0.124\" r=\"0.227\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-1.596\" cy=\"-0.977\" r=\"0.303\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-0.048\" cy=\"-1.906\" r=\"0.214\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-1.782\" cy=\"-0.364\" r=\"0.217\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"1.764\" cy=\"0.955\" r=\"0.369\" fill=\"url(#o-coordinador-p)\"/></g><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"0.525\" cy=\"-0.878\" r=\"0.325\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"0.729\" cy=\"0.087\" r=\"0.295\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-1.904\" cy=\"-0.469\" r=\"0.408\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"0.49\" cy=\"-0.785\" r=\"0.241\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-1.133\" cy=\"-0.164\" r=\"0.231\" fill=\"url(#o-coordinador-p)\"/></g></g></g><g transform=\"rotate(-52) scale(1 0.8)\"><g class=\"c4-gi\"><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"-0.49\" cy=\"1.013\" r=\"0.292\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-0.052\" cy=\"0.393\" r=\"0.32\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"1.662\" cy=\"0.11\" r=\"0.273\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-1.217\" cy=\"0.954\" r=\"0.266\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"1.11\" cy=\"0.753\" r=\"0.352\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-1.724\" cy=\"-0.959\" r=\"0.351\" fill=\"url(#o-coordinador-p)\"/></g><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"0.592\" cy=\"0.85\" r=\"0.231\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-1.051\" cy=\"-1.406\" r=\"0.21\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-0.658\" cy=\"-1.916\" r=\"0.249\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"1.005\" cy=\"1.301\" r=\"0.362\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-1.644\" cy=\"0.754\" r=\"0.355\" fill=\"url(#o-coordinador-p)\"/></g></g></g><g transform=\"rotate(109) scale(1 0.3)\"><g class=\"c4-gi iz\"><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"0.488\" cy=\"1.097\" r=\"0.376\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"0.724\" cy=\"0.951\" r=\"0.268\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-1.433\" cy=\"0.726\" r=\"0.227\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-1.284\" cy=\"0.519\" r=\"0.344\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"0.392\" cy=\"-1.499\" r=\"0.401\" fill=\"url(#o-coordinador-p)\"/></g><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"0.2\" cy=\"1.315\" r=\"0.406\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"0.51\" cy=\"0.651\" r=\"0.214\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"0.518\" cy=\"1.491\" r=\"0.269\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"-0.03\" cy=\"-1.049\" r=\"0.386\" fill=\"url(#o-coordinador-p)\"/><circle class=\"c4-pt\" cx=\"1.106\" cy=\"1.608\" r=\"0.228\" fill=\"url(#o-coordinador-p)\"/></g></g></g><circle r=\"1.89\" fill=\"url(#o-coordinador-n)\"/><circle class=\"c4-bo\" r=\"1.89\" fill=\"url(#o-coordinador-nc)\" opacity=\"0\"/><circle class=\"c4-bo\" r=\"0.688\" fill=\"none\" stroke=\"#D54E00\" stroke-width=\"0.388\" opacity=\"0\"/><polygon points=\"0,-0.882 0.125,-0.125 0.882,0 0.125,0.125 0,0.882 -0.125,0.125 -0.882,0 -0.125,-0.125\" fill=\"#FFFFFF\"/></svg><b>Coordinador</b><small>#FF9A62</small></div><div><svg viewBox=\"-4.4 -4.4 8.8 8.8\" aria-hidden=\"true\" style=\"--c4-ptc:url(#o-buscador-pc)\"><defs><radialGradient id=\"o-buscador\"><stop offset=\"0\" stop-color=\"#EDFFF4\" stop-opacity=\"0.95\"/><stop offset=\"0.14\" stop-color=\"#4DF59A\" stop-opacity=\"0.874\"/><stop offset=\"0.34\" stop-color=\"#4DF59A\" stop-opacity=\"0.523\"/><stop offset=\"0.66\" stop-color=\"#0FBF5C\" stop-opacity=\"0.171\"/><stop offset=\"1\" stop-color=\"#0FBF5C\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-buscador-p\"><stop offset=\"0\" stop-color=\"#FFFFFF\" stop-opacity=\"1\"/><stop offset=\"0.35\" stop-color=\"#4DF59A\" stop-opacity=\"0.9\"/><stop offset=\"1\" stop-color=\"#4DF59A\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-buscador-pc\"><stop offset=\"0\" stop-color=\"#008C40\" stop-opacity=\"1\"/><stop offset=\"0.45\" stop-color=\"#008C40\" stop-opacity=\"0.85\"/><stop offset=\"1\" stop-color=\"#008C40\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-buscador-n\"><stop offset=\"0\" stop-color=\"#EDFFF4\" stop-opacity=\"1\"/><stop offset=\"0.18\" stop-color=\"#EDFFF4\" stop-opacity=\"0.95\"/><stop offset=\"0.45\" stop-color=\"#4DF59A\" stop-opacity=\"0.7\"/><stop offset=\"1\" stop-color=\"#4DF59A\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-buscador-nc\"><stop offset=\"0\" stop-color=\"#EDFFF4\" stop-opacity=\"1\"/><stop offset=\"0.22\" stop-color=\"#22DD77\" stop-opacity=\"0.9\"/><stop offset=\"0.45\" stop-color=\"#008C40\" stop-opacity=\"0.55\"/><stop offset=\"1\" stop-color=\"#008C40\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-buscador-b\"><stop offset=\"0\" stop-color=\"#4DF59A\" stop-opacity=\"0.08\"/><stop offset=\"0.82\" stop-color=\"#4DF59A\" stop-opacity=\"0.16\"/><stop offset=\"0.95\" stop-color=\"#4DF59A\" stop-opacity=\"0.55\"/><stop offset=\"1\" stop-color=\"#4DF59A\" stop-opacity=\"0\"/></radialGradient></defs><circle r=\"4.4\" fill=\"url(#o-buscador)\"/><g class=\"c4-rim\" opacity=\"0\"><circle r=\"2.1\" fill=\"url(#o-buscador-b)\"/><g class=\"c4-gi\"><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"1.887\" cy=\"0.285\" r=\"0.127\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"1.03\" cy=\"1.704\" r=\"0.149\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-0.751\" cy=\"1.96\" r=\"0.092\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-1.81\" cy=\"0.961\" r=\"0.129\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-1.895\" cy=\"-0.826\" r=\"0.105\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-0.69\" cy=\"-1.935\" r=\"0.113\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"1.335\" cy=\"-1.487\" r=\"0.109\" fill=\"url(#o-buscador-p)\"/></g><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"1.816\" cy=\"0.884\" r=\"0.139\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"0.38\" cy=\"1.977\" r=\"0.129\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-1.322\" cy=\"1.433\" r=\"0.114\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-2.026\" cy=\"-0.04\" r=\"0.123\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-1.321\" cy=\"-1.436\" r=\"0.148\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"0.207\" cy=\"-2.025\" r=\"0.102\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"1.673\" cy=\"-1.096\" r=\"0.13\" fill=\"url(#o-buscador-p)\"/></g></g></g><g transform=\"rotate(28) scale(1 0.45)\"><g class=\"c4-gi\"><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"0.039\" cy=\"-1.228\" r=\"0.385\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-1.136\" cy=\"-1.75\" r=\"0.229\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"0.046\" cy=\"-0.396\" r=\"0.418\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"1.793\" cy=\"-0.558\" r=\"0.387\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"0.103\" cy=\"-0.946\" r=\"0.277\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-1.386\" cy=\"-0.943\" r=\"0.236\" fill=\"url(#o-buscador-p)\"/></g><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"0.228\" cy=\"-0.355\" r=\"0.256\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"0.613\" cy=\"0.694\" r=\"0.223\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-0.899\" cy=\"-1.66\" r=\"0.346\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"1.095\" cy=\"-1.336\" r=\"0.213\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-1.037\" cy=\"-1.579\" r=\"0.268\" fill=\"url(#o-buscador-p)\"/></g></g></g><g transform=\"rotate(-52) scale(1 0.8)\"><g class=\"c4-gi\"><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"-1.016\" cy=\"-0.399\" r=\"0.278\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-0.874\" cy=\"0.85\" r=\"0.417\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"1.187\" cy=\"1.483\" r=\"0.347\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"0.319\" cy=\"1.304\" r=\"0.269\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-0.399\" cy=\"-0.856\" r=\"0.278\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"0.665\" cy=\"-1.266\" r=\"0.247\" fill=\"url(#o-buscador-p)\"/></g><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"0.774\" cy=\"0.688\" r=\"0.295\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"1.033\" cy=\"-1.407\" r=\"0.303\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-0.156\" cy=\"-0.768\" r=\"0.225\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-1.548\" cy=\"-0.751\" r=\"0.31\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"0.565\" cy=\"-1.533\" r=\"0.258\" fill=\"url(#o-buscador-p)\"/></g></g></g><g transform=\"rotate(109) scale(1 0.3)\"><g class=\"c4-gi iz\"><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"0.248\" cy=\"-1.471\" r=\"0.415\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-0.393\" cy=\"-1.782\" r=\"0.345\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"1.609\" cy=\"1.193\" r=\"0.346\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-0.046\" cy=\"1.006\" r=\"0.41\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"0.496\" cy=\"1.588\" r=\"0.285\" fill=\"url(#o-buscador-p)\"/></g><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"1.772\" cy=\"-0.229\" r=\"0.399\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"0.452\" cy=\"-1.401\" r=\"0.307\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"-0.423\" cy=\"-0.591\" r=\"0.255\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"0.83\" cy=\"0.498\" r=\"0.394\" fill=\"url(#o-buscador-p)\"/><circle class=\"c4-pt\" cx=\"1.197\" cy=\"1.294\" r=\"0.412\" fill=\"url(#o-buscador-p)\"/></g></g></g><circle r=\"1.89\" fill=\"url(#o-buscador-n)\"/><circle class=\"c4-bo\" r=\"1.89\" fill=\"url(#o-buscador-nc)\" opacity=\"0\"/><circle class=\"c4-bo\" r=\"0.688\" fill=\"none\" stroke=\"#008C40\" stroke-width=\"0.388\" opacity=\"0\"/><polygon points=\"0,-0.882 0.125,-0.125 0.882,0 0.125,0.125 0,0.882 -0.125,0.125 -0.882,0 -0.125,-0.125\" fill=\"#FFFFFF\"/></svg><b>Buscador</b><small>#22DD77</small></div><div><svg viewBox=\"-4.4 -4.4 8.8 8.8\" aria-hidden=\"true\" style=\"--c4-ptc:url(#o-navegador-pc)\"><defs><radialGradient id=\"o-navegador\"><stop offset=\"0\" stop-color=\"#EEF5FF\" stop-opacity=\"0.95\"/><stop offset=\"0.14\" stop-color=\"#5EA4FF\" stop-opacity=\"0.874\"/><stop offset=\"0.34\" stop-color=\"#5EA4FF\" stop-opacity=\"0.523\"/><stop offset=\"0.66\" stop-color=\"#1F6BFF\" stop-opacity=\"0.171\"/><stop offset=\"1\" stop-color=\"#1F6BFF\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-navegador-p\"><stop offset=\"0\" stop-color=\"#FFFFFF\" stop-opacity=\"1\"/><stop offset=\"0.35\" stop-color=\"#5EA4FF\" stop-opacity=\"0.9\"/><stop offset=\"1\" stop-color=\"#5EA4FF\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-navegador-pc\"><stop offset=\"0\" stop-color=\"#1271FF\" stop-opacity=\"1\"/><stop offset=\"0.45\" stop-color=\"#1271FF\" stop-opacity=\"0.85\"/><stop offset=\"1\" stop-color=\"#1271FF\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-navegador-n\"><stop offset=\"0\" stop-color=\"#EEF5FF\" stop-opacity=\"1\"/><stop offset=\"0.18\" stop-color=\"#EEF5FF\" stop-opacity=\"0.95\"/><stop offset=\"0.45\" stop-color=\"#5EA4FF\" stop-opacity=\"0.7\"/><stop offset=\"1\" stop-color=\"#5EA4FF\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-navegador-nc\"><stop offset=\"0\" stop-color=\"#EEF5FF\" stop-opacity=\"1\"/><stop offset=\"0.22\" stop-color=\"#3D8BFF\" stop-opacity=\"0.9\"/><stop offset=\"0.45\" stop-color=\"#1271FF\" stop-opacity=\"0.55\"/><stop offset=\"1\" stop-color=\"#1271FF\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-navegador-b\"><stop offset=\"0\" stop-color=\"#5EA4FF\" stop-opacity=\"0.08\"/><stop offset=\"0.82\" stop-color=\"#5EA4FF\" stop-opacity=\"0.16\"/><stop offset=\"0.95\" stop-color=\"#5EA4FF\" stop-opacity=\"0.55\"/><stop offset=\"1\" stop-color=\"#5EA4FF\" stop-opacity=\"0\"/></radialGradient></defs><circle r=\"4.4\" fill=\"url(#o-navegador)\"/><g class=\"c4-rim\" opacity=\"0\"><circle r=\"2.1\" fill=\"url(#o-navegador-b)\"/><g class=\"c4-gi\"><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"1.895\" cy=\"-0.064\" r=\"0.09\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"1.195\" cy=\"1.548\" r=\"0.12\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-0.339\" cy=\"1.864\" r=\"0.13\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-1.784\" cy=\"0.872\" r=\"0.112\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-1.789\" cy=\"-1.067\" r=\"0.089\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-0.716\" cy=\"-1.953\" r=\"0.127\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"1.152\" cy=\"-1.519\" r=\"0.147\" fill=\"url(#o-navegador-p)\"/></g><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"1.632\" cy=\"1.089\" r=\"0.15\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"0.687\" cy=\"1.972\" r=\"0.136\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-1.018\" cy=\"1.741\" r=\"0.14\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-2.084\" cy=\"0.026\" r=\"0.095\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-1.217\" cy=\"-1.633\" r=\"0.09\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"0.392\" cy=\"-2.011\" r=\"0.099\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"1.853\" cy=\"-0.572\" r=\"0.114\" fill=\"url(#o-navegador-p)\"/></g></g></g><g transform=\"rotate(28) scale(1 0.45)\"><g class=\"c4-gi\"><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"1.485\" cy=\"1.266\" r=\"0.363\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"1.432\" cy=\"-0.679\" r=\"0.315\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-1.439\" cy=\"-0.468\" r=\"0.351\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-0.556\" cy=\"1.554\" r=\"0.228\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"0.138\" cy=\"-0.582\" r=\"0.339\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-0.816\" cy=\"1.711\" r=\"0.296\" fill=\"url(#o-navegador-p)\"/></g><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"-1.416\" cy=\"-0.921\" r=\"0.304\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"1.675\" cy=\"0.803\" r=\"0.282\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-0.874\" cy=\"1.516\" r=\"0.415\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"1.031\" cy=\"1.539\" r=\"0.361\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-0.83\" cy=\"1.085\" r=\"0.233\" fill=\"url(#o-navegador-p)\"/></g></g></g><g transform=\"rotate(-52) scale(1 0.8)\"><g class=\"c4-gi\"><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"0.085\" cy=\"1.401\" r=\"0.347\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-0.138\" cy=\"0.819\" r=\"0.349\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"1.184\" cy=\"-0.108\" r=\"0.371\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-0.081\" cy=\"-0.364\" r=\"0.351\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-1.04\" cy=\"-1.328\" r=\"0.275\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-0.271\" cy=\"-0.736\" r=\"0.379\" fill=\"url(#o-navegador-p)\"/></g><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"0.103\" cy=\"-0.614\" r=\"0.216\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"1.714\" cy=\"0.216\" r=\"0.414\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"0.496\" cy=\"1.662\" r=\"0.414\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-0.129\" cy=\"-1.886\" r=\"0.24\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-0.581\" cy=\"-0.956\" r=\"0.324\" fill=\"url(#o-navegador-p)\"/></g></g></g><g transform=\"rotate(109) scale(1 0.3)\"><g class=\"c4-gi iz\"><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"-0.373\" cy=\"2.058\" r=\"0.393\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-0.424\" cy=\"0.565\" r=\"0.311\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-1.584\" cy=\"0.708\" r=\"0.304\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-0.913\" cy=\"1.845\" r=\"0.31\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"0.22\" cy=\"0.659\" r=\"0.383\" fill=\"url(#o-navegador-p)\"/></g><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"0.391\" cy=\"1.698\" r=\"0.279\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"1.062\" cy=\"-1.52\" r=\"0.376\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"0.641\" cy=\"-0.593\" r=\"0.288\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"1.694\" cy=\"0.157\" r=\"0.304\" fill=\"url(#o-navegador-p)\"/><circle class=\"c4-pt\" cx=\"-1.179\" cy=\"-1.114\" r=\"0.344\" fill=\"url(#o-navegador-p)\"/></g></g></g><circle r=\"1.89\" fill=\"url(#o-navegador-n)\"/><circle class=\"c4-bo\" r=\"1.89\" fill=\"url(#o-navegador-nc)\" opacity=\"0\"/><circle class=\"c4-bo\" r=\"0.688\" fill=\"none\" stroke=\"#1271FF\" stroke-width=\"0.388\" opacity=\"0\"/><polygon points=\"0,-0.882 0.125,-0.125 0.882,0 0.125,0.125 0,0.882 -0.125,0.125 -0.882,0 -0.125,-0.125\" fill=\"#FFFFFF\"/></svg><b>Navegador</b><small>#3D8BFF</small></div><div><svg viewBox=\"-4.4 -4.4 8.8 8.8\" aria-hidden=\"true\" style=\"--c4-ptc:url(#o-revisor-pc)\"><defs><radialGradient id=\"o-revisor\"><stop offset=\"0\" stop-color=\"#FFFBE3\" stop-opacity=\"0.95\"/><stop offset=\"0.14\" stop-color=\"#FFDD3C\" stop-opacity=\"0.874\"/><stop offset=\"0.34\" stop-color=\"#FFDD3C\" stop-opacity=\"0.523\"/><stop offset=\"0.66\" stop-color=\"#EA9600\" stop-opacity=\"0.171\"/><stop offset=\"1\" stop-color=\"#EA9600\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-revisor-p\"><stop offset=\"0\" stop-color=\"#FFFFFF\" stop-opacity=\"1\"/><stop offset=\"0.35\" stop-color=\"#FFDD3C\" stop-opacity=\"0.9\"/><stop offset=\"1\" stop-color=\"#FFDD3C\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-revisor-pc\"><stop offset=\"0\" stop-color=\"#A87000\" stop-opacity=\"1\"/><stop offset=\"0.45\" stop-color=\"#A87000\" stop-opacity=\"0.85\"/><stop offset=\"1\" stop-color=\"#A87000\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-revisor-n\"><stop offset=\"0\" stop-color=\"#FFFBE3\" stop-opacity=\"1\"/><stop offset=\"0.18\" stop-color=\"#FFFBE3\" stop-opacity=\"0.95\"/><stop offset=\"0.45\" stop-color=\"#FFDD3C\" stop-opacity=\"0.7\"/><stop offset=\"1\" stop-color=\"#FFDD3C\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-revisor-nc\"><stop offset=\"0\" stop-color=\"#FFFBE3\" stop-opacity=\"1\"/><stop offset=\"0.22\" stop-color=\"#FFC800\" stop-opacity=\"0.9\"/><stop offset=\"0.45\" stop-color=\"#A87000\" stop-opacity=\"0.55\"/><stop offset=\"1\" stop-color=\"#A87000\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"o-revisor-b\"><stop offset=\"0\" stop-color=\"#FFDD3C\" stop-opacity=\"0.08\"/><stop offset=\"0.82\" stop-color=\"#FFDD3C\" stop-opacity=\"0.16\"/><stop offset=\"0.95\" stop-color=\"#FFDD3C\" stop-opacity=\"0.55\"/><stop offset=\"1\" stop-color=\"#FFDD3C\" stop-opacity=\"0\"/></radialGradient></defs><circle r=\"4.4\" fill=\"url(#o-revisor)\"/><g class=\"c4-rim\" opacity=\"0\"><circle r=\"2.1\" fill=\"url(#o-revisor-b)\"/><g class=\"c4-gi\"><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"2.012\" cy=\"-0.059\" r=\"0.149\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"1.37\" cy=\"1.338\" r=\"0.151\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-0.23\" cy=\"1.956\" r=\"0.11\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-1.688\" cy=\"1.047\" r=\"0.141\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-1.955\" cy=\"-0.705\" r=\"0.096\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-0.629\" cy=\"-1.79\" r=\"0.131\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"1.317\" cy=\"-1.361\" r=\"0.145\" fill=\"url(#o-revisor-p)\"/></g><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"1.747\" cy=\"0.884\" r=\"0.143\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"0.556\" cy=\"1.926\" r=\"0.103\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-1.155\" cy=\"1.664\" r=\"0.122\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-1.981\" cy=\"-0.151\" r=\"0.089\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-1.239\" cy=\"-1.538\" r=\"0.102\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"0.243\" cy=\"-1.901\" r=\"0.133\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"1.757\" cy=\"-0.909\" r=\"0.099\" fill=\"url(#o-revisor-p)\"/></g></g></g><g transform=\"rotate(28) scale(1 0.45)\"><g class=\"c4-gi\"><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"1.772\" cy=\"0.614\" r=\"0.27\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-1.595\" cy=\"-0.733\" r=\"0.349\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"1.646\" cy=\"0.716\" r=\"0.246\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"0.59\" cy=\"1.235\" r=\"0.373\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-1.529\" cy=\"0.433\" r=\"0.414\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-1.869\" cy=\"0.582\" r=\"0.298\" fill=\"url(#o-revisor-p)\"/></g><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"-1.189\" cy=\"0.14\" r=\"0.356\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"0.151\" cy=\"-1.093\" r=\"0.308\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"0.522\" cy=\"0.189\" r=\"0.285\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-1.553\" cy=\"-0.519\" r=\"0.261\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"0.572\" cy=\"1.221\" r=\"0.233\" fill=\"url(#o-revisor-p)\"/></g></g></g><g transform=\"rotate(-52) scale(1 0.8)\"><g class=\"c4-gi\"><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"-0.509\" cy=\"1.124\" r=\"0.285\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"0.35\" cy=\"-1.237\" r=\"0.238\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"1.652\" cy=\"-0.354\" r=\"0.338\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"0.373\" cy=\"1.481\" r=\"0.228\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"1.47\" cy=\"-1\" r=\"0.388\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-0.445\" cy=\"-0.304\" r=\"0.377\" fill=\"url(#o-revisor-p)\"/></g><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"-1.134\" cy=\"0.139\" r=\"0.358\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-0.644\" cy=\"-0.826\" r=\"0.366\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"0.441\" cy=\"-1.459\" r=\"0.371\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"0.696\" cy=\"-1.881\" r=\"0.213\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"0.03\" cy=\"1.806\" r=\"0.388\" fill=\"url(#o-revisor-p)\"/></g></g></g><g transform=\"rotate(109) scale(1 0.3)\"><g class=\"c4-gi iz\"><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"-1.29\" cy=\"0.319\" r=\"0.327\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-0.287\" cy=\"-0.501\" r=\"0.279\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-1.26\" cy=\"1.666\" r=\"0.376\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"1.275\" cy=\"-0.05\" r=\"0.314\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-0.586\" cy=\"0.161\" r=\"0.236\" fill=\"url(#o-revisor-p)\"/></g><g class=\"c4-ti\"><circle class=\"c4-pt\" cx=\"1.283\" cy=\"0.555\" r=\"0.356\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-0.498\" cy=\"-1.432\" r=\"0.397\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-0.807\" cy=\"1.056\" r=\"0.252\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-0.148\" cy=\"-0.961\" r=\"0.419\" fill=\"url(#o-revisor-p)\"/><circle class=\"c4-pt\" cx=\"-0.623\" cy=\"1.894\" r=\"0.328\" fill=\"url(#o-revisor-p)\"/></g></g></g><circle r=\"1.89\" fill=\"url(#o-revisor-n)\"/><circle class=\"c4-bo\" r=\"1.89\" fill=\"url(#o-revisor-nc)\" opacity=\"0\"/><circle class=\"c4-bo\" r=\"0.688\" fill=\"none\" stroke=\"#A87000\" stroke-width=\"0.388\" opacity=\"0\"/><polygon points=\"0,-0.882 0.125,-0.125 0.882,0 0.125,0.125 0,0.882 -0.125,0.125 -0.882,0 -0.125,-0.125\" fill=\"#FFFFFF\"/></svg><b>Revisor</b><small>#FFC800</small></div></div><div class='q cl'><div><i style='background:#FF9A62;box-shadow:0 0 0 2px #D54E00'></i><b>Coordinador</b><small>borde #D54E00</small></div><div><i style='background:#22DD77;box-shadow:0 0 0 2px #008C40'></i><b>Buscador</b><small>borde #008C40</small></div><div><i style='background:#3D8BFF;box-shadow:0 0 0 2px #1271FF'></i><b>Navegador</b><small>borde #1271FF</small></div><div><i style='background:#FFC800;box-shadow:0 0 0 2px #A87000'></i><b>Revisor</b><small>borde #A87000</small></div></div>",
+    "css": ".q{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#0B0A09;color:#F3EEE7;border-radius:18px;padding:14px 6px;text-align:center}.q svg{display:block;width:62px;height:62px;margin:0 auto 4px}.q b{display:block;font:600 10.5px/1.3 Montserrat,sans-serif}.q small{font:500 9.5px/1.3 Montserrat,sans-serif;opacity:.8}.cl{background:#fff;color:#3E3F3F;box-shadow:inset 0 0 0 1px #D8D4CE;margin-top:8px}.cl i{display:block;width:20px;height:20px;border-radius:50%;margin:6px auto 10px}.no{font:500 13px/1.5 Montserrat,sans-serif;color:var(--fg-muted);text-align:center;border:1px dashed var(--divider);border-radius:14px;padding:20px 14px}.no b{display:block;color:var(--fg);font-weight:600}"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-17-04",
+  "titulo": "La isla de Alma: avisos, Los 4 y la llamada viven en una píldora negra arriba al centro; es la pieza más nueva del inicio y el design system no la tiene",
+  "tipo": "componente",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [],
+  "estado_en_ds": "no existe",
+  "impacto": "medio",
+  "recomendacion": "estandarizar",
+  "motivo": "En tres días pasó de idea a pieza central (decisiones 058 a 062 y 069): una barrita que crece hacia los lados con una sola línea, baja una tarjeta al tocarla y siempre vuelve a su tamaño. Ya tiene una sola entrada (AlmaIsla.avisar, estado y quitar) y una sola regla de forma. Conviene documentarla como el aviso oficial de Alma, para que no compita con el Toast ni con el centro de notificaciones (P-2026-10-22-01 y 03). Un punto por decidir: su botón «Sí» va en peach sólido con tinta casi negra (7:1, se lee), y el design system dice que el peach no lleva texto. Mapas ya hizo lo mismo (P-2026-12-07-04).",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/alma-isla.js",
+    "detalle": "AlmaIsla.avisar({ id, quien, texto, botones, adjunto… }) · AlmaIsla.estado · AlmaIsla.quitar"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-isla-reglas.js",
+    "detalle": "R.VIRTUAL = { ipad:{w:64,h:26}, … } · R.forma decide alto y ancho · R.ELASTICA = { ms:1000, amort:.22 }"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-isla.js (.i4-tar)",
+    "detalle": "width:320px; border-radius:20px; background:var(--sa-aviso-bg,#FCFAF8) · .bts button.si{background:#E9826A;color:#1B0F0B}"
+   },
+   {
+    "app": "hub",
+    "archivo": "pagar/index.html · sala/index.html",
+    "detalle": "dos versiones livianas con la misma regla de forma"
+   },
+   {
+    "app": "ds",
+    "archivo": "components/feedback/",
+    "detalle": "Modal, LoadingScreen y Skeleton: sin isla, sin toast y sin aviso"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 151,
+    "html": "<div class='no'><b>No existe</b>Lo más cercano es Modal, que interrumpe toda la pantalla.</div>",
+    "css": ".ph{background:linear-gradient(180deg,#F6EFE8,#EFE3D8);border-radius:22px;padding:10px 10px 16px;margin-bottom:10px;text-align:center}.cap{font:600 10px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5E5857;margin-top:10px}.isla{background:#000;color:#fff;border-radius:99px;height:26px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font:600 12px/1 -apple-system,Montserrat,sans-serif;padding:0 14px}.isla i{width:6px;height:6px;border-radius:50%;display:block}.isla span{opacity:.86;font-weight:500}.bar{width:64px;padding:0;gap:4px}.tar{margin:10px auto 0;max-width:320px;text-align:left;box-sizing:border-box;background:#FCFAF8;color:#2E2C2B;border-radius:20px;padding:12px 14px;box-shadow:0 22px 36px -20px rgba(30,25,40,.55);font:500 14px/1.3 -apple-system,Montserrat,sans-serif}.tar b{display:block;font-size:13.5px;margin-bottom:6px}.tar small{display:block;color:#5E5857;font-size:12.5px;margin-top:3px}.bts{display:flex;gap:8px;margin-top:11px}.bts span{flex:1;min-height:40px;border-radius:20px;background:#EFEBE6;color:#1D1C1C;display:grid;place-items:center;font-weight:700;font-size:13.5px}.bts .si{background:#E9826A;color:#1B0F0B}.no{font:500 13px/1.5 Montserrat,sans-serif;color:var(--fg-muted);text-align:center;border:1px dashed var(--divider);border-radius:14px;padding:20px 14px}.no b{display:block;color:var(--fg);font-weight:600}"
+   },
+   {
+    "etiqueta": "Hub · en reposo, con un aviso y al tocarla",
+    "app": "hub",
+    "alto": 366,
+    "html": "<div class='ph'><span class='isla bar'><i style='background:#FF9A62;box-shadow:0 0 5px #FF9A62'></i><i style='background:#22DD77;box-shadow:0 0 5px #22DD77'></i><i style='background:#3D8BFF;box-shadow:0 0 5px #3D8BFF'></i><i style='background:#FFC800;box-shadow:0 0 5px #FFC800'></i></span><div class='cap'>En reposo · 64 × 26</div></div><div class='ph'><span class='isla'><i style='background:#FF9A62;box-shadow:0 0 5px #FF9A62'></i>Coordinador<span>Reservas de enero listas</span></span><div class='tar'><b>Coordinador</b>¿Bloqueo 18–20 dic en la Suite 1104?<small>Los 4 lo prepararon en Hospitable</small><div class='bts'><span>No</span><span class='si'>Sí, bloquear</span></div></div><div class='cap'>Con un aviso, y su tarjeta al tocar</div></div>",
+    "css": ".ph{background:linear-gradient(180deg,#F6EFE8,#EFE3D8);border-radius:22px;padding:10px 10px 16px;margin-bottom:10px;text-align:center}.cap{font:600 10px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5E5857;margin-top:10px}.isla{background:#000;color:#fff;border-radius:99px;height:26px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font:600 12px/1 -apple-system,Montserrat,sans-serif;padding:0 14px}.isla i{width:6px;height:6px;border-radius:50%;display:block}.isla span{opacity:.86;font-weight:500}.bar{width:64px;padding:0;gap:4px}.tar{margin:10px auto 0;max-width:320px;text-align:left;box-sizing:border-box;background:#FCFAF8;color:#2E2C2B;border-radius:20px;padding:12px 14px;box-shadow:0 22px 36px -20px rgba(30,25,40,.55);font:500 14px/1.3 -apple-system,Montserrat,sans-serif}.tar b{display:block;font-size:13.5px;margin-bottom:6px}.tar small{display:block;color:#5E5857;font-size:12.5px;margin-top:3px}.bts{display:flex;gap:8px;margin-top:11px}.bts span{flex:1;min-height:40px;border-radius:20px;background:#EFEBE6;color:#1D1C1C;display:grid;place-items:center;font-weight:700;font-size:13.5px}.bts .si{background:#E9826A;color:#1B0F0B}.no{font:500 13px/1.5 Montserrat,sans-serif;color:var(--fg-muted);text-align:center;border:1px dashed var(--divider);border-radius:14px;padding:20px 14px}.no b{display:block;color:var(--fg);font-weight:600}"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-17-05",
+  "titulo": "Piezas de consola (tecla, luz, pantallita): la Sala de Alma copió las de Jam Studio y ya salieron distintas (36 y 44 px)",
+  "tipo": "componente",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [],
+  "estado_en_ds": "no existe",
+  "impacto": "medio",
+  "recomendacion": "estandarizar",
+  "motivo": "La Sala (14-dic, la videollamada propia) usa el mismo aire de equipo de sonido que Jam Studio, y funciona: mismo negro #0E0E0D, misma tinta y mismo ámbar. Pero lo copió a mano, y la copia ya se separó: la tecla mide 44 px en la Sala y 36 en Jam Studio (por debajo del mínimo que aprobaste en P-2026-11-05-05), con otro radio y otro espaciado. En la Sala, además, los textos de «Sin señal» y lista vacía van en #5C5955 sobre negro (2.8:1) y los ven invitados de fuera. Propuesta: una hoja única de consola (tecla de 44, luz, pantallita, caja) para las dos, y ese gris a #8E8983, que da 5.6:1.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "sala/index.html:75-91",
+    "detalle": "comentario «Piezas análogas (las del Jam Studio)» · .tecla{min-height:44px;padding:0 14px;border-radius:10px;letter-spacing:.06em}"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/musica-estudio.html:68-100",
+    "detalle": ".tecla{min-height:36px;padding:0 12px;border-radius:9px;letter-spacing:.04em} · .tecla.chica{min-height:30px} · mismas .led, .lcd, .etq y .caja"
+   },
+   {
+    "app": "hub",
+    "archivo": "sala/index.html:57,150,204,263",
+    "detalle": "--tenue:#5C5955 en #sinSenal, .monitor .vacio y #genteVacia"
+   },
+   {
+    "app": "ds",
+    "archivo": "components/",
+    "detalle": "sin piezas de consola ni superficie oscura (ver P-2026-12-07-02 y P-2026-12-14-03)"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 131,
+    "html": "<div class='no'><b>No existe</b>Ni teclas, ni luces, ni superficie oscura.</div>",
+    "css": ".k{background:#0E0E0D;color:#EDE8E1;border-radius:18px;padding:14px;font-family:Montserrat,sans-serif}.caja{background:linear-gradient(180deg,#1B1B1A,#141413);border:1px solid rgba(255,255,255,.07);border-radius:16px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 6px 16px rgba(0,0,0,.4);padding:12px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.led{width:7px;height:7px;border-radius:50%;background:var(--c,#7FD6A2);box-shadow:0 0 6px var(--c,#7FD6A2)}.etq{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8E8983}.lcd{font:600 12px/1 ui-monospace,Menlo,monospace;color:#F0A64A;background:#0A0907;border-radius:6px;padding:5px 7px;box-shadow:inset 0 1px 3px #000}.t{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;background:linear-gradient(180deg,#2A2927,#1C1B1A);border:1px solid #000;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 2px 0 #000,0 3px 6px rgba(0,0,0,.5);text-transform:uppercase}.t svg{width:16px;height:16px}.ten{font-size:13px;text-align:center;padding:16px 0 4px}.no{font:500 13px/1.5 Montserrat,sans-serif;color:var(--fg-muted);text-align:center;border:1px dashed var(--divider);border-radius:14px;padding:20px 14px}.no b{display:block;color:var(--fg);font-weight:600}"
+   },
+   {
+    "etiqueta": "Jam Studio · tecla de 36",
+    "app": "hub",
+    "alto": 176,
+    "html": "<div class='k'><div class='caja'><div class='row'><span class='led'></span><span class='etq'>Tempo</span><span class='lcd'>76 BPM</span></div><div class='row' style='margin-top:12px'><span class='t' style='min-height:36px;padding:0 12px;border-radius:9px;letter-spacing:.04em'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/></svg>Voz</span><span class='t' style='min-height:36px;padding:0 12px;border-radius:9px;letter-spacing:.04em;color:#F0A64A'>Escuchar</span></div></div></div>",
+    "css": ".k{background:#0E0E0D;color:#EDE8E1;border-radius:18px;padding:14px;font-family:Montserrat,sans-serif}.caja{background:linear-gradient(180deg,#1B1B1A,#141413);border:1px solid rgba(255,255,255,.07);border-radius:16px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 6px 16px rgba(0,0,0,.4);padding:12px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.led{width:7px;height:7px;border-radius:50%;background:var(--c,#7FD6A2);box-shadow:0 0 6px var(--c,#7FD6A2)}.etq{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8E8983}.lcd{font:600 12px/1 ui-monospace,Menlo,monospace;color:#F0A64A;background:#0A0907;border-radius:6px;padding:5px 7px;box-shadow:inset 0 1px 3px #000}.t{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;background:linear-gradient(180deg,#2A2927,#1C1B1A);border:1px solid #000;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 2px 0 #000,0 3px 6px rgba(0,0,0,.5);text-transform:uppercase}.t svg{width:16px;height:16px}.ten{font-size:13px;text-align:center;padding:16px 0 4px}.no{font:500 13px/1.5 Montserrat,sans-serif;color:var(--fg-muted);text-align:center;border:1px dashed var(--divider);border-radius:14px;padding:20px 14px}.no b{display:block;color:var(--fg);font-weight:600}"
+   },
+   {
+    "etiqueta": "Sala de Alma · tecla de 44 y texto en #5C5955",
+    "app": "hub",
+    "alto": 220,
+    "html": "<div class='k'><div class='caja'><div class='row'><span class='led' style='--c:#FF4D3D'></span><span class='etq'>En vivo</span><span class='lcd'>3 / 12</span></div><div class='ten' style='color:#5C5955'>Aquí sale la presentación</div></div><div class='row' style='margin-top:12px;justify-content:center'><span class='t' style='min-height:44px;padding:0 14px;border-radius:10px;letter-spacing:.06em'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/></svg></span><span class='t' style='min-height:44px;padding:0 14px;border-radius:10px;letter-spacing:.06em'><span class='led' style='--c:#E9826A'></span>Alma</span><span class='t' style='min-height:44px;padding:0 14px;border-radius:10px;letter-spacing:.06em;color:#fff;background:linear-gradient(180deg,#C8463C,#8E2C25)'>Grabar</span></div></div>",
+    "css": ".k{background:#0E0E0D;color:#EDE8E1;border-radius:18px;padding:14px;font-family:Montserrat,sans-serif}.caja{background:linear-gradient(180deg,#1B1B1A,#141413);border:1px solid rgba(255,255,255,.07);border-radius:16px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 6px 16px rgba(0,0,0,.4);padding:12px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.led{width:7px;height:7px;border-radius:50%;background:var(--c,#7FD6A2);box-shadow:0 0 6px var(--c,#7FD6A2)}.etq{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8E8983}.lcd{font:600 12px/1 ui-monospace,Menlo,monospace;color:#F0A64A;background:#0A0907;border-radius:6px;padding:5px 7px;box-shadow:inset 0 1px 3px #000}.t{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;background:linear-gradient(180deg,#2A2927,#1C1B1A);border:1px solid #000;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 2px 0 #000,0 3px 6px rgba(0,0,0,.5);text-transform:uppercase}.t svg{width:16px;height:16px}.ten{font-size:13px;text-align:center;padding:16px 0 4px}.no{font:500 13px/1.5 Montserrat,sans-serif;color:var(--fg-muted);text-align:center;border:1px dashed var(--divider);border-radius:14px;padding:20px 14px}.no b{display:block;color:var(--fg);font-weight:600}"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-17-06",
+  "titulo": "Deslizar para decidir (Correos): derecha Listo, izquierda Después, arriba Responder. Es un gesto nuevo sin regla en el design system, y dos de sus tres colores no se leen",
+  "tipo": "patrón",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [],
+  "estado_en_ds": "no existe",
+  "impacto": "medio",
+  "recomendacion": "estandarizar",
+  "motivo": "Lo elegiste el 16-dic y tiene lo importante: cada gesto tiene su botón. Como es un patrón que va a pedirse en más pantallas (pendientes, tareas, pruebas), conviene fijarlo ya: qué significa cada lado, 90 px para que cuente y siempre un botón que haga lo mismo. Un arreglo: mientras arrastras, el texto blanco queda sobre peach (2.67:1) y sobre gris #8C8580 (3.63:1); solo «Listo» pasa. Propuesta: verde con blanco (igual), tinta con blanco para Después y tinte peach con texto en tinta para Responder. Se complementa con las 4 salidas de La lista (P-2026-11-26-03).",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "alma/correos.html (.ficha .tinte)",
+    "detalle": ".tinte{color:#fff} .tinte.listo{background:#3E6B52} .tinte.despues{background:#8C8580} .tinte.responder{background:var(--durazno)} con small de 15 px"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/correos.html · CORREO_GESTO",
+    "detalle": "UMBRAL = 90 · decidir(dx, dy) → listo, despues o responder"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/correos.html (.acciones)",
+    "detalle": "los tres botones, de 54 px de alto, hacen lo mismo que el gesto"
+   },
+   {
+    "app": "ds",
+    "archivo": "components/",
+    "detalle": "ninguna tarjeta que se deslice ni regla de gestos"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 131,
+    "html": "<div class='no'><b>No existe</b>Card es fija y no hay reglas para gestos.</div>",
+    "css": ".fi{position:relative;background:#fff;border-radius:28px;padding:18px;box-shadow:0 24px 44px -30px rgba(70,50,40,.55)}.qu{display:flex;gap:12px;align-items:center;font:600 15px/1.3 Montserrat,sans-serif}.qu i{font-style:normal;width:44px;height:44px;border-radius:50%;background:#F3EFEA;display:grid;place-items:center}.qu small{display:block;font:500 12.5px Montserrat,sans-serif;color:var(--fg-muted)}h3{font:400 23px/1.15 var(--font-serif);margin:12px 0 0}.tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.tr div{border-radius:18px;padding:14px 10px;min-height:56px;font:600 14px/1.2 Montserrat,sans-serif}.tr small{display:block;font:500 11.5px/1.3 Montserrat,sans-serif;margin-top:4px}.ac{display:flex;gap:8px}.ac span{flex:1;min-height:50px;border-radius:999px;display:grid;place-items:center;font:600 13.5px Montserrat,sans-serif;background:#fff;box-shadow:0 10px 22px -14px rgba(70,50,40,.5)}.no{font:500 13px/1.5 Montserrat,sans-serif;color:var(--fg-muted);text-align:center;border:1px dashed var(--divider);border-radius:14px;padding:20px 14px}.no b{display:block;color:var(--fg);font-weight:600}"
+   },
+   {
+    "etiqueta": "Hub · Correos hoy",
+    "app": "hub",
+    "alto": 353,
+    "html": "<div class='fi'><div class='qu'><i>SM</i><span>Sofía Méndez<small>Para: reservas · hace 2 h</small></span></div><h3>¿Puedo salir más tarde el domingo?</h3></div><div class='tr'><div style='background:#3E6B52;color:#fff'>Listo<small>archivado en Gmail</small></div><div style='background:#8C8580;color:#fff'>Después<small>mañana a las 8</small></div><div style='background:#E9826A;color:#fff'>Responder<small>con Alma</small></div></div><div class='ac'><span>Después</span><span style='background:#F7E1DA;box-shadow:inset 0 0 0 1px #E9826A'>Responder</span><span style='background:#3E6B52;color:#fff'>Listo</span></div>",
+    "css": ".fi{position:relative;background:#fff;border-radius:28px;padding:18px;box-shadow:0 24px 44px -30px rgba(70,50,40,.55)}.qu{display:flex;gap:12px;align-items:center;font:600 15px/1.3 Montserrat,sans-serif}.qu i{font-style:normal;width:44px;height:44px;border-radius:50%;background:#F3EFEA;display:grid;place-items:center}.qu small{display:block;font:500 12.5px Montserrat,sans-serif;color:var(--fg-muted)}h3{font:400 23px/1.15 var(--font-serif);margin:12px 0 0}.tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.tr div{border-radius:18px;padding:14px 10px;min-height:56px;font:600 14px/1.2 Montserrat,sans-serif}.tr small{display:block;font:500 11.5px/1.3 Montserrat,sans-serif;margin-top:4px}.ac{display:flex;gap:8px}.ac span{flex:1;min-height:50px;border-radius:999px;display:grid;place-items:center;font:600 13.5px Montserrat,sans-serif;background:#fff;box-shadow:0 10px 22px -14px rgba(70,50,40,.5)}.no{font:500 13px/1.5 Montserrat,sans-serif;color:var(--fg-muted);text-align:center;border:1px dashed var(--divider);border-radius:14px;padding:20px 14px}.no b{display:block;color:var(--fg);font-weight:600}"
+   },
+   {
+    "etiqueta": "Propuesta · los tres se leen",
+    "app": "ds",
+    "alto": 353,
+    "html": "<div class='fi'><div class='qu'><i>SM</i><span>Sofía Méndez<small>Para: reservas · hace 2 h</small></span></div><h3>¿Puedo salir más tarde el domingo?</h3></div><div class='tr'><div style='background:var(--color-success);color:#fff'>Listo<small>archivado en Gmail</small></div><div style='background:var(--fg);color:#fff'>Después<small>mañana a las 8</small></div><div style='background:var(--accent-tint-strong);color:var(--fg);box-shadow:inset 0 0 0 1px var(--accent)'>Responder<small>con Alma</small></div></div><div class='ac'><span>Después</span><span style='background:#F7E1DA;box-shadow:inset 0 0 0 1px #E9826A'>Responder</span><span style='background:#3E6B52;color:#fff'>Listo</span></div>",
+    "css": ".fi{position:relative;background:#fff;border-radius:28px;padding:18px;box-shadow:0 24px 44px -30px rgba(70,50,40,.55)}.qu{display:flex;gap:12px;align-items:center;font:600 15px/1.3 Montserrat,sans-serif}.qu i{font-style:normal;width:44px;height:44px;border-radius:50%;background:#F3EFEA;display:grid;place-items:center}.qu small{display:block;font:500 12.5px Montserrat,sans-serif;color:var(--fg-muted)}h3{font:400 23px/1.15 var(--font-serif);margin:12px 0 0}.tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.tr div{border-radius:18px;padding:14px 10px;min-height:56px;font:600 14px/1.2 Montserrat,sans-serif}.tr small{display:block;font:500 11.5px/1.3 Montserrat,sans-serif;margin-top:4px}.ac{display:flex;gap:8px}.ac span{flex:1;min-height:50px;border-radius:999px;display:grid;place-items:center;font:600 13.5px Montserrat,sans-serif;background:#fff;box-shadow:0 10px 22px -14px rgba(70,50,40,.5)}.no{font:500 13px/1.5 Montserrat,sans-serif;color:var(--fg-muted);text-align:center;border:1px dashed var(--divider);border-radius:14px;padding:20px 14px}.no b{display:block;color:var(--fg);font-weight:600}"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-17-07",
+  "titulo": "Pruebas v2 («piel D»): plástico blanco, lavanda y un botón naranja físico. Es un estilo aparte que elegiste para la Prueba guiada",
+  "tipo": "patrón",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [],
+  "estado_en_ds": "distinto",
+  "impacto": "bajo",
+  "recomendacion": "solo esta app",
+  "motivo": "Elegiste esta piel el 16-dic para la pantalla donde pruebas y decides. Se sale de la marca a propósito: blancos fríos, lavanda #D6D7E0, gris azulado y naranja #F08A24 en lugar del peach. Como es una herramienta interna, recomiendo guardarla como excepción para que no salga de ahí y la revisión no la vuelva a marcar. Con un solo retoque: la letra de la opción elegida va en crema sobre naranja a 11.5 px (2.4:1); con la tinta #2B2B2E se lee.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/sa-prueba.js (.sap.mat)",
+    "detalle": "--blanco:#F8F8F7;--lav:#D6D7E0;--lav-2:#CBCCD7;--negro:#2B2B2E;--naranja:#F08A24;--naranja-osc:#C86A14;--sobre-naranja:#FFF8F0"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-prueba.js (.sap-op.on .sap-le)",
+    "detalle": "background:var(--naranja);color:var(--sobre-naranja), 11.5px: 2.38:1"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-prueba.js (.sap-latch)",
+    "detalle": "el botón Elegir, con perilla que se hunde 6 px y se queda abajo"
+   },
+   {
+    "app": "ds",
+    "archivo": "components/core/Button.jsx · navigation/Segmented.jsx",
+    "detalle": "píldora en tinta; ninguna pieza con relieve"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy · Segmented y Button",
+    "app": "ds",
+    "alto": 157,
+    "html": "<div class='seg'><span class='on'>A · Ficha</span><span>B · Lista</span></div><div class='bo'>Elegir A</div>",
+    "css": ".m{background:#F8F8F7;border-radius:20px;padding:16px;font-family:-apple-system,'Helvetica Neue',Montserrat,sans-serif;color:#2B2B2E}.ops{display:flex;gap:7px}.o{flex:1;min-width:0;min-height:46px;display:flex;align-items:center;gap:6px;padding:5px 8px;border:3px solid rgba(146,150,162,.5);border-radius:16px;background:linear-gradient(180deg,#D6D7E0,#CBCCD7);box-shadow:0 0 0 2px #FAFAF9,0 3px 0 rgba(46,46,58,.12);font-size:12.5px;font-weight:650}.o.on{border-color:#2B2B2E;transform:translateY(-3px)}.le{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:rgba(146,150,162,.5)}.on .le{background:#F08A24;color:#FFF8F0}.la{margin-top:16px;height:52px;display:flex;align-items:center;gap:10px;padding:3px 6px 3px 3px;border:3px solid rgba(146,150,162,.5);border-radius:20px;background:linear-gradient(180deg,#D6D7E0,#CBCCD7)}.pa{flex:1;height:46px;border-radius:13px;background:#F3F3EF;display:grid;place-items:center;font-weight:900;font-size:18px;text-transform:uppercase;box-shadow:inset 0 1.5px 3px rgba(46,46,58,.28)}.ta{width:40px;height:40px;border-radius:50%;margin-top:-8px;background:radial-gradient(circle at 46% 36%,#F9A44A,#F08A24 60%,#E57E1A);box-shadow:0 7px 0 #C86A14,0 12px 9px -4px rgba(60,30,0,.45);display:grid;place-items:center;color:rgba(110,48,0,.6)}.ta svg{width:24px}.seg{display:flex;background:var(--bg-alt);border-radius:999px;padding:4px;margin-bottom:14px}.seg span{flex:1;text-align:center;padding:11px;border-radius:999px;font:500 12px Montserrat,sans-serif;color:var(--fg-muted)}.seg .on{background:var(--fg);color:#fff}.bo{background:var(--fg);color:#fff;border-radius:999px;min-height:48px;display:grid;place-items:center;font:500 12px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}"
+   },
+   {
+    "etiqueta": "Hub · Pruebas v2 (piel D)",
+    "app": "hub",
+    "alto": 224,
+    "html": "<div class='m'><div class='ops'><div class='o on'><span class='le'>A</span>Ficha</div><div class='o'><span class='le'>B</span>Lista</div><div class='o'><span class='le'>C</span>Mapa</div></div><div class='la'><div class='pa'>Elegir A</div><div class='ta'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.2 4.2L19 7'/></svg></div></div></div>",
+    "css": ".m{background:#F8F8F7;border-radius:20px;padding:16px;font-family:-apple-system,'Helvetica Neue',Montserrat,sans-serif;color:#2B2B2E}.ops{display:flex;gap:7px}.o{flex:1;min-width:0;min-height:46px;display:flex;align-items:center;gap:6px;padding:5px 8px;border:3px solid rgba(146,150,162,.5);border-radius:16px;background:linear-gradient(180deg,#D6D7E0,#CBCCD7);box-shadow:0 0 0 2px #FAFAF9,0 3px 0 rgba(46,46,58,.12);font-size:12.5px;font-weight:650}.o.on{border-color:#2B2B2E;transform:translateY(-3px)}.le{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:rgba(146,150,162,.5)}.on .le{background:#F08A24;color:#FFF8F0}.la{margin-top:16px;height:52px;display:flex;align-items:center;gap:10px;padding:3px 6px 3px 3px;border:3px solid rgba(146,150,162,.5);border-radius:20px;background:linear-gradient(180deg,#D6D7E0,#CBCCD7)}.pa{flex:1;height:46px;border-radius:13px;background:#F3F3EF;display:grid;place-items:center;font-weight:900;font-size:18px;text-transform:uppercase;box-shadow:inset 0 1.5px 3px rgba(46,46,58,.28)}.ta{width:40px;height:40px;border-radius:50%;margin-top:-8px;background:radial-gradient(circle at 46% 36%,#F9A44A,#F08A24 60%,#E57E1A);box-shadow:0 7px 0 #C86A14,0 12px 9px -4px rgba(60,30,0,.45);display:grid;place-items:center;color:rgba(110,48,0,.6)}.ta svg{width:24px}.seg{display:flex;background:var(--bg-alt);border-radius:999px;padding:4px;margin-bottom:14px}.seg span{flex:1;text-align:center;padding:11px;border-radius:999px;font:500 12px Montserrat,sans-serif;color:var(--fg-muted)}.seg .on{background:var(--fg);color:#fff}.bo{background:var(--fg);color:#fff;border-radius:999px;min-height:48px;display:grid;place-items:center;font:500 12px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-17-08",
+  "titulo": "QR con arte: todo código QR nuestro lleva una obra de dominio público, con su crédito. Ya es regla en el Hub y falta en el design system",
+  "tipo": "asset",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hola",
+   "epi",
+   "mi",
+   "docs",
+   "grow"
+  ],
+  "estado_en_ds": "no existe",
+  "impacto": "medio",
+  "recomendacion": "estandarizar",
+  "motivo": "Lo pediste el 16-dic: todos nuestros QR con arte, sin derechos de autor y siempre distinto. El Hub ya tiene una función única (SAQR.dibujar), 18 obras y la garantía de que el código se lee antes de mostrarse. Hoy solo la usa la Sala (y el Kindle, con la suya). No encontré QR en las otras cinco apps, así que es el momento barato para fijar la regla: cuando Hola, Docs o Grow necesiten uno, que salga de aquí. Propuesta: documentarlo en el design system con su marco (radio 14, crédito en 11 px con --fg-muted) y su lista de obras.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/sa-qr.js",
+    "detalle": "SAQR.dibujar(elemento, texto, { lado }) · corrección H (≈ 30 %) · si no se lee, pasa a la obra siguiente"
+   },
+   {
+    "app": "hub",
+    "archivo": "arte/qr/obras.json · arte/qr/CREDITOS.md",
+    "detalle": "18 obras CC0 del Art Institute of Chicago (Hokusai, Seurat, Van Gogh, Monet…)"
+   },
+   {
+    "app": "hub",
+    "archivo": "sala/index.html:1539",
+    "detalle": "único uso en la web: #qr canvas{border-radius:14px} · .saqr-credito{font:500 11px/1.35}"
+   },
+   {
+    "app": "hub",
+    "archivo": "docs/decisiones/066-qr-con-arte.md",
+    "detalle": "la decisión, con la regla automática qr-sin-arte"
+   },
+   {
+    "app": "ds",
+    "archivo": "assets/ · components/",
+    "detalle": "ninguna mención a códigos QR"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 131,
+    "html": "<div class='no'><b>No existe</b>No dice cómo se ve un QR de Spacio AM.</div>",
+    "css": ".c{background:#fff;border-radius:18px;box-shadow:var(--shadow-sm);padding:18px;text-align:center}.c img{width:200px;height:200px;border-radius:14px;display:block;margin:0 auto 10px}.c small{display:block;max-width:280px;margin:0 auto;font:500 11px/1.4 Montserrat,sans-serif;color:var(--fg-muted)}.no{font:500 13px/1.5 Montserrat,sans-serif;color:var(--fg-muted);text-align:center;border:1px dashed var(--divider);border-radius:14px;padding:20px 14px}.no b{display:block;color:var(--fg);font-weight:600}"
+   },
+   {
+    "etiqueta": "Hub · QR con arte (ejemplo)",
+    "app": "hub",
+    "alto": 342,
+    "html": "<div class='c'><img alt='Código QR con una obra de Renoir' src='data:image/jpeg;base64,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'><small>Pierre-Auguste Renoir · Dos hermanas (En la terraza) (1881) · dominio público (CC0) · Art Institute of Chicago</small></div>",
+    "css": ".c{background:#fff;border-radius:18px;box-shadow:var(--shadow-sm);padding:18px;text-align:center}.c img{width:200px;height:200px;border-radius:14px;display:block;margin:0 auto 10px}.c small{display:block;max-width:280px;margin:0 auto;font:500 11px/1.4 Montserrat,sans-serif;color:var(--fg-muted)}.no{font:500 13px/1.5 Montserrat,sans-serif;color:var(--fg-muted);text-align:center;border:1px dashed var(--divider);border-radius:14px;padding:20px 14px}.no b{display:block;color:var(--fg);font-weight:600}"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-17-09",
+  "titulo": "Ordenar el teléfono estrena otro azul para los enlaces (#3F68C9) y un morado, cuando el design system ya tiene un azul de información",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [],
+  "estado_en_ds": "distinto",
+  "impacto": "bajo",
+  "recomendacion": "revertir",
+  "motivo": "La tarjeta «Ordenar todo» (14-dic, #1722) escribe a mano su azul #3F68C9 en enlaces e ícono, un morado #7C5CBA, otra tinta (#2E2D2C) y el gris #8A8580 en las descripciones, que da 3.65:1. Con este ya van cuatro azules cercanos en el Hub: --color-info #3B6691, el de tu burbuja del chat #3B6FD8, el de Probar #4F6F9E y este. Propuesta: enlaces y Archivos con --color-info, Correos con el morado de dominio que ya existe (--dom-supervision-fg), textos con --fg y --fg-muted, y radio --r-lg. El aspecto casi no cambia.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "alma/inicio.html:123-160 (.ord-*)",
+    "detalle": ".ord-ritmo, .ord-link, .ord-vuelve{color:#3F68C9} · .ic.mo, .ord-chip{color:#7C5CBA} · .ord-f .et small, .ord-etq{color:#8A8580}"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/inicio.html (.ord-tarj, .ord-cta)",
+    "detalle": "border-radius:22px · background:#2E2D2C"
+   },
+   {
+    "app": "hub",
+    "archivo": "ds/chat.css · js/sa-nav.js",
+    "detalle": "otros azules: #3B6FD8 (P-2026-11-23-01) y #4F6F9E (P-2026-12-07-01)"
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/colors.css · domain.css",
+    "detalle": "--color-info #3B6691 · --dom-supervision-fg #6D3B91 · --fg-muted #6F6867 · --r-lg 18"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Con los tokens del design system",
+    "app": "ds",
+    "alto": 382,
+    "html": "<div class='t' style='border-radius:var(--r-lg)'><h3 style='color:var(--fg)'>Ordenar todo</h3><div class='ri' style='color:var(--color-info)'>Cada noche, mientras carga ›</div><div class='f'><i class='ic' style='background:var(--accent-tint);color:var(--attention-text)'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3.5' y='5' width='17' height='14' rx='2.5'/><path d='m20.5 16-5-5-8 8'/></svg></i><span><b>1 · Fotos</b><small style='color:var(--fg-muted)'>Suite 1104, recibos y viajes</small></span><em style='background:var(--fg)'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.2 4.2L19 7'/></svg></em></div><div class='f'><i class='ic' style='background:var(--color-info-tint);color:var(--color-info)'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/><path d='M14 3v5h5'/></svg></i><span><b>2 · Archivos</b><small style='color:var(--fg-muted)'>Contratos y facturas</small><u style='color:var(--color-info)'>Elegir carpeta</u></span><em style='background:var(--fg)'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.2 4.2L19 7'/></svg></em></div><div class='f'><i class='ic' style='background:#EEE8F3;color:#6D3B91'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='5.5' width='18' height='13' rx='2.5'/><path d='m3.5 7 8.5 6 8.5-6'/></svg></i><span><b>3 · Correos</b><small style='color:var(--fg-muted)'>Por proyecto, en Gmail</small></span><em style='background:var(--fg)'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.2 4.2L19 7'/></svg></em></div><div class='bo' style='background:var(--fg)'>Ordenar ahora</div></div>",
+    "css": ".t{background:#fff;padding:15px;box-shadow:var(--shadow-sm)}h3{margin:0;font:400 22px/1.1 var(--font-serif)}.ri{font:500 13px Montserrat,sans-serif;margin:9px 0 12px}.f{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:.5px solid rgba(62,63,63,.12)}.f span{flex:1}.ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center}.ic svg{width:18px}.f b{display:block;font:600 14.5px Montserrat,sans-serif}.f small{display:block;font:400 12.5px/1.35 Montserrat,sans-serif}.f u{text-decoration:none;font:600 12px Montserrat,sans-serif}.f em{width:22px;height:22px;border-radius:50%;color:#fff;display:grid;place-items:center}.f em svg{width:13px}.bo{margin-top:10px;min-height:50px;border-radius:99px;color:#fff;display:grid;place-items:center;font:600 16px Montserrat,sans-serif}"
+   },
+   {
+    "etiqueta": "Hub · Ordenar hoy",
+    "app": "hub",
+    "alto": 382,
+    "html": "<div class='t' style='border-radius:22px'><h3 style='color:#2E2D2C'>Ordenar todo</h3><div class='ri' style='color:#3F68C9'>Cada noche, mientras carga ›</div><div class='f'><i class='ic' style='background:rgba(233,130,106,.12);color:#C9654E'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3.5' y='5' width='17' height='14' rx='2.5'/><path d='m20.5 16-5-5-8 8'/></svg></i><span><b>1 · Fotos</b><small style='color:#8A8580'>Suite 1104, recibos y viajes</small></span><em style='background:#2E2D2C'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.2 4.2L19 7'/></svg></em></div><div class='f'><i class='ic' style='background:rgba(63,104,201,.1);color:#3F68C9'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/><path d='M14 3v5h5'/></svg></i><span><b>2 · Archivos</b><small style='color:#8A8580'>Contratos y facturas</small><u style='color:#3F68C9'>Elegir carpeta</u></span><em style='background:#2E2D2C'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.2 4.2L19 7'/></svg></em></div><div class='f'><i class='ic' style='background:rgba(124,92,186,.12);color:#7C5CBA'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='5.5' width='18' height='13' rx='2.5'/><path d='m3.5 7 8.5 6 8.5-6'/></svg></i><span><b>3 · Correos</b><small style='color:#8A8580'>Por proyecto, en Gmail</small></span><em style='background:#2E2D2C'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.2 4.2L19 7'/></svg></em></div><div class='bo' style='background:#2E2D2C'>Ordenar ahora</div></div>",
+    "css": ".t{background:#fff;padding:15px;box-shadow:var(--shadow-sm)}h3{margin:0;font:400 22px/1.1 var(--font-serif)}.ri{font:500 13px Montserrat,sans-serif;margin:9px 0 12px}.f{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:.5px solid rgba(62,63,63,.12)}.f span{flex:1}.ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center}.ic svg{width:18px}.f b{display:block;font:600 14.5px Montserrat,sans-serif}.f small{display:block;font:400 12.5px/1.35 Montserrat,sans-serif}.f u{text-decoration:none;font:600 12px Montserrat,sans-serif}.f em{width:22px;height:22px;border-radius:50%;color:#fff;display:grid;place-items:center}.f em svg{width:13px}.bo{margin-top:10px;min-height:50px;border-radius:99px;color:#fff;display:grid;place-items:center;font:600 16px Montserrat,sans-serif}"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-07-02",
+  "titulo": "Modo oscuro: ya son 6 pantallas de noche con 5 paletas (Tablero, Mapas, Cocina, Jam Studio, Tablero Música/Lectura y ahora la Sala); el design system no tiene tema oscuro",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hub"
+  ],
+  "estado_en_ds": "no existe",
+  "impacto": "alto",
+  "recomendacion": "estandarizar",
+  "motivo": "Actualizada el 17-dic: se suma la Sala de Alma (#1717), que copia la paleta de Jam Studio (#0E0E0D, #EDE8E1, #8E8983, #F0A64A), y el Tema insignia ya fija una pareja sobre oscuro (#FFFDFB y #DDD6D0, P-2026-12-17-01). Antes, el 14-dic, ya eran cinco: Tablero, Mapas, Cocina (#0B0A09, #F3EEE7), Music Studio (hoy Jam Studio) y el Tablero en Música y Lectura (tinta #F3EEE7 sobre #0B0A09). Los dos negros en uso, #0B0A09 y #0E0E0D, no se distinguen a la vista: es buen momento para quedarse con uno. Propuesta: tokens de noche en el design system (--night-bg #0B0A09, --night-fg #F3EEE7, --night-fg-muted #A39C94, --night-accent ámbar) y que las 6 pantallas los lean.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/alma-tablero.js",
+    "detalle": ":root[data-tbo-estilo=a]{--tbo-tx:#F5F0EB;--tbo-sub:rgba(245,240,235,.62);--tbo-card:rgba(30,27,27,.55);…--tbo-flip:#2B2928}"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-tablero.js",
+    "detalle": "Estilo Automático: de la puesta al amanecer en Valencia vidrio oscuro (A), con fundido lento (js/alma-fondo.js)"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/mapas.html",
+    "detalle": "--bg:light-dark(#FAF8F6,#1C1B1A);--ink:light-dark(#3E3F3F,#EFEAE5);--mu:light-dark(#6F6867,#A69E97);--card:light-dark(#FFFFFF,#272523);--acc:light-dark(#AF490E,#F0A28E)"
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/glass.css",
+    "detalle": "/* vidrio oscuro: solo la ventana del GIF */ --glass-dark-bg:rgba(28,28,32,.44)"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/cocina.html:102",
+    "detalle": ".rc{--neg:#0B0A09;--tin:#F3EEE7;--gris:#A39C94;--ambar:#E3A65C;--coral:#E9826A}"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/musica-estudio.html:33-35",
+    "detalle": "--negro:#0E0E0D;--tinta:#EDE8E1;--gris:#8E8983;--ambar:#F0A64A;--coral:#EE7B62"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-tablero.js:504-520",
+    "detalle": ".tbo[data-pantalla=musica],.tbo[data-pantalla=lectura]{--tbo-tx:#F3EEE7…} · .tbo-mus-pp{background:#F3EEE7;color:#0B0A09}"
+   },
+   {
+    "app": "hub",
+    "archivo": "sala/index.html:55-63",
+    "detalle": "--negro:#0E0E0D;--panel:#1A1A19;--tinta:#EDE8E1;--gris:#8E8983;--tenue:#5C5955;--ambar:#F0A64A (14-dic)"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 275,
+    "html": "<div class=\"fondo\" style=\"background:var(--bg-alt)\"><div class=\"card\" style=\"background:var(--surface);box-shadow:var(--shadow-sm)\"><div class=\"t\" style=\"color:var(--fg-muted)\">Valencia</div><div class=\"h\" style=\"color:var(--fg)\">Reservas de hoy</div><div class=\"s\" style=\"color:var(--fg-muted)\">3 llegadas · 2 salidas</div></div><div class=\"card\" style=\"background:rgba(28,28,32,.44);color:#fff\"><div class=\"t\">--glass-dark-*</div><div class=\"s\" style=\"margin-top:6px\">«Vidrio gris oscuro solo para la ventana del GIF» (tokens/glass.css). No hay tema oscuro.</div></div></div>",
+    "css": "\n.fondo{border-radius:22px;padding:16px;display:grid;gap:12px;max-width:420px}\n.card{border-radius:18px;padding:14px 16px}\n.t{font:600 11.5px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase}\n.h{font:400 21px/1.1 Valky,Georgia,serif;margin:6px 0 2px}\n.s{font:500 12.5px Montserrat,sans-serif}\n.flip{display:flex;gap:6px;align-items:center;margin-top:8px}\n.dig{width:40px;height:54px;border-radius:7px;display:grid;place-items:center;font:600 40px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 10px 18px -10px rgba(0,0,0,.5)}\n.dos{font:600 26px Montserrat,sans-serif}\n.mom{font:500 12px Montserrat,sans-serif;margin-left:6px}\n.btn{display:inline-flex;align-items:center;height:40px;border-radius:999px;padding:0 16px;font:600 14px Montserrat,sans-serif}\n"
+   },
+   {
+    "etiqueta": "Hub · ya son 6 pantallas de noche (17-dic)",
+    "app": "hub",
+    "alto": 458,
+    "css": ".g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.c{border-radius:14px;padding:10px;min-height:76px;display:flex;flex-direction:column;justify-content:space-between}.c b{font:600 12px/1.2 Montserrat,sans-serif}.c small{font:500 10px/1.3 Montserrat,sans-serif;opacity:.75}.c em{font-style:normal;font:400 17px/1 Valky,Georgia,serif}",
+    "html": "<div class='g'><div class='c' style='background:#1E1B1B;color:#F5F0EB'><b>Tablero A</b><em style='color:#E9826A'>Q 3,450</em><small>tinta #F5F0EB</small></div><div class='c' style='background:#1C1B1A;color:#EFEAE5'><b>Mapas</b><em style='color:#F0A28E'>Q 3,450</em><small>#1C1B1A · #EFEAE5</small></div><div class='c' style='background:#0B0A09;color:#F3EEE7'><b>Cocina</b><em style='color:#E3A65C'>Q 3,450</em><small>#0B0A09 · #F3EEE7 · ámbar #E3A65C</small></div><div class='c' style='background:#0E0E0D;color:#EDE8E1'><b>Jam Studio</b><em style='color:#F0A64A'>Q 3,450</em><small>#0E0E0D · #EDE8E1 · ámbar #F0A64A</small></div><div class='c' style='background:#0B0A09;color:#F3EEE7'><b>Tablero Música/Lectura</b><em style='color:#F3EEE7'>Q 3,450</em><small>tinta #F3EEE7</small></div><div class='c' style='background:#0E1430;color:#EEF0FA'><b>Vidrio de noche</b><em style='color:#F6B5A2'>Q 3,450</em><small>#EEF0FA (P-2026-12-14-01)</small></div><div class='c' style='background:#0E0E0D;color:#EDE8E1'><b>Sala de Alma · nueva</b><em style='color:#F0A64A'>3 / 12</em><small>#0E0E0D · #EDE8E1 · ámbar #F0A64A</small></div></div>"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-14-03",
+  "titulo": "El botón grande de grabar (SAPedal) es pieza única nueva con su paleta (ámbar, verde y rojo neón), y «grabando» ya se pinta de 5 colores distintos",
+  "tipo": "componente",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hola",
+   "epi",
+   "mi",
+   "docs",
+   "grow"
+  ],
+  "estado_en_ds": "no existe",
+  "impacto": "medio",
+  "recomendacion": "estandarizar",
+  "motivo": "Actualizada el 17-dic: la Sala de Alma suma un quinto color, el rojo #C8463C → #8E2C25 de su botón Grabar y de su sello «Grabando». El 13-dic nació js/sa-pedal.js («un botón grande como el que usamos para música, para grabar…»): el pedal del Estudio, ya en dos lugares (Music Studio y la mesa de trabajo de Los 4), con su cara oscura y sus colores --pedal-ambar #F0A64A, --pedal-verde #7FD6A2 y --pedal-rojo #FF4D3D. Con él, el mismo estado «grabando» iba en 4 colores el 14-dic: peach en el micrófono de Pendientes y en la barra Pregúntame (sa-nav.js, 6 apps), #C8553D en Mapas, #FF4D3D en el pedal y #FF6B57 en el aviso de gestos. El design system no tiene botón de grabar ni color de «grabando». Propuesta: un token --rec (uno solo) y el pedal como componente (components/core/RecordButton), con su tema oscuro tomado de los tokens de noche (P-2026-12-07-02).",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/sa-pedal.js:1-36",
+    "detalle": "SAPedal «UNA SOLA PIEZA» · .pedal[data-estado=grabando] .punto{background:var(--pedal-rojo,#FF4D3D)} · .prog{stroke:var(--pedal-verde,#7FD6A2)} · big{color:var(--pedal-ambar,#F0A64A)}"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/musica-estudio.html:35",
+    "detalle": "--ambar:#F0A64A;--coral:#EE7B62;--verde:#7FD6A2;--hielo:#7EC8E3;--lila:#B79CE8;--rojo:#FF4D3D"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-gestos.js:39",
+    "detalle": ".sag-aviso i{background:#FF6B57;box-shadow:0 0 0 3px rgba(255,107,87,.25)}"
+   },
+   {
+    "app": "hub",
+    "archivo": "alma/mapas.html:115,198",
+    "detalle": ".barra.oye .mic{background:#C8553D} (ya en P-2026-12-07-04)"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-nav.js",
+    "detalle": ".san-rp .mic.on{background:#E9826A} (Pendientes y Pregúntame, en las 6 apps)"
+   },
+   {
+    "app": "hub",
+    "archivo": "sala/index.html (#grabando, #btnGrabar)",
+    "detalle": "#grabando{background:#8E2C25;color:#fff} · #btnGrabar[aria-pressed=true]{background:linear-gradient(180deg,#C8463C,#8E2C25)}"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Hoy: «grabando» en 5 colores",
+    "app": "hub",
+    "alto": 224,
+    "css": ".g{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}.it{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 10px/1.2 Montserrat,sans-serif;color:#6F6867;text-align:center;width:84px}.mic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.mic svg{width:20px;height:20px}",
+    "html": "<div class='g'><div class='it'><span class='mic' style='background:#E9826A;box-shadow:0 0 0 4px #E9826A33'><svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/></svg></span>Pendientes · Pregúntame (6 apps)</div><div class='it'><span class='mic' style='background:#C8553D;box-shadow:0 0 0 4px #C8553D33'><svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/></svg></span>Mapas</div><div class='it'><span class='mic' style='background:#FF4D3D;box-shadow:0 0 0 4px #FF4D3D33'><svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/></svg></span>Pedal (Estudio y Los 4)</div><div class='it'><span class='mic' style='background:#FF6B57;box-shadow:0 0 0 4px #FF6B5733'><svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/></svg></span>Aviso de gestos</div><div class='it'><span class='mic' style='background:linear-gradient(180deg,#C8463C,#8E2C25);color:#fff'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/></svg></span>Sala de Alma (nuevo)</div></div>"
+   },
+   {
+    "etiqueta": "Hub · SAPedal (estados)",
+    "app": "hub",
+    "alto": 189,
+    "css": ".wrap{display:flex;gap:16px;align-items:center;justify-content:center;background:#0E0E0D;border-radius:18px;padding:16px}.pedal{display:flex;flex-direction:column;align-items:center;gap:8px}.pest{font:700 11px/1 'SF Mono',ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}.pb{position:relative;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#3B3A37,#151413 70%);box-shadow:0 0 0 4px #2A2826,inset 0 2px 6px rgba(0,0,0,.8);display:grid;place-items:center}.pb svg{position:absolute;inset:-4px;width:96px;height:96px;transform:rotate(-90deg)}.pb .punto{width:12px;height:12px;border-radius:50%}.pb big{position:absolute;bottom:14px;font:700 15px/1 'SF Mono',ui-monospace,Menlo,monospace}",
+    "html": "<div class='wrap'><div class='pedal'><span class='pest' style='color:#FF4D3D'>Grabando</span><div class='pb'><svg viewBox='0 0 96 96'><circle cx='48' cy='48' r='45' fill='none' stroke='#FF4D3D' stroke-width='5' stroke-linecap='round' stroke-dasharray='283' stroke-dashoffset='110'/></svg><span class='punto' style='background:#FF4D3D;box-shadow:0 0 12px #FF4D3D'></span><big style='color:#F0A64A'>0:12</big></div></div><div class='pedal'><span class='pest' style='color:#7FD6A2'>Tocando</span><div class='pb'><svg viewBox='0 0 96 96'><circle cx='48' cy='48' r='45' fill='none' stroke='#7FD6A2' stroke-width='5' stroke-linecap='round' stroke-dasharray='283' stroke-dashoffset='110'/></svg><span class='punto' style='background:#7FD6A2;box-shadow:0 0 12px #7FD6A2'></span><big style='color:#F0A64A'>0:12</big></div></div></div>"
+   },
+   {
+    "etiqueta": "Design system hoy",
+    "app": "ds",
+    "alto": 169,
+    "css": ".g{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}.it{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 10px/1.2 Montserrat,sans-serif;color:#6F6867;text-align:center;width:84px}.mic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.mic svg{width:20px;height:20px}.vacio{font:500 13px/1.4 Montserrat,sans-serif;color:#6F6867;text-align:center;border:1px dashed var(--divider,#D8D4CE);border-radius:14px;padding:22px 14px}",
+    "html": "<div class='vacio'>No hay botón de grabar ni color para «grabando».<br>Lo más cercano: Button (ink) y --accent (peach, gráfico).</div>"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-11-02-03",
+  "titulo": "Chat con Alma (estilo A): tu elección vive en ds/chat.css con su propia paleta y el design system no tiene ningún componente de chat",
+  "tipo": "componente",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hub"
+  ],
+  "estado_en_ds": "no existe",
+  "impacto": "medio",
+  "recomendacion": "estandarizar",
+  "motivo": "Actualizada el 17-dic: el texto tenue ya se arregló. Con el Tema insignia (#1730), --chat-tenue pasó de #8A8A8A (3.45:1) a #6F6867, el mismo gris del design system. Queda lo de fondo: el chat estilo A lo elegiste tú (#317), es el cuadro único de la app y del Hub, y el design system no tiene ningún componente de chat. No propongo cambiar el aspecto: subirlo a components/ y dejar sus grises como tokens --chat-*. El estilo A pide negros neutros, fuera de la paleta cálida: decide si queda como excepción del chat.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "ds/chat.css:1-3",
+    "detalle": "«Chat estilo A, “Airbnb fiel” (issue #317, elegido por Juan)»"
+   },
+   {
+    "app": "hub",
+    "archivo": "ds/chat.css:6-17",
+    "detalle": "--chat-tinta:#222222 · --chat-tenue:#6F6867 (desde el 16-dic) · --chat-otro-bg:#F3F3F3 · --chat-mia-bg:#1F1F1F · sombra rgba(0,0,0)"
+   },
+   {
+    "app": "hub",
+    "archivo": "ds/chat.css (.sa-chat-meta, .sa-chat-etiqueta, .sa-chat-opcion-detalle)",
+    "detalle": "10.5 a 12 px en --chat-tenue, hoy #6F6867: 5.45:1 sobre blanco"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-chat.js:425",
+    "detalle": "SAChat = { opciones, enlaces, pintor, unico, filaEsferas… }"
+   },
+   {
+    "app": "hub",
+    "archivo": "index.html:2006-2013",
+    "detalle": "Decisión del equipo (#325): .sa-chat-tarjeta con A/B/C"
+   },
+   {
+    "app": "ds",
+    "archivo": "components/",
+    "detalle": "sin chat, burbuja ni cuadro de texto · tokens/colors.css sin grises neutros · --color-ink:#3E3F3F"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system hoy · no existe; lo más cercano es Card",
+    "app": "ds",
+    "alto": 204,
+    "html": "<div class=\"w2\"><div class=\"c\"><p>Sin componente de chat</p><span>Cada pantalla tendría que armar burbujas, tarjeta de acción y cuadro de texto a mano.</span></div></div>",
+    "css": ".w2{padding:16px;background:var(--bg);font-family:var(--font-sans)}.c{background:#fff;border-radius:var(--r-md);padding:18px;box-shadow:var(--shadow-sm)}.c p{font-family:var(--font-serif);font-size:20px;color:var(--fg);margin:0 0 6px}.c span{font-size:13px;color:var(--fg-muted)}"
+   },
+   {
+    "etiqueta": "Hub y app de Alma · estilo A, con el tenue ya corregido",
+    "app": "hub",
+    "alto": 409,
+    "html": "<div class=\"w\"><p class=\"e\">Alma · Decisión del equipo</p><div class=\"b o\">Sofía pide salir a las 14:00 de la Suite 1104. ¿Qué le contesto?</div><div class=\"t\"><div class=\"r\">A · Sí, sin costo<small>La limpieza entra a las 15:00</small></div><div class=\"r\">B · Sí, por Q150<small>Salida tardía</small></div><div class=\"r\">C · Otra respuesta<small>La escribes tú</small></div></div><div class=\"b m\" style=\"margin-top:12px\">Opción A</div></div>",
+    "css": ".w{padding:16px;background:#fff;font-family:var(--font-sans)}.e{font-size:11.5px;color:#6F6867;margin:0 0 4px 2px}.b{max-width:82%;padding:9px 15px;border-radius:20px;font-size:14.5px;line-height:1.42;margin-bottom:6px}.o{background:#F3F3F3;color:#222}.m{background:#1F1F1F;color:#fff;margin-left:auto;width:fit-content}.t{width:272px;max-width:100%;border-radius:24px;box-shadow:0 2px 6px rgba(0,0,0,.04),0 10px 32px rgba(0,0,0,.09);padding:6px 0;margin-top:8px}.r{padding:9px 14px;font-size:14px;font-weight:600;color:#222}.r small{display:block;font-size:12px;font-weight:400;color:#6F6867}"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-14-02",
+  "titulo": "Peach para texto escrito a mano: el Hub usa #B3553E en 18 lugares y ahora también #A8432E, casi iguales al token --attention-text #B54D36 que el resto del Hub sí usa",
+  "tipo": "token",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [
+   "hola",
+   "epi",
+   "mi",
+   "docs",
+   "grow"
+  ],
+  "estado_en_ds": "distinto",
+  "impacto": "medio",
+  "recomendacion": "revertir",
+  "motivo": "Actualizada el 17-dic: #B3553E subió de 16 a 18 usos (entre los nuevos, la isla y Pagar) y el Tema insignia trajo un tercer tono, #A8432E, para lo que pide algo y para los errores (5 usos en sa-nav.js, alma-isla.js y sa-prueba.js). El design system ya tiene ese color: --attention-text #B54D36 (5.15:1 sobre blanco), hecho para «atención en texto pequeño». Los tres son casi idénticos a la vista. Propuesta: cambiar los #B3553E y #A8432E por var(--attention-text), o crear el alias --accent-text si quieres separar «acento» de «atención». Complementa P-2026-11-19-02 (peach puro como texto).",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/sa-nav.js:8358",
+    "detalle": "--vid-nom-on:#B3553E (nombre activo del menú, en las 6 apps) · .sa-menu>.sa-menu-op[aria-selected=true]{color:var(--vid-nom-on,#B3553E)}"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-nav.js:439,451,456,579",
+    "detalle": ".san-chip.listo{background:rgba(233,130,106,.14);color:#B3553E} y 3 más"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-esfera.js:436-518",
+    "detalle": ".esf .sig, .esf-dicho .quien, .esf-op em, .esf-link … color:#B3553E (6 usos)"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-piensa.js:82 · alma/inicio.html:1605",
+    "detalle": "cursor de la nube background:#B3553E · color:#B3553E"
+   },
+   {
+    "app": "ds",
+    "archivo": "tokens/colors.css",
+    "detalle": "--color-attention-text:#B54D36; /* ATENCIÓN en texto pequeño · 4.93:1 */"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-nav.js · SATinta",
+    "detalle": "--sa-aviso-pide:#A8432E · [data-sa-sobre=claro]{--sa-error:#A8432E}"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system: --attention-text #B54D36",
+    "app": "ds",
+    "alto": 204,
+    "css": ".fila{display:flex;flex-direction:column;gap:10px}.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font:600 12px/1 Montserrat,sans-serif;width:max-content}.eti{font:700 10px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}.op{background:#fff;border:1px solid #E6E0D9;border-radius:14px;padding:10px 12px}.op b{display:block;font:400 16px/1.15 Valky,Georgia,serif;color:#3E3F3F}.op span{display:block;font:400 12px/1.3 Montserrat,sans-serif;color:#6F6867;margin-top:2px}.op em{display:block;font:700 12px/1.3 Montserrat,sans-serif;font-style:normal;margin-top:4px}.nota{font:500 11px/1.3 Montserrat,sans-serif;color:#6F6867}",
+    "html": "<div class='fila'><span class='eti' style='color:var(--attention-text,#B54D36)'>Alma · Trabajando</span><span class='chip' style='background:rgba(233,130,106,.14);color:var(--attention-text,#B54D36)'>Listo · Reserva 1104</span><div class='op'><b>Bloquear 18–20 dic</b><span>Propiedad 1104 · Hospitable</span><em style='color:var(--attention-text,#B54D36)'>Q 0 · sin costo</em></div><span class='nota'>#B54D36 · 5.15:1 · token</span></div>"
+   },
+   {
+    "etiqueta": "Hub: #B3553E y #A8432E a mano",
+    "app": "hub",
+    "alto": 228,
+    "css": ".fila{display:flex;flex-direction:column;gap:10px}.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font:600 12px/1 Montserrat,sans-serif;width:max-content}.eti{font:700 10px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}.op{background:#fff;border:1px solid #E6E0D9;border-radius:14px;padding:10px 12px}.op b{display:block;font:400 16px/1.15 Valky,Georgia,serif;color:#3E3F3F}.op span{display:block;font:400 12px/1.3 Montserrat,sans-serif;color:#6F6867;margin-top:2px}.op em{display:block;font:700 12px/1.3 Montserrat,sans-serif;font-style:normal;margin-top:4px}.nota{font:500 11px/1.3 Montserrat,sans-serif;color:#6F6867}",
+    "html": "<div class='fila'><span class='eti' style='color:#B3553E'>Alma · Trabajando</span><span class='chip' style='background:rgba(233,130,106,.14);color:#B3553E'>Listo · Reserva 1104</span><div class='op'><b>Bloquear 18–20 dic</b><span>Propiedad 1104 · Hospitable</span><em style='color:#B3553E'>Q 0 · sin costo</em></div><span class='nota'>#B3553E · 4.9:1 · 18 copias</span><span class='nota' style='color:#A8432E;font-weight:600'>Necesita tu sí · #A8432E · nuevo, 5 copias</span></div>"
+   }
+  ]
+ },
+ {
+  "id": "P-2026-12-14-06",
+  "titulo": "Esfera de encargo y mesa de Los 4: pieza nueva con grises propios (#2E2D2C, #77716C, #E6E0D9) y el botón «Sí» en el azul de Los 4 (#3D8BFF), cuando la acción principal del design system es ink",
+  "tipo": "componente",
+  "origen": "hub",
+  "apps_con_el_cambio": [
+   "hub"
+  ],
+  "apps_afectadas": [],
+  "estado_en_ds": "distinto",
+  "impacto": "medio",
+  "recomendacion": "revertir",
+  "motivo": "Actualizada el 17-dic: el azul de Los 4 pasó a su tono neón, --cuatro-azul #3D8BFF (antes #4C8DFF), y el «Sí» sigue relleno con él y texto blanco: 3.3:1, todavía por debajo de 4.5. La esfera de encargo (#1654, 13-dic) y su hoja «Te toca / Decide tú» usan otra familia de neutros: tinta #2E2D2C, gris #77716C y borde #E6E0D9 (el design system tiene --fg #3E3F3F, --fg-muted #6F6867 y --divider #D8D4CE, que se ven igual). El «Sí» que confirma un gasto o una acción va relleno de ese azul (js/alma-cuatro-colores.js, Decisiones 053 y 062), y «Te toca» también va en azul. En el design system la acción sólida es ink. Propuesta: la hoja con los tokens neutros, el «Sí» en ink (o --success si es «aprobar»), y el azul de Los 4 solo en el aro y la chispa, que es donde nació.",
+  "evidencia": [
+   {
+    "app": "hub",
+    "archivo": "js/sa-esfera.js:437-474",
+    "detalle": ".esf .et{color:#2E2D2C;border:1px solid #E6E0D9} · .esf-hoja .sub{color:#77716C} · .esf-op{border:1px solid #E6E0D9}"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/sa-esfera.js:467,475",
+    "detalle": ".esf-tetoca{color:var(--cuatro-azul)} · .esf-si.si{background:var(--cuatro-azul);color:#fff}"
+   },
+   {
+    "app": "hub",
+    "archivo": "js/alma-cuatro-colores.js:11-27",
+    "detalle": "navegador: ['#EEF5FF','#5EA4FF','#1F6BFF','#3D8BFF'] → --cuatro-azul #3D8BFF (16-dic)"
+   },
+   {
+    "app": "ds",
+    "archivo": "components/core/Button",
+    "detalle": "VARIANTS.primary = { background: var(--fg), color: var(--accent-contrast) } · sin azul de acción"
+   }
+  ],
+  "vistas": [
+   {
+    "etiqueta": "Design system (tokens neutros, «Sí» en ink)",
+    "app": "ds",
+    "alto": 300,
+    "css": ".sc{position:relative;height:250px;border-radius:16px;background:#FAF8F6;overflow:hidden}.hoja{position:absolute;right:0;top:0;bottom:0;width:70%;background:#FFFDFB;border:1px solid #E6E0D9;border-radius:22px 0 0 22px;padding:14px 12px;display:flex;flex-direction:column;gap:7px;box-shadow:0 20px 50px -24px rgba(46,45,44,.5);font-family:Montserrat,sans-serif;color:#2E2D2C}.tt{font:700 10px/1 Montserrat;letter-spacing:.12em;text-transform:uppercase}.hoja h3{margin:0;font:400 18px/1.2 Valky,Georgia,serif}.sub{margin:0;font-size:12px;color:#77716C}.op{padding:8px 10px;border-radius:14px;background:#fff;border:1px solid #E6E0D9}.op b{display:block;font:400 15px/1.15 Valky,Georgia,serif}.op span{display:block;font-size:11px;color:#77716C}.si{min-height:40px;border-radius:999px;border:0;font:600 13px Montserrat;color:#fff;display:grid;place-items:center}.esf{position:absolute;left:14px;top:40px;z-index:2;width:46px;height:46px;border-radius:50%;background:#EFECE8;box-shadow:inset 0 -3px 6px rgba(120,100,85,.18),0 6px 14px -8px rgba(70,50,40,.45);display:grid;place-items:center;font:700 15px Montserrat}.esf::before{content:'';position:absolute;inset:-3px;border-radius:50%;z-index:-1}",
+    "html": "<div class='sc'><span class='esf' style='color:#B54D36;box-shadow:0 0 0 3px #3D8BFF,inset 0 -3px 6px rgba(120,100,85,.18)'>1</span><div class='hoja' style='color:#3E3F3F;border-color:#D8D4CE'><p class='tt' style='color:#B54D36'>Te toca</p><h3>¿Bloqueo 18–20 dic en la 1104?</h3><p class='sub' style='color:#6F6867'>Los 4 lo prepararon en Hospitable</p><div class='op' style='border-color:#D8D4CE'><b>Sí, bloquear</b><span style='color:#6F6867'>Q 0 · se ejecuta con tu sí</span></div><div class='si' style='background:#3E3F3F'>Sí, adelante</div></div></div>"
+   },
+   {
+    "etiqueta": "Hub · sa-esfera.js hoy",
+    "app": "hub",
+    "alto": 300,
+    "css": ".sc{position:relative;height:250px;border-radius:16px;background:#FAF8F6;overflow:hidden}.hoja{position:absolute;right:0;top:0;bottom:0;width:70%;background:#FFFDFB;border:1px solid #E6E0D9;border-radius:22px 0 0 22px;padding:14px 12px;display:flex;flex-direction:column;gap:7px;box-shadow:0 20px 50px -24px rgba(46,45,44,.5);font-family:Montserrat,sans-serif;color:#2E2D2C}.tt{font:700 10px/1 Montserrat;letter-spacing:.12em;text-transform:uppercase}.hoja h3{margin:0;font:400 18px/1.2 Valky,Georgia,serif}.sub{margin:0;font-size:12px;color:#77716C}.op{padding:8px 10px;border-radius:14px;background:#fff;border:1px solid #E6E0D9}.op b{display:block;font:400 15px/1.15 Valky,Georgia,serif}.op span{display:block;font-size:11px;color:#77716C}.si{min-height:40px;border-radius:999px;border:0;font:600 13px Montserrat;color:#fff;display:grid;place-items:center}.esf{position:absolute;left:14px;top:40px;z-index:2;width:46px;height:46px;border-radius:50%;background:#EFECE8;box-shadow:inset 0 -3px 6px rgba(120,100,85,.18),0 6px 14px -8px rgba(70,50,40,.45);display:grid;place-items:center;font:700 15px Montserrat}.esf::before{content:'';position:absolute;inset:-3px;border-radius:50%;z-index:-1}",
+    "html": "<div class='sc'><span class='esf' style='color:#B3553E;box-shadow:0 0 0 3px #3D8BFF,inset 0 -3px 6px rgba(120,100,85,.18)'>1</span><div class='hoja' style='color:#2E2D2C;border-color:#E6E0D9'><p class='tt' style='color:#3D8BFF'>Te toca</p><h3>¿Bloqueo 18–20 dic en la 1104?</h3><p class='sub' style='color:#77716C'>Los 4 lo prepararon en Hospitable</p><div class='op' style='border-color:#E6E0D9'><b>Sí, bloquear</b><span style='color:#77716C'>Q 0 · se ejecuta con tu sí</span></div><div class='si' style='background:#3D8BFF'>Sí, adelante</div></div></div>"
+   }
+  ]
+ }
+]
